@@ -81,6 +81,21 @@ function expandWB(u){const W=(window.TEACH_WB||{})[u.n];if(!W)return;
   {add.length=0;add.push({sec:'quiz',type:'stest',min:20,title:'แบบฝึก + แบบทดสอบย่อย',sub:'Unit '+u.n+' · ทำเองแล้วกดส่งคำตอบ',kick:'แบบฝึก + แบบทดสอบย่อย'})}
   const i=u.slides.findIndex(s=>s.sec==='review');u.slides.splice(i<0?u.slides.length:i,0,...add);u.quiz=W.quiz;u.wb=W.wb;}
 for(const n in U){expandGD(U[n]);expandWB(U[n])}
+/* ---- tidy: one practice block per grammar point (merge + remove repeated sentences) ---- */
+function tidyPractice(u){const G=(window.TEACH_GD||{})[u.n]||{};
+  const key=t=>String(t).toLowerCase().replace(/\([^)]*\)|[^a-z]/g,'');
+  for(const k of ['gram','gram2']){
+    const P=u.slides.filter(s=>s.sec===k&&s.type==='gaps'&&!s.bank&&Array.isArray(s.items));if(P.length<2)continue;
+    const seen=new Set(),items=[];P.forEach(s=>s.items.forEach(t=>{const kk=key(t);if(kk&&!seen.has(kk)){seen.add(kk);items.push(t)}}));
+    const kick=(P.find(s=>s.kick)||{}).kick||'Practice · ฝึกใช้';
+    u.slides=u.slides.filter(s=>!P.includes(s));
+    let at=-1;u.slides.forEach((s,i)=>{if(s.sec===k&&s.type!=='mcq')at=i});
+    const n=Math.ceil(items.length/6),size=Math.ceil(items.length/n),nm=(G[k]&&G[k].name)||'';
+    const add=[];for(let i=0;i<n;i++){const part=items.slice(i*size,(i+1)*size);
+      add.push({sec:k,type:'gaps',gstep:'practice',min:5,kick,title:'Practice'+(nm?': '+nm:'')+(n>1?' ('+(i+1)+'/'+n+')':''),sub:'ฝึกใช้ทุกกฎ · ตอบแล้วบอกเหตุผล',items:part,tools:['timer','picker'],
+        notes:{ans:part.map((t,j)=>(i*size+j+1)+'. '+(String(t).match(/\[([^\]]+)\]/g)||[]).map(x=>x.slice(1,-1)).join(' / ')).join('<br>')}})}
+    u.slides.splice(at+1,0,...add)}}
+for(const n in U)tidyPractice(U[n]);
 /* ---- teacher notes for every slide: what to say + what to do (type templates fill in thin notes) ---- */
 function enrichNotes(s,u,next){
   const n=s.notes=s.notes||{};const P=t=>plain(String(t)).replace(/\s+/g,' ').trim();
