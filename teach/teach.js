@@ -71,6 +71,62 @@ function expandWB(u){const W=(window.TEACH_WB||{})[u.n];if(!W)return;
   {add.length=0;add.push({sec:'quiz',type:'stest',min:20,title:'แบบฝึก + แบบทดสอบย่อย',sub:'Unit '+u.n+' · ทำเองแล้วกดส่งคำตอบ',kick:'แบบฝึก + แบบทดสอบย่อย'})}
   const i=u.slides.findIndex(s=>s.sec==='review');u.slides.splice(i<0?u.slides.length:i,0,...add);u.quiz=W.quiz;u.wb=W.wb;}
 for(const n in U){expandGD(U[n]);expandWB(U[n])}
+/* ---- teacher notes for every slide: what to say + what to do (type templates fill in thin notes) ---- */
+function enrichNotes(s,u,next){
+  const n=s.notes=s.notes||{};const P=t=>plain(String(t)).replace(/\s+/g,' ').trim();
+  const blank=t=>P(String(t).replace(/\[[^\]]+\]/g,'___').replace(/\{\{[^}]*\}\}/g,'___'));
+  const cols=Array.isArray(s.cols)?s.cols:[];const words=(Array.isArray(s.items)?s.items:[]).map(c=>Array.isArray(c)?c[1]:'').filter(Boolean);
+  const T={
+   cover:{goal:'เปิดหน่วย บอกจุดประสงค์ และกระตุ้นความสนใจ',
+     say:['^Good morning, everyone! Today we start Unit '+u.n+': '+P(u.title)+'.','Look at the picture. What can you see? What do you think this unit is about?','By the end of this unit, you will be able to do three things. Let’s read them together.'],
+     do:['^ทักทาย แล้วให้นักเรียนดูภาพ เดาหัวข้อของหน่วย (1 นาที)','กด → เปิดจุดประสงค์ทีละข้อ ให้อ่านพร้อมกัน แล้วครูอธิบายเป็นภาษาไทยสั้น ๆ','แบ่งกลุ่ม 4–5 คน เปิด 🏆 คะแนนกลุ่ม ไว้ใช้ทั้งคาบ','บอกว่าท้ายหน่วยมีแบบฝึก + แบบทดสอบย่อย ต้องได้ 60 ขึ้นไป']},
+   warm:{goal:'อุ่นเครื่อง ดึงประสบการณ์เดิม ให้นักเรียนพูดภาษาอังกฤษสั้น ๆ',
+     say:[P(s.q||'Look at the pictures.'),'Look at picture number one. What is it?','Talk to your partner for one minute. Then tell the class.'],
+     do:['^อ่านคำถามบนจอให้ฟัง 1 รอบ ให้ทั้งห้องพูดตาม','กด → ให้ภาพขึ้นทีละภาพ ถามว่าเห็นอะไร','ให้คู่คุยกัน 1 นาที (⏲️) แล้วสุ่มเลขที่ (🎯) 3–4 คน','ยังไม่ต้องแก้ไวยากรณ์ เน้นให้กล้าพูด ชมทุกคำตอบ']},
+   cards:{goal:'แนะนำคำศัพท์: เสียง ความหมาย และการใช้',
+     say:['Listen and repeat'+(words.length?': '+words.slice(0,4).map(P).join(', ')+' …':'.'),'What is this in English? What does it mean in Thai?','Can you make a sentence with this word?'],
+     do:['แตะการ์ดทีละใบเพื่อฟังเสียง ให้ทั้งห้องพูดตาม 2 รอบ (ครั้งที่ 2 เร็วขึ้น)','ชี้ภาพ/อีโมจิ ให้เดาความหมายก่อนดูคำแปล','สุ่มเลขที่ (🎯) ให้แต่งประโยคสั้น ๆ 2–3 คำ','ปิดท้ายด้วย 🃏 แฟลชการ์ด: ปิดคำ ให้ทั้งห้องตอบเร็ว']},
+   gaps:{goal:'ฝึกใช้คำศัพท์/ไวยากรณ์ในประโยค และบอกเหตุผลของคำตอบ',
+     say:[(Array.isArray(s.items)&&typeof s.items[0]==='string'?'Number 1: “'+blank(s.items[0])+'” What’s the missing word?':'Complete the sentences.'),'Why? Which word in the sentence helps you?','Check with your partner. Then we check together.'],
+     do:['^ให้อ่านโจทย์พร้อมกัน 1 รอบ'+(s.bank?' และอ่านคำในกล่องคำ':''),'ให้ทำในสมุดหรือคุยเป็นคู่ 3 นาที (⏲️)','สุ่มเลขที่ (🎯) ตอบทีละข้อ ให้บอกคำที่เป็นตัวบอก แล้วกด → เฉลย','แตะ 🔊 ให้ฟังประโยคที่ถูก แล้วพูดตาม','ข้อที่ผิดเยอะ ย้อนไปสไลด์กฎ/คำศัพท์ที่เกี่ยวข้อง']},
+   mcq:{goal:'เช็กความเข้าใจทั้งห้องพร้อมกัน',
+     say:[P(s.q||''),'Think for ten seconds. Show me your fingers: one, two, three or four.','Why is that the answer? Why not the others?'],
+     do:['^อ่านคำถามและตัวเลือกให้ฟัง','นับ 3-2-1 ให้ทั้งห้องชูนิ้ว 1–4 พร้อมกัน (ดูว่ากี่คนตอบถูก)','แตะตัวเลือกบนจอ แล้วกด → แสดงเหตุผล','ถ้าตอบผิดเกินครึ่ง อธิบายซ้ำแล้วถามข้อคล้ายกันอีก 1 ข้อ']},
+   compare:{goal:'เปรียบเทียบรูปแบบ ให้นักเรียนเห็นความต่างเอง',
+     say:['Look at the '+(cols.length||2)+' boxes'+(cols.length?': '+cols.map(c=>P(c.h)).join(' / '):'')+'.','What is the same? What is different?','Can you give me one more example?'],
+     do:['กด → ให้ตัวอย่างขึ้นทีละบรรทัด ให้นักเรียนเดาก่อนเฉลย','ให้คู่หาความต่าง 1 นาที แล้วสุ่มตอบ','สรุปความต่างเป็นภาษาไทยสั้น ๆ ให้จดลงสมุด','ให้ยกตัวอย่างของตัวเองคนละ 1 คำ/ประโยค']},
+   rule:{goal:'ค้นพบกฎจากตัวอย่าง แล้วสรุปเป็นกฎ',
+     say:['Read the examples. Look at the highlighted words.','What is the rule? Tell your partner.','Give me your own example, please.'],
+     do:['ให้อ่านตัวอย่างพร้อมกัน','ให้คู่ตอบคำถาม 🔍 ก่อน แล้วกด → เฉลยทีละข้อ','ครูสรุปกฎเป็นภาษาไทย ให้จดลงสมุด','สุ่มเลขที่ให้ยกตัวอย่างของตัวเอง']},
+   gq:{goal:'ถามคำถามจริงก่อนสอนกฎ',say:[P(s.q||''),'Ask your partner.'],do:['ถามคำถาม สุ่ม 3–4 คนตอบ','กด → แสดงคำตอบตัวอย่าง']},
+   ccq:{goal:'เช็กความเข้าใจความหมายด้วยคำถาม YES/NO',say:['YES or NO? Show me 👍 or 👎.'],do:['อ่านทีละข้อ ให้ทั้งห้องชู 👍/👎','กด → เฉลย']},
+   gdet:{goal:'จับผิดประโยค แล้วอธิบายเหตุผล',say:['What is wrong? Why? Can you fix it?'],do:['ให้กลุ่มหาจุดผิด 1 นาที (⏲️)','กด → แสดงประโยคที่ถูกและเหตุผล','ให้คะแนนกลุ่มที่แก้ถูก (🏆)']},
+   choose:{goal:'เลือกคำที่ถูกต้องในบริบท',
+     say:['Read the sentence. Which one is correct?','Everyone, tell me together: A or B?','Why? What helps you?'],
+     do:['^อ่านประโยคให้ฟังทีละข้อ','ให้ทั้งห้องตอบพร้อมกัน แล้วแตะคำตอบบนจอ (ผิดจะสั่น ถูกจะเป็นสีเขียว)','ถามเหตุผล 1–2 ข้อ แล้วแตะ 🔊 ให้พูดตามประโยคที่ถูก']},
+   vmatch:{goal:'ทบทวนความหมายคำศัพท์',say:['Match the words with the meanings.','Word number one – which letter?'],do:['ให้คู่จับคู่ 2 นาที (⏲️)','ให้นักเรียนออกมาแตะคำ แล้วแตะความหมาย','กด → เฉลยทีละคู่']},
+   stest:{goal:'ให้นักเรียนทำแบบฝึก + แบบทดสอบย่อยด้วยตนเอง และส่งคะแนน',
+     say:['Now it’s time for practice and the quiz.','First, play the vocabulary game. Then do the grammar practice. Last, do the quiz – ten questions.','You need sixty points to pass. If you don’t pass, you can try again.'],
+     do:['อธิบายเกณฑ์: คะแนนรวม = แบบทดสอบย่อย 80% + แบบฝึก 20% ผ่าน 60 ถ้าไม่ผ่านระบบให้ทำใหม่อัตโนมัติ','ให้นักเรียนเข้าเว็บด้วยมือถือ/คอมของตัวเอง เลือกชื่อ ชั้น เลขที่ แล้วเข้า Unit '+u.n+' → แบบฝึก + แบบทดสอบย่อย','ครูกด ▶ เริ่มทำ เพื่อสาธิตบนจอได้ (โหมดครูไม่ส่งคะแนน)','ให้เวลาประมาณ 20 นาที เดินดูและช่วยนักเรียนที่ติด','หลังส่ง ตรวจที่หน้า “สรุปคะแนนนักเรียน” เลือกหน่วยและห้อง (เรียงตามเลขที่)','ให้นักเรียนโชว์หน้าจอผลพร้อมรหัสตรวจสอบ ป้องกันการใช้ภาพของเพื่อน'],
+     ans:'แบบฝึก: เกมจับคู่คำศัพท์ + คำศัพท์ในบริบท + แบบฝึกไวยากรณ์ · แบบทดสอบ: สุ่ม 10 ข้อจากคลัง '+((u.quiz||[]).length||20)+' ข้อ'},
+   quiz:{goal:'ประเมินท้ายหน่วย',say:['It’s quiz time!'],do:['กด ▶ เริ่มสอบ','เฉลยพร้อมเหตุผล']},
+   exit:{goal:'สรุปบทเรียน ให้นักเรียนสะท้อนสิ่งที่ได้เรียน',
+     say:['^Before you go, take a small piece of paper.','Write: '+(Array.isArray(s.items)?s.items:[]).map(it=>Array.isArray(it)?it[0]+' '+it[1]:'').filter(Boolean).join(', ')+'.','Write your name and number, and stick it on the board.'],
+     do:['อธิบายแต่ละช่องเป็นภาษาไทย (กด → ให้ขึ้นทีละข้อ)','ให้เขียน 3–4 นาที (⏲️)','สุ่มอ่าน 2–3 ใบ ชมและแก้คำผิดสั้น ๆ','เก็บกระดาษไว้ดูว่าเรื่องใดต้องสอนซ้ำคาบหน้า']}
+  };
+  const t=T[s.type]||{goal:'',say:['Look at the slide.'],do:['กด → เปิดเนื้อหาทีละขั้น','สุ่มเลขที่ถามความเข้าใจ']};
+  if(!n.goal)n.goal=t.goal;
+  const CON=[/ทักทาย|hello|good morning|today we|our topic/i,/จุดประสงค์/,/แบ่งกลุ่ม/,/สมุด|คู่คิด/,/สุ่ม/,/ชูนิ้ว|ยกมือ|👍/,/แฟลช/,/number ?(1|one)\b/i,/before you go/i,/กด → .*ทีละ|ขึ้นทีละ|แสดงทีละ/,/อ่านโจทย์|อ่านคำถาม|อ่านตัวอย่าง|อ่านพร้อมกัน/,/🔊|พูดตาม/,/ผิดเยอะ|ย้อน/,/จด/,/แตะตัวเลือก|กดตัวเลือก|แตะคำตอบ/,/what is the same|what is different|ความต่าง/i,/your partner/i,/why\?/i,/จุดผิด|mistake|what is wrong/i,/match the words|จับคู่/i,/👍|yes or no/i];
+  const cons=x=>CON.filter(r=>r.test(P(x)));
+  const merge=(have,add,min)=>{if(!(have||[]).length)return add.map(a=>a.replace(/^\^/,''));have=have.slice();const front=[];
+    for(const a0 of add){if(have.length+front.length>=min)break;const a=a0.replace(/^\^/,'');if(!a)continue;
+      const c=cons(a);if(c.some(r=>have.some(h=>r.test(P(h))))||have.some(h=>P(h)===P(a)))continue;(a0[0]==='^'?front:have).push(a)}
+    return front.concat(have)};
+  n.say=merge(n.say,t.say.filter(x=>P(x)),3);
+  n.do=merge(n.do,t.do,4);
+  if(!n.ans&&t.ans)n.ans=t.ans;
+  if(next&&next.title)n.next=P(next.title);
+}
 const SEC={
   warm:['Warm-up','อุ่นเครื่อง','#e07a2e'], vocab:['Vocabulary','คำศัพท์','#d9493f'], read:['Reading','การอ่าน','#2f6fb3'],
   gram:['Grammar 1','ไวยากรณ์ 1','#2f8a4f'], listen:['Listening','การฟัง','#7b4bb5'], vocab2:['Vocabulary 2','คำศัพท์ 2','#c2410c'],
@@ -88,6 +144,7 @@ function md(s){
     .replace(/\{([^}]+)\}/g,'<span class="tag">$1</span>');
 }
 const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/\*\*|\{|\}/g,'').replace(/\[([^\]]+)\]/g,'$1').replace(/_{2,}/g,'blank');
+for(const n in U){const sl=U[n].slides;sl.forEach((s,i)=>enrichNotes(s,U[n],sl[i+1]))}
 
 /* ---- speech ---- */
 const BADV=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|\bFlo\b|Eddy|Reed|Sandy|Deranged|Hysterical|Pipe Organ/i;
@@ -297,6 +354,7 @@ function renderNotes(sl){
    ${n.say?`<div class="nsec">🗣️ ครูพูด (Teacher talk)</div>${n.say.map(s=>`<div class="say"><span>${s}</span><button data-say="${esc(plain(s))}">🔊</button></div>`).join('')}`:''}
    ${n.do?`<div class="nsec">👣 ขั้นตอน</div><ul>${n.do.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}
    ${n.ans?`<div class="nsec">🔑 เฉลย (แตะเพื่อดู)</div><div class="ans" id="ansBox">${n.ans}</div><p class="anshint">ซ่อนไว้ไม่ให้นักเรียนเห็นบนจอ</p>`:''}
+   ${n.next?`<div class="nsec">➡️ เชื่อมไปสไลด์ถัดไป</div><div class="say"><span>Good job! Now let’s move on to: <b>${esc(n.next)}</b></span></div>`:''}
    ${(sl.tools||[]).filter(t=>availTools().includes(t)).length?`<div class="nsec">🧰 เครื่องมือของสไลด์นี้</div>${sl.tools.filter(t=>availTools().includes(t)).map(t=>`<button class="toolbtn" data-tool="${t}">${TOOLS[t]}</button>`).join('')}`:''}
    <details class="keys"><summary>⚙️ เสียงอ่าน & ปุ่มลัด</summary>
    <label class="vrow">🔊 เสียง <select id="voicePick"></select></label>
