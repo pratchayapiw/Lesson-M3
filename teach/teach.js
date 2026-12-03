@@ -19,7 +19,7 @@ if(window.TEACH_ASSETS){const toast=m=>{let t=document.getElementById('dlToast')
       await dl.save({filename:href.split('/').pop(),data:blob});toast('✅ บันทึกไฟล์แล้ว')}
     catch(er){toast(er&&er.code==='declined'?'ยกเลิกการดาวน์โหลด':'ดาวน์โหลดไม่สำเร็จ ลองใหม่อีกครั้ง')}},true)}
 /* ---- Grammar: Question → Guided discovery stages ---- */
-const GSTEPS=[['q','❓','Question'],['notice','👀','Notice'],['compare','⚖️','Compare'],['meaning','💡','Meaning'],['detect','🚨','Detective'],['rule','🧩','Rule'],['practice','✍️','Practice']];
+const GSTEPS=[['q','❓','Question'],['notice','👀','Notice'],['compare','⚖️','Compare'],['meaning','💡','Meaning'],['detect','🚨','Detective'],['rule','🧩','Rule'],['build','🧱','Build'],['translate','🔁','Translate'],['practice','✍️','Practice']];
 function expandGD(u){
   const G=(window.TEACH_GD||{})[u.n];
   if(G){u.detect=null;for(const k of ['gram','gram2']){if(!G[k])continue;const i=u.slides.findIndex(s=>s.sec===k);if(i<0)continue;
@@ -42,6 +42,16 @@ function expandGD(u){
       notes:{goal:'ให้นักเรียนสรุปกฎจากสิ่งที่ค้นพบ แล้วครูยืนยัน',say:['So, what is the rule? Tell me!'].concat(g.rule.say||[]),do:['ให้ตัวแทนกลุ่มบอกกฎก่อน แล้วกด → เปิดสูตร/ตารางทีละส่วน','ใช้ 🧩 สร้างสูตร ให้ออกมาวางบนจอ','ให้จดสรุปลงสมุด'],ans:(g.rule.qs||[]).map(q=>(q.match(/\[([^\]]+)\]/g)||[]).join(' ')).join(' · ')},tools:['puzzle']});
     ((window.TEACH_GD_MORE||{})[u.n]||{})[g.sec]&&TEACH_GD_MORE[u.n][g.sec].forEach((m,mi,arr)=>out.push({sec:g.sec,type:'rule',gstep:'rule',min:4,title:m.title,sub:nm,kick:'Step 5 · Rule '+(mi+2)+'/'+(arr.length+1)+' · รายละเอียด',ex:m.ex,table:m.table,qs:m.qs,tip:m.tip,formula:m.formula,
       notes:{goal:'ลงรายละเอียดกฎ: '+m.title,say:['Look at the examples. What is the rule?'],do:['ให้นักเรียนอ่านตัวอย่าง แล้วตอบคำถาม 🔍 ก่อนกด → เฉลย','ให้ยกตัวอย่างประโยคของตัวเอง 1 ประโยค','ให้จดตาราง/กฎลงสมุด'],ans:(m.qs||[]).map(q=>(q.match(/\[([^\]]+)\]/g)||[]).join(' ')).join(' · ')},tools:['picker']}));
+    {const bd=((window.TEACH_GD_BUILD||{})[u.n]||{})[g.sec];if(bd){
+      out.push({sec:g.sec,type:'build',gstep:'build',min:6,title:'Build a sentence step by step',sub:nm,kick:'Step 6 · Build · สร้างประโยคทีละขั้น',how:bd.how,items:bd.items,
+        notes:{goal:'ฝึกสร้างประโยค <b>'+nm+'</b> ทีละขั้น จากภาษาไทยเป็นภาษาอังกฤษ (บอกเล่า · ปฏิเสธ · คำถาม)',say:['Look at the Thai sentence. Who is the subject?','What comes next? Which verb form?','Now read the whole sentence together.'],
+          do:['อ่านขั้นตอนสร้างประโยคด้านบนพร้อมกัน ('+bd.how.length+' ขั้น)','อ่านประโยคภาษาไทย แล้วถามทีละขั้น: ประธานคืออะไร? กริยารูปไหน? กด → เปิดทีละส่วน','เมื่อครบทุกส่วน กด → แสดงประโยคเต็ม แตะ 🔊 ให้พูดตาม','ให้นักเรียนเปลี่ยนประธาน/คำศัพท์ แล้วสร้างประโยคใหม่ของตัวเอง 1 ประโยค'],
+          ans:bd.items.map(it=>it.en).join('<br>')},tools:['picker','timer']});
+      [['th2en','Translate: Thai → English','แปลไทย → อังกฤษ'],['en2th','Translate: English → Thai','แปลอังกฤษ → ไทย']].forEach(([k,t,th])=>out.push({sec:g.sec,type:'trans',gstep:'translate',min:5,title:t,sub:nm,kick:'Step 7 · Translate · '+th,dir:k,items:bd[k],
+        notes:{goal:k==='th2en'?'แปลประโยคภาษาไทยเป็นภาษาอังกฤษโดยใช้ขั้นตอนสร้างประโยค':'แปลประโยคภาษาอังกฤษเป็นภาษาไทย เพื่อเช็กว่าเข้าใจความหมายของโครงสร้าง',
+          say:k==='th2en'?['Translate into English. Think: subject, verb form, then the rest.','Check with your partner.']:['What does it mean in Thai?','Which words tell you the time or the meaning?'],
+          do:k==='th2en'?['ให้เขียนคำแปลลงสมุดทีละข้อ 4–5 นาที (⏲️)','สุ่มเลขที่ (🎯) อ่านคำแปล ให้เพื่อนช่วยตรวจตามขั้นตอนสร้างประโยค','กด → เฉลยทีละข้อ แตะ 🔊 ให้พูดตาม','ยอมรับคำแปลอื่นที่ถูกไวยากรณ์และความหมายเดียวกัน']:['อ่านประโยคภาษาอังกฤษพร้อมกัน (แตะ 🔊)','ให้คู่ช่วยกันแปลเป็นภาษาไทยปากเปล่า','กด → เฉลยทีละข้อ ชี้คำที่บอกความหมาย (เช่น เวลา, ever, for/since)','ยอมรับคำแปลไทยสำนวนอื่นที่ความหมายถูกต้อง'],
+          ans:bd[k].map(x=>x[1]).join('<br>')},tools:['timer','picker']}))}}
     {const pr=((window.TEACH_GD_PRAC||{})[u.n]||{})[g.sec];if(pr)out.push({sec:g.sec,type:'gaps',gstep:'practice',min:5,title:'Practice: all the rules',sub:nm,kick:'Practice · ฝึกทุกกฎ',items:pr,
       notes:{goal:'ฝึกทุกกฎของเรื่องนี้ (รวมรายละเอียด)',say:['Complete the sentences. Think about the rules.'],do:['ทำในสมุด 3 นาที','สุ่มเลขที่ตอบ แล้วกด → เฉลยทีละข้อ','ข้อที่ผิดเยอะ ย้อนไปดูสไลด์ Rule ที่เกี่ยวข้อง'],ans:pr.map(s=>(s.match(/\[([^\]]+)\]/g)||[]).join(' ')).join(' · ')},tools:['timer','picker']})}
   }
@@ -269,6 +279,12 @@ const R={
    <div class="qbig an" style="--i:2">❓ ${md(sl.q)}</div>
    ${sl.frame?`<div class="tframe an" style="--i:3">🗣️ ${md(sl.frame)}</div>`:''}
    <div class="gqa">${sl.ans.map((a,i)=>`<div class="gqb st ${i%2?'r':''}"><span class="av">${['🧑','👧','👦','👩'][i%4]}</span><span class="bb">${md(a)}</span></div>`).join('')}</div></div></div>`},
+ build(sl){const pal=['#c93a70','#2f6fb3','#2f8a4f','#a0662b','#7b4bb5','#13867a','#c2410c'];const lab={};let li=0;const col=l=>lab[l]||(lab[l]=pal[li++%pal.length]);
+   return `<div class="sl">${head(sl)}<div class="body"><div class="bhow an" style="--i:2">${(sl.how||[]).map((h,i)=>`<span><b>${i+1}</b>${md(h)}</span>`).join('<i>→</i>')}</div>
+   <div class="bld">${sl.items.map((it,i)=>`<div class="bi an" style="--i:${3+i}"><div class="bth"><span class="bk">${it.k||''}</span>🇹🇭 ${it.th}</div>
+   <div class="bparts">${it.parts.map((p,j)=>`<div class="bp st" style="--c:${col(p[1])}"><small>${j+1} · ${p[1]}</small><b>${p[0]}</b></div>`).join('')}<div class="ben st">= ${md(it.en)} <button class="spk" data-say="${esc(it.en)}">🔊</button></div></div></div>`).join('')}</div></div></div>`},
+ trans(sl){const en=sl.dir!=='th2en';
+   return `<div class="sl">${head(sl)}<div class="body"><div class="glist trl">${sl.items.map((x,i)=>`<div class="gitem an" style="--i:${2+i}"><span class="no">${i+1}</span><span class="src">${en?'🇬🇧':'🇹🇭'} ${md(x[0])}</span><span class="arr">→</span><span class="gp"><span class="gb">?</span><span class="ga">${esc(x[1])}</span></span><button class="spk" data-say="${esc(en?x[0]:x[1])}">🔊</button></div>`).join('')}</div></div></div>`},
  ccq(sl){return `<div class="sl">${head(sl)}<div class="body">
    <div class="ccx an" style="--i:2">${(sl.ex||[]).map(e=>`<div>“${md(e)}”</div>`).join('')}</div>
    <div class="ccl">${sl.items.map((c,i)=>`<div class="cc an" style="--i:${3+i}"><span class="n">${i+1}</span><span class="t">${md(c[0])}</span><span class="yn st ${/^yes/i.test(c[1])?'y':/^no/i.test(c[1])?'n':''}">${/^yes/i.test(c[1])?'👍 ':/^no/i.test(c[1])?'👎 ':''}${md(c[1])}</span></div>`).join('')}</div></div></div>`},
