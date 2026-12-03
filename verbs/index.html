@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>บทที่ 9 · Irregular Verbs · M3</title>
+<title>Irregular Verbs · บทเสริม M3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -127,6 +127,52 @@ tbody tr:nth-child(even){background:#fbf5fd}
 .tile.open{background:#fff;color:var(--ink);border:3px solid var(--org);box-shadow:0 6px 0 var(--line)}
 .tile.v1.open{border-color:var(--teal)}
 .tile.done{background:var(--green);color:#fff;box-shadow:0 6px 0 #157338;cursor:default}
+/* games */
+.ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.gcard{position:relative;text-align:left;border:0;border-radius:24px;padding:18px 18px 20px;min-height:160px;cursor:pointer;color:#fff;background:var(--c);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 70%,#000);display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.gcard:hover{filter:brightness(1.08)}
+.gcard:active{transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.gcard b{font:700 24px/1.15 Kanit,sans-serif}
+.gcard small{font:500 15px/1.4 Kanit,sans-serif;opacity:.95}
+.gic{font-size:40px;line-height:1}
+.gbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.back{min-height:48px;font-size:16px;padding:8px 16px}
+.sky{position:relative;height:min(56vh,440px);min-height:300px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#1b2a6b 0%,#4c3a9e 55%,#a54ca8 100%);box-shadow:inset 0 -14px 0 #2a7a3c}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:3px;background:#ff8fb0;opacity:.6}
+.drop{position:absolute;top:0;padding:8px 14px;border-radius:16px;background:#fff;color:#21122c;font:900 clamp(20px,2.6vw,28px) Nunito,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.25);white-space:nowrap;will-change:transform}
+.drop i{font:700 14px Kanit,sans-serif;font-style:normal;color:#fff;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.drop i.k1{background:var(--green)}.drop i.k2{background:var(--org)}
+.drop.pop{animation:pop .3s forwards}
+@keyframes pop{to{transform:var(--t) scale(1.6);opacity:0}}
+.sky-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px;font:600 19px Kanit,sans-serif;z-index:2}
+.sky-msg:empty{display:none}
+.sky-msg b{display:block;font:900 clamp(40px,7vw,64px) Nunito,sans-serif}
+.sky.hit{animation:hit .35s}
+@keyframes hit{0%,100%{filter:none}50%{filter:brightness(1.6) saturate(2) hue-rotate(-40deg)}}
+.rform{display:flex;gap:10px;margin-top:12px}
+.rform .vin{flex:1;min-height:58px}
+.vin.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hearts{color:var(--red);letter-spacing:2px}
+.tfcard{min-height:260px;display:grid;place-items:center;text-align:center}
+.tfcard .q{font:900 clamp(40px,8vw,80px)/1.1 Nunito,sans-serif;color:var(--pur2)}
+.tfcard .q small{display:inline-block;font:700 clamp(16px,2vw,22px) Kanit,sans-serif;color:#fff;background:var(--org);border-radius:10px;padding:2px 10px;vertical-align:middle;margin:0 8px}
+.tfcard .m{font:600 clamp(20px,2.6vw,26px) Kanit,sans-serif;color:var(--mute);margin-top:10px}
+.tfcard.ok{background:#e7f6ec;border-color:var(--green)}.tfcard.no{background:#fdeaea;border-color:var(--red)}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tfb .btn{min-height:84px;font-size:clamp(24px,3.4vw,34px)}
+.tfno{background:var(--red);border-color:#a52323;box-shadow:0 6px 0 #a52323}
+.tfyes{background:var(--green);border-color:#157338;box-shadow:0 6px 0 #157338}
+.scard{min-height:200px;display:grid;place-items:center;text-align:center}
+.scard .w{font:900 clamp(48px,9vw,88px)/1 Nunito,sans-serif;color:var(--pur2)}
+.baskets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.bk{border:0;border-radius:0 0 34px 34px;min-height:120px;cursor:pointer;color:#fff;font-family:Kanit,sans-serif;box-shadow:0 8px 0 rgba(0,0,0,.2);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 8px,transparent 8px 22px)}
+.bk b{display:block;font:900 clamp(30px,5vw,46px) Nunito,sans-serif}
+.bk small{font-size:15px}
+.bk.yes{animation:bounce .4s}.bk.nope{animation:shake .3s}
+@keyframes bounce{40%{transform:translateY(-12px) scale(1.05)}}
+.endbox{text-align:center}
+.endbox .big{font-size:clamp(56px,10vw,90px)}
 /* ranking */
 .rk-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
 .rk-head select{font:600 17px Kanit,sans-serif;min-height:48px;border-radius:14px;border:3px solid var(--pur);padding:6px 12px;background:#fff;color:var(--ink)}
@@ -155,6 +201,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
 .card{border-radius:20px;padding:16px 12px}.btn{font-size:17px;padding:10px 16px;min-height:52px}.ctrl .btn{flex:1 1 40%}
 .team{padding:10px 12px}.team b{font-size:34px}.medal{width:32px;height:32px;font-size:15px}
 }
+@media(max-width:600px){.gcard{min-height:0;padding:14px}.gic{font-size:32px}.gcard b{font-size:21px}.sky{height:52vh;min-height:280px}.tfb .btn{min-height:70px}.bk{min-height:100px}.rform .btn{padding:8px 14px}}
 @media(max-width:380px){.set small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -163,7 +210,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
 <div id="page"><div id="vb">
 <div class="hd">
   <div class="top">
-    <h1><span class="wheel" aria-hidden="true"></span><span><small>บทที่ 9 · ทบทวนท้ายเล่ม</small>Irregular Verbs</span></h1>
+    <h1><span class="wheel" aria-hidden="true"></span><span><small>บทเสริมท้ายเล่ม · ต่อจาก Unit 8</small>Irregular Verbs</span></h1>
     <div class="set" id="set" role="group" aria-label="เลือกพาร์ท">
       <button data-s="1" class="on">Part 1<small>be–eat</small></button>
       <button data-s="2">Part 2<small>fall–hit</small></button>
@@ -176,17 +223,16 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <button data-v="list" class="on">ตาราง<small>Word list</small></button>
     <button data-v="flash">บัตรคำ<small>Flashcards</small></button>
     <button data-v="fill">ฝึกเติม<small>Practice</small></button>
+    <button data-v="games" class="star">เกม<small>5 เกมสนุก</small></button>
     <button data-v="mission" class="star">ภารกิจ<small>จับเวลา · เก็บคะแนน</small></button>
-    <button data-v="memo">จับคู่<small>Memory</small></button>
     <button data-v="rank">อันดับ<small>Top 10 ในห้อง</small></button>
-    <button data-v="battle">แข่งทีม<small>ในห้องเรียน</small></button>
     <button data-v="stats" class="tonly">สถิติครู<small>ใครเข้ามาทำมากสุด</small></button>
   </nav>
 </div>
 <main>
   <section class="view on" id="list">
     <div class="scroll"><table class="wl"><thead><tr><th>ลำดับ</th><th>V1<span class="long"> (Base form)</span></th><th>V2<span class="long"> (Simple past)</span></th><th>V3<span class="long"> (Past participle)</span></th><th>ความหมาย</th></tr></thead><tbody id="tbody"></tbody></table></div>
-    <p class="note">ท่องจากตาราง → ฝึกด้วยบัตรคำและฝึกเติม → ทำภารกิจจับเวลาเพื่อขึ้นอันดับของห้อง</p>
+    <p class="note">ท่องจากตาราง → ฝึกด้วยบัตรคำ ฝึกเติม และเกม → ทำภารกิจจับเวลาเพื่อขึ้นอันดับของห้อง</p>
   </section>
 
   <section class="view" id="flash">
@@ -209,9 +255,41 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <p class="note">ฝึกได้ไม่จำกัด ไม่เก็บคะแนน · พร้อมแล้วไปที่ “ภารกิจ”</p>
   </section>
 
+  <section class="view" id="games">
+    <div class="ghub">
+      <button class="gcard" data-goto="rain" style="--c:#0a7fa8"><span class="gic">🌧️</span><b>ฝนคำกริยา</b><small>คำตกลงมา พิมพ์ V2 / V3 ให้ทันก่อนถึงพื้น · 3 หัวใจ</small></button>
+      <button class="gcard" data-goto="tf" style="--c:#1e9e4a"><span class="gic">⚡</span><b>ถูกหรือผิด 60 วิ</b><small>ตัดสินให้ไวที่สุด ตอบถูกติดกันได้คอมโบ · ใช้ทั้งห้องได้ (ยกมือ ✓ ✗)</small></button>
+      <button class="gcard" data-goto="sort" style="--c:#f08a1c"><span class="gic">🧺</span><b>ตะกร้า 3 ช่อง</b><small>คำนี้เป็น V1, V2 หรือ V3? โยนลงตะกร้าให้ถูก 15 คำ</small></button>
+      <button class="gcard" data-goto="memo" style="--c:#7b2f9e"><span class="gic">🃏</span><b>จับคู่ความจำ</b><small>เปิดการ์ดหาคู่ V1–V2, V1–V3 หรือความหมาย</small></button>
+      <button class="gcard" data-goto="battle" style="--c:#e2357a"><span class="gic">🏁</span><b>แข่งทีม A–B</b><small>ครูฉายบนจอ แบ่ง 2 ทีม ตอบภายใน 15 วินาที</small></button>
+    </div>
+    <p class="note">เล่นได้ไม่จำกัด ทุกครั้งที่เล่นจบนับเป็นการฝึก 1 ครั้ง (ครูเห็นว่าใครฝึกบ่อย) · อันดับในห้องใช้คะแนนจาก “ภารกิจ”</p>
+  </section>
+
+  <section class="view" id="rain">
+    <div class="gbar"><button class="btn ghost back" data-goto="games">← เลือกเกม</button><div class="score" style="margin:0"><span>แตกแล้ว <b id="rScore">0</b></span><span>หัวใจ <b id="rLife" class="hearts">♥♥♥</b></span><span>ระดับ <b id="rLvl">1</b></span></div></div>
+    <div class="sky" id="sky"><div class="sky-msg" id="skyMsg"></div></div>
+    <form class="rform" id="rForm" autocomplete="off"><input class="vin" id="rIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="พิมพ์ V2 / V3 ตามป้าย" aria-label="คำตอบ"><button class="btn go" type="submit">ยิง!</button></form>
+  </section>
+
+  <section class="view" id="tf">
+    <div class="gbar"><button class="btn ghost back" data-goto="games">← เลือกเกม</button><div class="score" style="margin:0"><span>เวลา <b id="tTime">60</b></span><span>คะแนน <b id="tScore">0</b></span><span>คอมโบ <b id="tCombo">0</b></span></div></div>
+    <div class="card tfcard" id="tfCard"></div>
+    <div class="tfb"><button class="btn tfno" id="tfNo" aria-label="ผิด">✗ ผิด</button><button class="btn tfyes" id="tfYes" aria-label="ถูก">✓ ถูก</button></div>
+    <p class="note">ใช้คีย์บอร์ดได้: ← ผิด · → ถูก</p>
+  </section>
+
+  <section class="view" id="sort">
+    <div class="gbar"><button class="btn ghost back" data-goto="games">← เลือกเกม</button><div class="score" style="margin:0"><span>ข้อ <b id="sNo">1</b>/15</span><span>ถูก <b id="sOk">0</b></span><span>เวลา <b id="sTime">0</b> วิ</span></div></div>
+    <div class="card scard" id="sCard"></div>
+    <div class="baskets" id="baskets"><button class="bk f1" data-k="0"><b>V1</b><small>Base form</small></button><button class="bk f2" data-k="1"><b>V2</b><small>Simple past</small></button><button class="bk f3" data-k="2"><b>V3</b><small>Past participle</small></button></div>
+    <p class="msg" id="sMsg"></p>
+  </section>
+
   <section class="view" id="mission"><div id="mbox"></div></section>
 
   <section class="view" id="memo">
+    <div class="gbar"><button class="btn ghost back" data-goto="games">← เลือกเกม</button></div>
     <div class="mtop">
       <div class="mset" id="mset" role="group" aria-label="แบบจับคู่">
         <button data-m="1" class="on">V1 ↔ V2</button><button data-m="2">V1 ↔ V3</button><button data-m="3">V1 ↔ ความหมาย</button>
@@ -233,6 +311,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
   </section>
 
   <section class="view" id="battle">
+    <div class="gbar"><button class="btn ghost back" data-goto="games">← เลือกเกม</button></div>
     <div class="teams"><div class="team ta on" id="tA"><span>ทีม A</span><b id="sA">0</b></div><div class="team tb" id="tB"><span>ทีม B</span><b id="sB">0</b></div></div>
     <div class="card">
       <div class="timer"><i id="bar"></i></div>
@@ -277,6 +356,7 @@ let part=LS.get("m3:verbs:part","1");if(!CUT[part])part="1";
 const words=()=>D.slice(CUT[part][0],CUT[part][1]);
 const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 
+const fake=v=>/e$/.test(v)?v+"d":v+"ed";
 /* sound */
 let ac=null;
 const tone=(f,t,d,type)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.16,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}};
@@ -377,6 +457,78 @@ $("mgrid").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b|
 $("mnew").addEventListener("click",mNew);
 $("mset").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mMode=+b.dataset.m;document.querySelectorAll("#mset button").forEach(x=>x.classList.toggle("on",x===b));mNew()});
 
+/* game: verb rain */
+let RN=null;
+const rIntro=()=>{rStop();$("rScore").textContent=0;$("rLife").textContent="♥♥♥";$("rLvl").textContent=1;$("sky").querySelectorAll(".drop").forEach(d=>d.remove());
+  $("skyMsg").innerHTML=`<div><b>ฝนคำกริยา</b>คำกริยาจะตกลงมาพร้อมป้าย <span style="background:#1e9e4a;padding:0 8px;border-radius:8px">V2</span> หรือ <span style="background:#f08a1c;padding:0 8px;border-radius:8px">V3</span><br>พิมพ์รูปที่ป้ายบอกแล้วกด Enter ก่อนคำตกถึงพื้น<div class="row ctrl"><button class="btn go" id="rGo" type="button">▶ เริ่มเล่น</button></div></div>`;
+  $("rGo").addEventListener("click",rStart)};
+function rStop(){if(RN){cancelAnimationFrame(RN.raf);RN.run=false}}
+function rStart(){rStop();$("sky").querySelectorAll(".drop").forEach(d=>d.remove());$("skyMsg").innerHTML="";
+  RN={run:true,drops:[],score:0,life:3,miss:0,last:performance.now(),spawn:0,gap:2600,speed:34,t0:Date.now(),raf:0};$("rIn").value="";$("rIn").focus();RN.raf=requestAnimationFrame(rLoop)}
+function rSpawn(){const sky=$("sky"),w=pick(words()),k=Math.random()<.5?1:2,el=document.createElement("div");
+  el.className="drop";el.innerHTML=`${esc(w[0])}<i class="k${k}">V${k+1}</i>`;sky.appendChild(el);
+  const x=Math.random()*Math.max(10,sky.clientWidth-el.offsetWidth-10)+5;el.style.left=x+"px";RN.drops.push({el,w,k,y:-50})}
+function rLoop(t){if(!RN||!RN.run)return;const dt=Math.min(.05,(t-RN.last)/1000);RN.last=t;RN.spawn-=dt*1000;
+  if(RN.spawn<=0){rSpawn();RN.spawn=RN.gap}
+  const floor=$("sky").clientHeight-14;
+  RN.drops.slice().forEach(d=>{d.y+=RN.speed*dt;d.el.style.setProperty("--t",`translateY(${d.y}px)`);d.el.style.transform=`translateY(${d.y}px)`;
+    if(d.y+d.el.offsetHeight>=floor){d.el.remove();RN.drops.splice(RN.drops.indexOf(d),1);RN.life--;RN.miss++;bad();
+      const sky=$("sky");sky.classList.remove("hit");void sky.offsetWidth;sky.classList.add("hit");$("rLife").textContent="♥".repeat(Math.max(0,RN.life))+"♡".repeat(3-Math.max(0,RN.life));
+      const f=document.createElement("div");f.className="drop";f.style.cssText=`left:${d.el.style.left};transform:translateY(${floor-60}px);background:#ffe3e3`;f.textContent=`${d.w[0]} → ${d.w[d.k].split("/")[0]}`;$("sky").appendChild(f);setTimeout(()=>f.remove(),1400);
+      if(RN.life<=0)return rEnd()}});
+  RN.raf=requestAnimationFrame(rLoop)}
+function rShoot(e){e.preventDefault();if(!RN||!RN.run)return;const inp=$("rIn"),v=inp.value;if(!v.trim())return;
+  const hit=RN.drops.filter(d=>accept(d.w[d.k],v)).sort((a,b)=>b.y-a.y)[0];
+  if(hit){RN.drops.splice(RN.drops.indexOf(hit),1);hit.el.classList.add("pop");setTimeout(()=>hit.el.remove(),300);RN.score++;good();inp.value="";
+    $("rScore").textContent=RN.score;if(RN.score%5===0){RN.speed+=7;RN.gap=Math.max(1000,RN.gap-260);$("rLvl").textContent=1+RN.score/5}}
+  else{inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");tone(200,0,.12,"square")}}
+function rEnd(){RN.run=false;cancelAnimationFrame(RN.raf);const s=RN.score,secs=Math.round((Date.now()-RN.t0)/1000),best=LS.get("m3:verbs:rain",0);if(s>best)LS.set("m3:verbs:rain",s);
+  setTimeout(()=>{$("sky").querySelectorAll(".drop").forEach(d=>d.remove());
+    $("skyMsg").innerHTML=`<div><b>${s}</b>คำที่ยิงแตก · ${s>best?"🎉 สถิติใหม่!":"สถิติของฉัน "+Math.max(best,s)+" คำ"}<div class="row ctrl"><button class="btn go" id="rGo" type="button">↺ เล่นอีกครั้ง</button></div></div>`;$("rGo").addEventListener("click",rStart)},500);
+  const mx=Math.min(100,s+RN.miss);record("rain",Math.min(s,mx),Math.max(1,mx),secs)}
+$("rForm").addEventListener("submit",rShoot);
+
+/* game: right or wrong, 60 seconds */
+let TF=null;
+const tfIntro=()=>{tfStop();$("tTime").textContent=60;$("tScore").textContent=0;$("tCombo").textContent=0;$("tfCard").className="card tfcard";
+  $("tfCard").innerHTML=`<div><div class="q" style="font-size:clamp(30px,5vw,48px)">ถูกหรือผิด?</div><div class="m">ดูคู่คำกริยาแล้วตัดสินให้ไว 60 วินาที · ตอบถูกติดกัน 5 ข้อ ได้โบนัส +2</div><div class="row ctrl"><button class="btn go" id="tfGo">▶ เริ่มเลย</button></div></div>`;
+  $("tfGo").addEventListener("click",tfStart)};
+function tfStop(){if(TF)clearInterval(TF.id)}
+function tfStart(){tfStop();TF={left:60,score:0,ok:0,n:0,combo:0,cur:null,lock:false,id:0};TF.id=setInterval(()=>{TF.left--;$("tTime").textContent=TF.left;if(TF.left<=0)tfEnd()},1000);tfNext()}
+function tfNext(){const w=pick(words()),k=1+Math.floor(Math.random()*2),right=w[k];let shown,truth=Math.random()<.5;
+  if(truth)shown=right.split("/")[0];else{const opts=[fake(w[0]),w[0],w[k===1?2:1].split("/")[0],pick(D.filter(x=>x[0]!==w[0]))[k].split("/")[0]].filter(o=>!accept(right,o));
+    if(opts.length)shown=pick(opts);else{truth=true;shown=right.split("/")[0]}}
+  TF.cur={truth,w,k,shown};TF.lock=false;$("tfCard").className="card tfcard";
+  $("tfCard").innerHTML=`<div><div class="q">${esc(w[0])}<small>V${k+1}</small>${esc(shown)}</div><div class="m">${esc(w[3])}</div></div>`}
+function tfAns(say){if(!TF||TF.left<=0||TF.lock||!TF.cur)return;TF.lock=true;TF.n++;const ok=say===TF.cur.truth;
+  if(ok){TF.ok++;TF.combo++;TF.score+=1+(TF.combo%5===0?2:0);good()}else{TF.combo=0;bad()}
+  $("tScore").textContent=TF.score;$("tCombo").textContent=TF.combo;$("tfCard").classList.add(ok?"ok":"no");
+  if(!ok)$("tfCard").querySelector(".m").textContent=`${TF.cur.w[0]} → V${TF.cur.k+1} = ${TF.cur.w[TF.cur.k]}`;
+  setTimeout(()=>{if(TF.left>0)tfNext()},ok?350:1300)}
+function tfEnd(){tfStop();TF.left=0;const best=LS.get("m3:verbs:tf",0);if(TF.score>best)LS.set("m3:verbs:tf",TF.score);
+  $("tfCard").className="card tfcard";$("tfCard").innerHTML=`<div class="endbox"><div class="big">${TF.score}</div><div class="m">ถูก ${TF.ok} จาก ${TF.n} ข้อ · ${TF.score>best?"🎉 สถิติใหม่!":"สถิติของฉัน "+Math.max(best,TF.score)}</div><div class="row ctrl"><button class="btn go" id="tfGo">↺ เล่นอีกครั้ง</button></div></div>`;
+  $("tfGo").addEventListener("click",tfStart);const n=Math.min(100,Math.max(1,TF.n));record("tf",Math.min(TF.ok,n),n,60)}
+$("tfYes").addEventListener("click",()=>tfAns(true));$("tfNo").addEventListener("click",()=>tfAns(false));
+
+/* game: sort into V1 / V2 / V3 baskets */
+let SO=null;const SN=15;
+const soIntro=()=>{if(SO)clearInterval(SO.id);SO=null;$("sNo").textContent=1;$("sOk").textContent=0;$("sTime").textContent=0;$("sMsg").textContent="";
+  $("sCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">ตะกร้า 3 ช่อง</div><p class="m" style="font:500 18px Kanit,sans-serif;color:var(--mute)">คำที่ขึ้นมาเป็นรูป V1, V2 หรือ V3? แตะตะกร้าให้ถูก ${SN} คำ (บางคำใส่ได้มากกว่า 1 ตะกร้า)</p><div class="row ctrl"><button class="btn go" id="soGo">▶ เริ่มเลย</button></div></div>`;
+  $("soGo").addEventListener("click",soStart)};
+function soStart(){const list=[];const pool=shuffle(words());for(let i=0;i<SN;i++){const w=pool[i%pool.length],k=Math.floor(Math.random()*3);list.push({w,word:w[k].split("/")[pick([0,w[k].includes("/")?1:0])]})}
+  SO={list,i:0,ok:0,t0:Date.now(),lock:false,id:setInterval(()=>{$("sTime").textContent=Math.round((Date.now()-SO.t0)/1000)},1000)};soDraw()}
+function soDraw(){const c=SO.list[SO.i];$("sNo").textContent=SO.i+1;$("sMsg").textContent="";$("sCard").innerHTML=`<div><div class="w">${esc(c.word)}</div><div class="hint">${esc(c.w[3])}</div></div>`;SO.lock=false}
+$("baskets").addEventListener("click",e=>{const b=e.target.closest(".bk");if(!b||!SO||SO.lock)return;SO.lock=true;const c=SO.list[SO.i],k=+b.dataset.k,ok=accept(c.w[k],c.word);
+  b.classList.remove("yes","nope");void b.offsetWidth;b.classList.add(ok?"yes":"nope");
+  if(ok){SO.ok++;good();$("sMsg").textContent="ถูกต้อง!"}else{bad();const right=[0,1,2].filter(x=>accept(c.w[x],c.word)).map(x=>"V"+(x+1)).join(" หรือ ");$("sMsg").textContent=`${c.word} เป็น ${right} ของ ${c.w[0]} (${c.w.slice(0,3).join(" – ")})`}
+  $("sOk").textContent=SO.ok;
+  setTimeout(()=>{SO.i++;if(SO.i<SN)soDraw();else soEnd()},ok?450:1800)});
+function soEnd(){clearInterval(SO.id);$("sMsg").textContent="";const secs=Math.max(1,Math.round((Date.now()-SO.t0)/1000));
+  $("sCard").innerHTML=`<div class="endbox"><div class="big">${SO.ok}<span style="font-size:.45em;color:var(--mute)">/${SN}</span></div><div class="hint" style="font-size:19px">⏱ ${mmss(secs)} นาที</div><div class="row ctrl"><button class="btn go" id="soGo">↺ เล่นอีกครั้ง</button></div></div>`;
+  $("soGo").addEventListener("click",soStart);record("sort",SO.ok,SN,secs);SO=null}
+document.addEventListener("keydown",e=>{if(view==="tf"){if(e.key==="ArrowRight"){e.preventDefault();tfAns(true)}if(e.key==="ArrowLeft"){e.preventDefault();tfAns(false)}}
+  if(view==="sort"&&["1","2","3"].includes(e.key)){const b=document.querySelector(`.bk[data-k="${+e.key-1}"]`);b&&b.click()}});
+
 /* class ranking */
 let rkClass=ME?ME.cls:"";
 const medal=r=>`<span class="medal ${r<=3?"m"+r:""}">${r}</span>`;
@@ -405,7 +557,6 @@ async function stLoad(){const body=$("stBody");if(!TEACHER){body.innerHTML="";re
 $("stRe").addEventListener("click",stLoad);$("stCls").addEventListener("change",stLoad);
 
 /* team battle */
-const fake=v=>/e$/.test(v)?v+"d":v+"ed";
 let team=0,sc=[0,0],bAns="",bLock=false,tLeft=0,tId=null;const TIME=15;
 const tick=()=>{tLeft--;$("bar").style.width=Math.max(0,tLeft/TIME*100)+"%";if(tLeft<=0){clearInterval(tId);if(!bLock)bEnd(null)}};
 const bEnd=btn=>{bLock=true;clearInterval(tId);const ok=btn&&btn.dataset.a===bAns;
@@ -426,17 +577,19 @@ $("breset").addEventListener("click",()=>{sc=[0,0];team=0;$("sA").textContent=0;
 
 /* tabs and parts */
 let view="list";
-const show=v=>{if(v==="stats"&&!TEACHER)v="list";view=v;
-  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+const GAMES=["games","rain","tf","sort","memo","battle"];
+const show=v=>{if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();view=v;
+  const tab=GAMES.includes(v)?"games":v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
   if(v!=="memo")mStop();
   if(v==="rank")rkLoad();if(v==="stats")stLoad();
-  if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v)};
+  if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
+  if(GAMES.includes(v)&&v!=="games")window.scrollTo({top:document.querySelector("main").offsetTop-10,behavior:"smooth"})};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
-document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)show(g.dataset.goto)});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){e.preventDefault();show(g.dataset.goto)}});
 const setPart=p=>{part=p;LS.set("m3:verbs:part",p);document.querySelectorAll("#set button").forEach(x=>x.classList.toggle("on",x.dataset.s===p));
-  tRender();fReset();gNew();mNew();mIntro();bNew(false);if(view==="rank")rkLoad()};
+  tRender();fReset();gNew();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro();if(view==="rank")rkLoad()};
 $("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
 function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังทำภารกิจ · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
 document.addEventListener("keydown",e=>{if(view!=="flash"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")fGo(1);if(e.key==="ArrowLeft")fGo(-1);if(e.key===" "){e.preventDefault();flip=!flip;fRender()}});
