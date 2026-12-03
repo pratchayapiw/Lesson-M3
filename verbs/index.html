@@ -94,7 +94,7 @@ tbody tr:nth-child(even){background:#fbf5fd}
 .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
 .rules{margin:10px 0 0;padding-left:1.2em;font:500 17px Kanit,sans-serif}
 .rules li{margin:4px 0}
-.badge{display:grid;place-items:center;aspect-ratio:1;max-width:240px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,transparent 45%),conic-gradient(#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0);box-shadow:0 12px 0 #e3cfee}
+.badge{display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:240px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,transparent 45%),conic-gradient(#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0);box-shadow:0 12px 0 #e3cfee}
 .badge div{width:72%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:900 46px/1 Nunito,sans-serif;color:var(--pur2)}
 .badge small{display:block;font:600 15px Kanit,sans-serif;color:var(--mute)}
 .res{text-align:center}
@@ -173,6 +173,32 @@ tbody tr:nth-child(even){background:#fbf5fd}
 @keyframes bounce{40%{transform:translateY(-12px) scale(1.05)}}
 .endbox{text-align:center}
 .endbox .big{font-size:clamp(56px,10vw,90px)}
+/* ranking list */
+.rkcard{margin-top:18px}
+.rkl{display:grid;gap:6px}
+.rkr{display:grid;grid-template-columns:52px minmax(0,1fr) 92px 76px 64px;gap:10px;align-items:center;padding:8px 12px;border-radius:16px;background:#fbf5fd;border:2px solid transparent;position:relative}
+.rkr.hd{background:none;padding-block:0;font:700 14px Kanit,sans-serif;color:var(--mute)}
+.rkr .n{font:600 18px/1.25 Kanit,sans-serif}
+.rkr .n small{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.rkr .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.rkr .r b{font:900 22px Nunito,sans-serif}
+.rkr.top{background:linear-gradient(90deg,#fff6cf,#fbf5fd)}
+.rkr.me{background:#fff3c4;border-color:var(--gold);box-shadow:0 6px 16px rgba(242,194,27,.35);z-index:2}
+.rkr.me.top .medal{animation:crown 1.6s ease-in-out infinite}
+@keyframes crown{50%{transform:scale(1.18) rotate(-8deg)}}
+.mv{display:inline-block;margin-left:8px;font:700 14px Kanit,sans-serif;border-radius:999px;padding:1px 10px;vertical-align:middle}
+.mv.up{background:var(--green);color:#fff}.mv.dn{background:#f3d6d6;color:#a52323}
+.mv.pop{animation:mvpop .6s 2}
+@keyframes mvpop{40%{transform:scale(1.35) translateY(-3px)}}
+.cele{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(40,10,60,.45);overflow:hidden;cursor:pointer}
+.cele i{position:absolute;top:-20px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+.cele-box{position:relative;z-index:2;background:#fff;border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:celeIn .6s cubic-bezier(.2,1.6,.4,1) both;max-width:90vw}
+.cele-cup{font-size:72px;line-height:1;animation:crown 1.2s ease-in-out infinite}
+.cele-box b{display:block;font:900 clamp(34px,6vw,52px) Kanit,sans-serif;color:var(--pur2)}
+.cele-box span{display:block;font:600 20px Kanit,sans-serif}
+.cele-box small{display:block;color:var(--mute);margin-top:6px;font:500 14px Kanit,sans-serif}
+@keyframes celeIn{from{transform:scale(.3);opacity:0}}
 /* ranking */
 .rk-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
 .rk-head select{font:600 17px Kanit,sans-serif;min-height:48px;border-radius:14px;border:3px solid var(--pur);padding:6px 12px;background:#fff;color:var(--ink)}
@@ -201,7 +227,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
 .card{border-radius:20px;padding:16px 12px}.btn{font-size:17px;padding:10px 16px;min-height:52px}.ctrl .btn{flex:1 1 40%}
 .team{padding:10px 12px}.team b{font-size:34px}.medal{width:32px;height:32px;font-size:15px}
 }
-@media(max-width:600px){.gcard{min-height:0;padding:14px}.gic{font-size:32px}.gcard b{font-size:21px}.sky{height:52vh;min-height:280px}.tfb .btn{min-height:70px}.bk{min-height:100px}.rform .btn{padding:8px 14px}}
+@media(max-width:600px){.rkr{grid-template-columns:40px minmax(0,1fr) 64px 52px;gap:6px;padding:8px}.rkr .pl{display:none}.rkr .n{font-size:16px}.rkr .r b{font-size:19px}.mv{margin:2px 0 0;display:table}.gcard{min-height:0;padding:14px}.gic{font-size:32px}.gcard b{font-size:21px}.sky{height:52vh;min-height:280px}.tfb .btn{min-height:70px}.bk{min-height:100px}.rform .btn{padding:8px 14px}}
 @media(max-width:380px){.set small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -222,17 +248,15 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
   <nav class="tabs" id="tabs">
     <button data-v="list" class="on">ตาราง<small>Word list</small></button>
     <button data-v="flash">บัตรคำ<small>Flashcards</small></button>
-    <button data-v="fill">ฝึกเติม<small>Practice</small></button>
     <button data-v="games" class="star">เกม<small>5 เกมสนุก</small></button>
-    <button data-v="mission" class="star">ภารกิจ<small>จับเวลา · เก็บคะแนน</small></button>
-    <button data-v="rank">อันดับ<small>Top 10 ในห้อง</small></button>
+    <button data-v="mission" class="star">ท้าชิง<small>จับเวลา · อันดับห้อง</small></button>
     <button data-v="stats" class="tonly">สถิติครู<small>ใครเข้ามาทำมากสุด</small></button>
   </nav>
 </div>
 <main>
   <section class="view on" id="list">
     <div class="scroll"><table class="wl"><thead><tr><th>ลำดับ</th><th>V1<span class="long"> (Base form)</span></th><th>V2<span class="long"> (Simple past)</span></th><th>V3<span class="long"> (Past participle)</span></th><th>ความหมาย</th></tr></thead><tbody id="tbody"></tbody></table></div>
-    <p class="note">ท่องจากตาราง → ฝึกด้วยบัตรคำ ฝึกเติม และเกม → ทำภารกิจจับเวลาเพื่อขึ้นอันดับของห้อง</p>
+    <p class="note">ท่องจากตาราง → ฝึกด้วยบัตรคำและเกม → ท้าชิงจับเวลาเพื่อขึ้นอันดับของห้อง</p>
   </section>
 
   <section class="view" id="flash">
@@ -245,16 +269,6 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     </div>
   </section>
 
-  <section class="view" id="fill">
-    <div class="card">
-      <p class="qmean" id="qmean"></p>
-      <div class="slots" id="slots"></div>
-      <div class="row ctrl"><button class="btn" id="gcheck">ตรวจคำตอบ</button><button class="btn ghost" id="gnext">ข้อต่อไป ▶</button></div>
-      <div class="score"><span>ถูก <b id="gok">0</b></span><span>ตอบแล้ว <b id="gall">0</b> ช่อง</span></div>
-    </div>
-    <p class="note">ฝึกได้ไม่จำกัด ไม่เก็บคะแนน · พร้อมแล้วไปที่ “ภารกิจ”</p>
-  </section>
-
   <section class="view" id="games">
     <div class="ghub">
       <button class="gcard" data-goto="rain" style="--c:#0a7fa8"><span class="gic">🌧️</span><b>ฝนคำกริยา</b><small>คำตกลงมา พิมพ์ V2 / V3 ให้ทันก่อนถึงพื้น · 3 หัวใจ</small></button>
@@ -263,7 +277,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
       <button class="gcard" data-goto="memo" style="--c:#7b2f9e"><span class="gic">🃏</span><b>จับคู่ความจำ</b><small>เปิดการ์ดหาคู่ V1–V2, V1–V3 หรือความหมาย</small></button>
       <button class="gcard" data-goto="battle" style="--c:#e2357a"><span class="gic">🏁</span><b>แข่งทีม A–B</b><small>ครูฉายบนจอ แบ่ง 2 ทีม ตอบภายใน 15 วินาที</small></button>
     </div>
-    <p class="note">เล่นได้ไม่จำกัด ทุกครั้งที่เล่นจบนับเป็นการฝึก 1 ครั้ง (ครูเห็นว่าใครฝึกบ่อย) · อันดับในห้องใช้คะแนนจาก “ภารกิจ”</p>
+    <p class="note">เล่นได้ไม่จำกัด ทุกครั้งที่เล่นจบนับเป็นการฝึก 1 ครั้ง (ครูเห็นว่าใครฝึกบ่อย) · อันดับในห้องใช้คะแนนจาก “ท้าชิง”</p>
   </section>
 
   <section class="view" id="rain">
@@ -286,7 +300,14 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <p class="msg" id="sMsg"></p>
   </section>
 
-  <section class="view" id="mission"><div id="mbox"></div></section>
+  <section class="view" id="mission"><div id="mbox"></div>
+    <div class="card rkcard" id="rkCard">
+      <div class="rk-head"><div><h2 id="rkT">🏆 Top 10</h2><span class="hint" id="rkSub"></span></div>
+        <div class="row" style="justify-content:flex-end"><select id="rkCls" hidden aria-label="เลือกห้อง"></select><button class="btn ghost" id="rkRe">↻ อัปเดต</button></div></div>
+      <div id="rkBody"></div>
+      <p class="note">เรียงจากคะแนนท้าชิงสูงสุด ถ้าคะแนนเท่ากัน ใช้เวลาน้อยกว่าได้อันดับดีกว่า · นับรอบที่ดีที่สุดของแต่ละคน</p>
+    </div>
+  </section>
 
   <section class="view" id="memo">
     <div class="gbar"><button class="btn ghost back" data-goto="games">← เลือกเกม</button></div>
@@ -299,15 +320,6 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <div class="grid" id="mgrid"></div>
     <p class="msg" id="mmsg"></p>
     <div class="row"><button class="btn" id="mnew">เล่นใหม่</button></div>
-  </section>
-
-  <section class="view" id="rank">
-    <div class="card">
-      <div class="rk-head"><div><h2 id="rkT">🏆 Top 10</h2><span class="hint" id="rkSub"></span></div>
-        <div class="row" style="justify-content:flex-end"><select id="rkCls" hidden aria-label="เลือกห้อง"></select><button class="btn ghost" id="rkRe">↻ อัปเดต</button></div></div>
-      <div class="scroll" id="rkBody"></div>
-      <p class="note">เรียงจากคะแนนภารกิจสูงสุด ถ้าคะแนนเท่ากัน ใช้เวลาน้อยกว่าได้อันดับดีกว่า · นับรอบที่ดีที่สุดของแต่ละคน</p>
-    </div>
   </section>
 
   <section class="view" id="battle">
@@ -324,7 +336,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
 
   <section class="view" id="stats">
     <div class="card">
-      <div class="rk-head"><div><h2>👩‍🏫 นักเรียนที่เข้ามาทำมากที่สุด 10 อันดับ</h2><span class="hint">นับทุกครั้งที่ทำภารกิจจบ และเล่นจับคู่ครบ ทุกพาร์ท</span></div>
+      <div class="rk-head"><div><h2>👩‍🏫 นักเรียนที่เข้ามาทำมากที่สุด 10 อันดับ</h2><span class="hint">นับทุกครั้งที่ท้าชิงจบ และเล่นเกมจบ ทุกพาร์ท</span></div>
         <div class="row" style="justify-content:flex-end"><select id="stCls" aria-label="เลือกห้อง"><option value="">ทุกห้อง</option></select><button class="btn ghost" id="stRe">↻ อัปเดต</button></div></div>
       <div class="scroll" id="stBody"></div>
     </div>
@@ -395,26 +407,16 @@ const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g," ");
 const accept=(ans,typed)=>{const t=norm(typed);return t!==""&&(norm(ans)===t||ans.split("/").some(a=>norm(a)===t))};
 const inp=(id,extra,ph)=>`<input class="vin" id="${id}" ${extra||""} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph||"?"}">`;
 
-/* practice */
-let gw=null,gGiven=0,gDone=false,gOk=0,gAll=0;
-const gNew=()=>{gw=pick(words());gGiven=Math.floor(Math.random()*3);gDone=false;$("qmean").textContent="ความหมาย: "+gw[3];
-  $("slots").innerHTML=[0,1,2].map(k=>`<div class="slot"><label for="in${k}">${LBL[k]}</label>${k===gGiven?`<div class="given">${esc(gw[k])}</div>`:inp("in"+k)}<div class="fix" id="fx${k}"></div></div>`).join("")};
-const gCheck=()=>{if(gDone)return gNew();gDone=true;let all=true;
-  [0,1,2].forEach(k=>{if(k===gGiven)return;const el=$("in"+k),ok=accept(gw[k],el.value);el.classList.add(ok?"ok":"no");el.readOnly=true;gAll++;if(ok)gOk++;else{all=false;$("fx"+k).textContent="✓ "+gw[k]}});
-  $("gok").textContent=gOk;$("gall").textContent=gAll;all?good():bad()};
-$("gcheck").addEventListener("click",gCheck);$("gnext").addEventListener("click",gNew);
-$("slots").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const ins=[...document.querySelectorAll("#slots input")],i=ins.indexOf(e.target);if(!gDone&&i<ins.length-1)ins[i+1].focus();else gCheck()});
-
 /* mission: 10 words, meaning + one form given, type two forms; 20 points, timed */
 const MQ=10;let M=null,mT=null;
 const mIntro=()=>{clearInterval(mT);M=null;const best=LS.get("m3:verbs:best:"+part,null);
-  $("mbox").innerHTML=`<div class="card intro"><div><h2>🎯 ภารกิจจับเวลา · ${PNAME[part]}</h2>
-    <ul class="rules"><li>คำศัพท์ ${MQ} คำ สุ่มจาก ${PNAME[part]} แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
-    <div class="row ctrl" style="justify-content:flex-start"><button class="btn go" id="mGo">▶ เริ่มภารกิจ</button><button class="btn ghost" data-goto="rank">🏆 ดูอันดับห้อง</button></div>
+  $("mbox").innerHTML=`<div class="card intro"><div><h2>⚔️ ท้าชิงจับเวลา · ${PNAME[part]}</h2>
+    <ul class="rules"><li>คำศัพท์ ${MQ} คำ สุ่มจาก ${PNAME[part]} แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง (ดูอันดับด้านล่าง)</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
+    <div class="row ctrl" style="justify-content:flex-start"><button class="btn go" id="mGo">▶ เริ่มท้าชิง</button><button class="btn ghost toRank">🏆 ดูอันดับห้อง</button></div>
     ${TEACHER?'<p class="note" style="text-align:left">โหมดครู: ทดลองทำได้ ไม่บันทึกคะแนน</p>':""}</div>
     <div class="badge"><div>${best?best.s+"<small>/"+best.m+" · "+mmss(best.t)+"</small>":"?<small>ยังไม่มีสถิติ</small>"}</div></div></div>`;
-  $("mGo").addEventListener("click",mStart)};
-const mStart=()=>{const list=shuffle(words()).slice(0,MQ).map(w=>({w,g:Math.floor(Math.random()*3)}));M={list,t0:Date.now(),done:false};
+  $("mGo").addEventListener("click",mStart);$("rkCard").hidden=false;if(view==="mission")rkLoad()};
+const mStart=()=>{$("rkCard").hidden=true;const list=shuffle(words()).slice(0,MQ).map(w=>({w,g:Math.floor(Math.random()*3)}));M={list,t0:Date.now(),done:false};
   $("mbox").innerHTML=`<div class="mbar"><span>🎯 ${PNAME[part]} · ${MQ} ข้อ</span><span>⏱ <b id="mClock">0:00</b></span><span>ตอบแล้ว <b id="mCount">0</b>/${MQ*2}</span></div>
     <div class="mhead"><span>ข้อ</span><span>ความหมาย</span><span>V1</span><span>V2</span><span>V3</span></div>
     <div class="mis" id="mis">${list.map((q,i)=>`<div class="mq"><span class="no">${i+1}</span><span class="m">${esc(q.w[3])}</span><div class="trio">${[0,1,2].map(k=>`<div>${k===q.g?`<div class="given">${esc(q.w[k])}</div>`:inp(`mq${i}_${k}`,`aria-label="ข้อ ${i+1} ${LBL[k]}" `,"V"+(k+1))}<div class="fix" id="mf${i}_${k}"></div></div>`).join("")}</div></div>`).join("")}</div>
@@ -433,11 +435,14 @@ async function mSubmit(){if(!M||M.done)return;const blank=[...document.querySele
   s>=m*.8?(good(),setTimeout(good,250)):bad();
   const res=document.createElement("div");res.className="card res";res.style.marginTop="18px";
   res.innerHTML=`<div class="big">${s}<span style="font-size:.45em;color:var(--mute)">/${m}</span></div><div class="mean">⏱ ${mmss(secs)} นาที ${nb?"· 🎉 สถิติใหม่ของฉัน":""}</div>
-    <p class="sent" id="mSent">กำลังบันทึก…</p><div class="row ctrl"><button class="btn go" id="mAgain">↺ ทำภารกิจใหม่</button><button class="btn ghost" data-goto="rank">🏆 ดูอันดับห้อง</button></div>`;
+    <p class="sent" id="mSent">กำลังบันทึก…</p><div class="row ctrl"><button class="btn go" id="mAgain">↺ ท้าชิงอีกครั้ง</button><button class="btn ghost toRank">🏆 ดูอันดับห้อง</button></div>`;
   $("mbox").prepend(res);$("mSend").remove();$("mQuit").textContent="กลับ";window.scrollTo({top:0,behavior:"smooth"});
   $("mAgain").addEventListener("click",mStart);
   const st=await record("challenge",s,m,secs);const el=$("mSent");
-  if(el)el.textContent=st==="sent"?"✅ บันทึกคะแนนแล้ว ดูอันดับห้องได้เลย":st==="queued"?"📶 ยังส่งไม่ได้ (ไม่มีอินเทอร์เน็ต) ระบบจะส่งให้อัตโนมัติ":st==="teacher"?"👩‍🏫 โหมดครู: ไม่บันทึกคะแนน":"บันทึกในเครื่องนี้แล้ว"}
+  if(el)el.textContent=st==="sent"?"✅ บันทึกคะแนนแล้ว ดูอันดับห้องด้านล่าง":st==="queued"?"📶 ยังส่งไม่ได้ (ไม่มีอินเทอร์เน็ต) ระบบจะส่งให้อัตโนมัติ":st==="teacher"?"👩‍🏫 โหมดครู: ไม่บันทึกคะแนน":"บันทึกในเครื่องนี้แล้ว";
+  $("rkCard").hidden=false;if(st==="sent"){setTimeout(()=>{toRank();rkLoad({fromSubmit:true})},1400)}else rkLoad()}
+function toRank(){const c=$("rkCard");c.hidden=false;c.scrollIntoView({behavior:"smooth",block:"start"})}
+document.addEventListener("click",e=>{if(e.target.closest(".toRank"))toRank()});
 
 /* memory */
 let mMode=1,mCards=[],mOpen=[],mMoves=0,mPairs=0,mSec=0,mId=null,mBusy=false;
@@ -529,21 +534,36 @@ function soEnd(){clearInterval(SO.id);$("sMsg").textContent="";const secs=Math.m
 document.addEventListener("keydown",e=>{if(view==="tf"){if(e.key==="ArrowRight"){e.preventDefault();tfAns(true)}if(e.key==="ArrowLeft"){e.preventDefault();tfAns(false)}}
   if(view==="sort"&&["1","2","3"].includes(e.key)){const b=document.querySelector(`.bk[data-k="${+e.key-1}"]`);b&&b.click()}});
 
-/* class ranking */
+/* class ranking with rise animation */
 let rkClass=ME?ME.cls:"";
 const medal=r=>`<span class="medal ${r<=3?"m"+r:""}">${r}</span>`;
-async function rkLoad(){const body=$("rkBody");$("rkT").textContent=`🏆 Top 10 · ${PNAME[part]}`;
-  if(TEACHER){const sel=$("rkCls");sel.hidden=false;if(!sel.options.length||sel.dataset.ok!=="1"){try{const cl=await rpc("m3_verb_classes",{});sel.innerHTML=cl.length?cl.map(c=>`<option>${esc(c.cls)}</option>`).join(""):'<option value="">ยังไม่มีข้อมูล</option>';sel.dataset.ok="1";$("stCls").innerHTML='<option value="">ทุกห้อง</option>'+cl.map(c=>`<option>${esc(c.cls)}</option>`).join("")}catch(e){}}rkClass=sel.value}
-  $("rkSub").textContent=rkClass?`ห้อง ${rkClass} · ภารกิจจับเวลา`:"";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function celebrate(cls){good();setTimeout(good,300);setTimeout(()=>tone(1046,0,.4),600);
+  const ov=document.createElement("div");ov.className="cele";ov.innerHTML=`<div class="cele-box"><div class="cele-cup">🏆</div><b>ยินดีด้วย!</b><span>คุณคืออันดับ 1 ของห้อง ${esc(cls)}</span><small>${PNAME[part]} · แตะเพื่อปิด</small></div>`;
+  if(!reduce){const cols=["#f2c21b","#e2357a","#0aa5a8","#1e9e4a","#f08a1c","#5b6fd6","#fff"];for(let i=0;i<110;i++){const c=document.createElement("i");c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${2.2+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg;--x:${Math.random()*160-80}px;width:${6+Math.random()*8}px;height:${8+Math.random()*10}px`;ov.appendChild(c)}}
+  document.body.appendChild(ov);const close=()=>ov.remove();ov.addEventListener("click",close);setTimeout(close,5200)}
+async function rkLoad(opt){opt=opt||{};const body=$("rkBody");$("rkT").textContent=`🏆 Top 10 ของห้อง · ${PNAME[part]}`;
+  if(TEACHER){const sel=$("rkCls");sel.hidden=false;if(sel.dataset.ok!=="1"){try{const cl=await rpc("m3_verb_classes",{});sel.innerHTML=cl.length?cl.map(c=>`<option>${esc(c.cls)}</option>`).join(""):'<option value="">ยังไม่มีข้อมูล</option>';sel.dataset.ok="1";$("stCls").innerHTML='<option value="">ทุกห้อง</option>'+cl.map(c=>`<option>${esc(c.cls)}</option>`).join("")}catch(e){}}rkClass=sel.value}
+  $("rkSub").textContent=rkClass?`ห้อง ${rkClass} · ท้าชิงจับเวลา`:"";
   if(!rkClass){body.innerHTML='<div class="empty">ยังไม่มีข้อมูลห้อง</div>';return}
   if(!CFG.supabaseUrl){body.innerHTML='<div class="empty">ไม่พบการตั้งค่าฐานข้อมูล</div>';return}
-  body.innerHTML='<div class="empty">กำลังโหลด…</div>';
-  try{const rows=await rpc("m3_verb_top",{p_class:rkClass,p_part:part});
-    if(!rows.length){body.innerHTML=`<div class="empty">ยังไม่มีใครในห้องนี้ทำภารกิจ ${PNAME[part]} · เป็นคนแรกเลย!</div>`;return}
-    const mine=r=>ME&&norm(r.student_name)===norm(ME.name)&&String(r.student_no).trim()===String(ME.no).trim();
-    body.innerHTML=`<table class="rk"><thead><tr><th>อันดับ</th><th>ชื่อ</th><th>เลขที่</th><th style="text-align:right">คะแนน</th><th>เวลา</th><th style="text-align:right">ครั้ง</th></tr></thead><tbody>${rows.map(r=>`<tr class="${mine(r)?"me":""}"><td>${medal(r.rnk)}</td><td class="n">${esc(r.student_name)}${mine(r)?" (ฉัน)":""}</td><td class="c">${esc(r.student_no)}</td><td class="r"><b>${r.score}</b>/${r.max_score}</td><td class="t">${mmss(r.seconds)}</td><td class="r">${r.plays}</td></tr>`).join("")}</tbody></table>`}
-  catch(e){body.innerHTML='<div class="empty">โหลดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>'}}
-$("rkRe").addEventListener("click",rkLoad);$("rkCls").addEventListener("change",rkLoad);
+  if(!body.querySelector(".rkl"))body.innerHTML='<div class="empty">กำลังโหลด…</div>';
+  let rows;try{rows=await rpc("m3_verb_top",{p_class:rkClass,p_part:part})}catch(e){body.innerHTML='<div class="empty">โหลดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>';return}
+  if(!rows.length){body.innerHTML=`<div class="empty">ยังไม่มีใครในห้องนี้ท้าชิง ${PNAME[part]} · เป็นคนแรกเลย!</div>`;return}
+  const mine=r=>!TEACHER&&ME&&norm(r.student_name)===norm(ME.name)&&String(r.student_no).trim()===String(ME.no).trim();
+  const key="m3:verbs:rk:"+norm(rkClass)+":"+part,prev=TEACHER?null:LS.get(key,null),meIdx=rows.findIndex(mine),now=meIdx<0?null:rows[meIdx].rnk;
+  const up=now&&(prev==null?opt.fromSubmit:now<prev),down=now&&prev!=null&&now>prev;
+  const tag=r=>{if(!mine(r))return"";if(up)return`<span class="mv up">▲ ${prev==null||prev>10?"เข้า Top 10":"ขึ้น "+(prev-now)+" อันดับ"}</span>`;if(down)return`<span class="mv dn">▼ ${now-prev}</span>`;return""};
+  body.innerHTML=`<div class="rkl"><div class="rkr hd"><span>อันดับ</span><span>ชื่อ</span><span class="r">คะแนน</span><span class="r">เวลา</span><span class="r pl">ครั้ง</span></div>${rows.map(r=>`<div class="rkr${mine(r)?" me":""}${r.rnk===1?" top":""}">${medal(r.rnk)}<span class="n">${esc(r.student_name)}${mine(r)?" (ฉัน)":""}<small>เลขที่ ${esc(r.student_no)}</small>${tag(r)}</span><span class="r"><b>${r.score}</b>/${r.max_score}</span><span class="r t">${mmss(r.seconds)}</span><span class="r pl">${r.plays}</span></div>`).join("")}</div>`;
+  if(now!=null)LS.set(key,now);
+  if(!up||reduce){if(now===1&&opt.fromSubmit)celebrate(rkClass);return}
+  const list=[...body.querySelectorAll(".rkr:not(.hd)")],h=list[0].getBoundingClientRect().height+6,from=prev==null||prev>rows.length?rows.length:prev-1,dist=Math.max(1,from-meIdx);
+  const me=list[meIdx],dur=900+dist*180,ease="cubic-bezier(.2,.8,.2,1)";
+  me.animate([{transform:`translateY(${dist*h}px) scale(1.03)`,offset:0},{transform:`translateY(${dist*h}px) scale(1.06)`,offset:.2},{transform:"translateY(0) scale(1.06)",offset:.85},{transform:"none"}],{duration:dur,easing:ease});
+  list.slice(meIdx+1,meIdx+1+dist).forEach(el=>el.animate([{transform:`translateY(${-h}px)`},{transform:`translateY(${-h}px)`,offset:.2},{transform:"none"}],{duration:dur,easing:ease}));
+  for(let i=0;i<Math.min(dist,6);i++)setTimeout(()=>tone(520+i*90,0,.09),dur*.2+i*120);
+  setTimeout(()=>{const t=me.querySelector(".mv");t&&t.classList.add("pop");if(now===1)celebrate(rkClass)},dur)}
+$("rkRe").addEventListener("click",()=>rkLoad());$("rkCls").addEventListener("change",()=>rkLoad());
 
 /* teacher: most active students */
 async function stLoad(){const body=$("stBody");if(!TEACHER){body.innerHTML="";return}
@@ -552,7 +572,7 @@ async function stLoad(){const body=$("stBody");if(!TEACHER){body.innerHTML="";re
   try{if($("stCls").options.length<2){const cl=await rpc("m3_verb_classes",{});$("stCls").innerHTML='<option value="">ทุกห้อง</option>'+cl.map(c=>`<option>${esc(c.cls)}</option>`).join("")}
     const rows=await rpc("m3_verb_activity",{p_pin:PIN,p_class:$("stCls").value||null});
     if(!rows.length){body.innerHTML='<div class="empty">ยังไม่มีนักเรียนเข้ามาทำ</div>';return}
-    body.innerHTML=`<table class="rk"><thead><tr><th>อันดับ</th><th>ชื่อ</th><th>ห้อง</th><th>เลขที่</th><th style="text-align:right">ทำทั้งหมด</th><th style="text-align:right">ภารกิจ</th><th style="text-align:right">ดีที่สุด</th><th>ล่าสุด</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${medal(r.rnk)}</td><td class="n">${esc(r.student_name)}</td><td class="t">${esc(r.class)}</td><td class="c">${esc(r.student_no)}</td><td class="r"><b>${r.plays}</b> ครั้ง</td><td class="r">${r.challenges}</td><td class="r">${r.challenges?r.best_pct+"%":"–"}</td><td class="t">${esc(new Date(r.last_at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}))}</td></tr>`).join("")}</tbody></table>`}
+    body.innerHTML=`<table class="rk"><thead><tr><th>อันดับ</th><th>ชื่อ</th><th>ห้อง</th><th>เลขที่</th><th style="text-align:right">ทำทั้งหมด</th><th style="text-align:right">ท้าชิง</th><th style="text-align:right">ดีที่สุด</th><th>ล่าสุด</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${medal(r.rnk)}</td><td class="n">${esc(r.student_name)}</td><td class="t">${esc(r.class)}</td><td class="c">${esc(r.student_no)}</td><td class="r"><b>${r.plays}</b> ครั้ง</td><td class="r">${r.challenges}</td><td class="r">${r.challenges?r.best_pct+"%":"–"}</td><td class="t">${esc(new Date(r.last_at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}))}</td></tr>`).join("")}</tbody></table>`}
   catch(e){body.innerHTML=/pin/.test(String(e.message))?'<div class="empty">รหัสครูไม่ถูกต้อง กรุณาเข้าโหมดครูใหม่</div>':'<div class="empty">โหลดไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>'}}
 $("stRe").addEventListener("click",stLoad);$("stCls").addEventListener("change",stLoad);
 
@@ -578,24 +598,24 @@ $("breset").addEventListener("click",()=>{sc=[0,0];team=0;$("sA").textContent=0;
 /* tabs and parts */
 let view="list";
 const GAMES=["games","rain","tf","sort","memo","battle"];
-const show=v=>{if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();view=v;
+const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();view=v;
   const tab=GAMES.includes(v)?"games":v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
   if(v!=="memo")mStop();
-  if(v==="rank")rkLoad();if(v==="stats")stLoad();
+  if(v==="mission"&&!(M&&!M.done))rkLoad();if(v==="stats")stLoad();
   if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
   if(GAMES.includes(v)&&v!=="games")window.scrollTo({top:document.querySelector("main").offsetTop-10,behavior:"smooth"})};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){e.preventDefault();show(g.dataset.goto)}});
 const setPart=p=>{part=p;LS.set("m3:verbs:part",p);document.querySelectorAll("#set button").forEach(x=>x.classList.toggle("on",x.dataset.s===p));
-  tRender();fReset();gNew();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro();if(view==="rank")rkLoad()};
+  tRender();fReset();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro()};
 $("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
-function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังทำภารกิจ · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
+function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังท้าชิง · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
 document.addEventListener("keydown",e=>{if(view!=="flash"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")fGo(1);if(e.key==="ArrowLeft")fGo(-1);if(e.key===" "){e.preventDefault();flip=!flip;fRender()}});
 
 setPart(part);
-const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("view"))show(h);
+let h=location.hash.slice(1);if(h==="rank")h="mission";if(h==="fill")h="list";if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("view"))show(h);
 }
 </script>
 <script src="../assets/shell.js" data-root="../" data-wrap="#page" data-active="teach"></script>
