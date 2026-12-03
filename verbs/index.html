@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทที่ 9 · Irregular Verbs · M3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for M.3 students inside the pink M.3 platform
+   IDEA the textbook's purple "Irregular verbs" page turned into study cards, a timed mission and a class ranking
+   PICTURE the active card / mission sheet / ranking table under the purple header
+   COLOUR site blush ground, textbook purple, wheel colours teal, green, orange, pink, gold for ranks
+   TYPE Nunito 900 for English words, Kanit for Thai
+   LAYOUT purple header (title, parts, tabs) then one working panel; phone stacks, tabs 4 across */
+:root{color-scheme:light;--bg:#fff5f8;--ink:#21122c;--card:#fff;--line:#ead7f2;--pur:#7b2f9e;--pur2:#5b1f78;--teal:#0aa5a8;--green:#1e9e4a;--red:#e03a3a;--org:#f08a1c;--pink:#e2357a;--gold:#f2c21b;--mute:#6d5a7c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,#fff6f8 0%,#fdeef2 55%,#fff8f3 100%);color:var(--ink);font:17px/1.5 Nunito,Kanit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#vb{padding:14px clamp(12px,2.4vw,26px) 40px;max-width:1240px;position:relative;z-index:1}
+.hd{background:var(--pur);color:#fff;border-radius:26px;padding:18px clamp(14px,2.4vw,26px) 20px;box-shadow:0 12px 30px rgba(91,31,120,.25)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;align-items:center}
+h1{margin:0;font:900 clamp(26px,3.6vw,40px)/1.05 Nunito,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+h1 small{display:block;font:600 15px Kanit,sans-serif;letter-spacing:0;opacity:.9}
+.wheel{width:46px;height:46px;border-radius:50%;flex:none;background:conic-gradient(#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0)}
+.set{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.set small,.tabs small{display:block;font-size:13px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set button{font:700 16px/1.2 Kanit,sans-serif;color:var(--pur);background:#fff;border:3px solid #fff;border-radius:14px;padding:6px 6px;min-height:52px;cursor:pointer;box-shadow:0 4px 0 #4a1763}
+.set button.on{background:var(--gold);color:#21122c;border-color:#21122c}
+.set button:active{transform:translateY(3px);box-shadow:0 1px 0 #4a1763}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.tabs button{font:700 18px/1.2 Kanit,sans-serif;color:#fff;background:var(--pur2);border:3px solid rgba(255,255,255,.55);border-radius:16px;padding:8px 6px;min-height:60px;cursor:pointer;box-shadow:0 5px 0 #3a0f50}
+.tabs button:hover{border-color:#fff}
+.tabs button.on{background:var(--org);border-color:#fff}
+.tabs button.star{background:var(--pink)}
+.tabs button.star.on{background:var(--org)}
+.tabs button:active{transform:translateY(4px);box-shadow:0 1px 0 #3a0f50}
+.tabs .tonly{display:none}.is-t .tabs .tonly{display:block}
+main{padding-top:20px}
+.view{display:none}.view.on{display:block}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.btn{font:700 19px Kanit,sans-serif;border:3px solid #4a1763;border-radius:16px;padding:12px 24px;min-height:56px;cursor:pointer;background:var(--pur);color:#fff;box-shadow:0 6px 0 #4a1763;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--pur2);border-color:var(--pur);box-shadow:0 6px 0 var(--pur)}
+.btn.go{background:var(--green);border-color:#157338;box-shadow:0 6px 0 #157338}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #4a1763}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.ctrl{margin-top:22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:0 10px 0 var(--line);padding:clamp(18px,3.4vw,36px)}
+.note{font:500 15px Kanit,sans-serif;color:var(--mute);text-align:center;margin:14px 0 0}
+h2{font:700 clamp(22px,2.6vw,28px)/1.2 Kanit,sans-serif;margin:0 0 6px}
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font:700 15px Kanit,sans-serif;background:#f2e4f8}
+.wl td{font-weight:800;font-size:clamp(17px,2vw,21px)}
+.wl td:first-child,td.c{text-align:center;color:var(--mute);width:4em}
+.wl td:last-child{font:500 clamp(16px,1.9vw,19px) Kanit,sans-serif}
+tbody tr:nth-child(even){background:#fbf5fd}
+/* flashcard */
+.flash{min-height:330px;display:grid;place-items:center;text-align:center;cursor:pointer;position:relative;user-select:none}
+.flash .count{position:absolute;top:16px;left:20px;color:var(--mute);font-weight:700;font-size:15px}
+.hint{color:var(--mute);font:500 15px Kanit,sans-serif;margin-top:10px}
+.big{font:900 clamp(52px,9vw,92px)/1 Nunito,sans-serif;letter-spacing:-.02em;color:var(--pur2)}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.form{border-radius:18px;padding:14px 8px;color:#fff}
+.form small{display:block;font:700 14px Kanit,sans-serif;opacity:.92}
+.form b{display:block;font:900 clamp(24px,4vw,40px)/1.15 Nunito,sans-serif;overflow-wrap:anywhere}
+.f1{background:var(--teal)}.f2{background:var(--green)}.f3{background:var(--org)}
+.mean{font:600 clamp(24px,3.4vw,34px) Kanit,sans-serif;margin-top:16px}
+/* fill + challenge rows */
+.qmean{text-align:center;font:600 clamp(24px,3.6vw,36px) Kanit,sans-serif;margin:0 0 16px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot label{display:block;text-align:center;font:700 14px Kanit,sans-serif;color:var(--mute);margin-bottom:5px}
+.given,.vin{width:100%;min-height:64px;border-radius:16px;font:900 clamp(20px,3vw,30px) Nunito,sans-serif;text-align:center;padding:6px}
+.given{display:grid;place-items:center;color:#fff;background:var(--pur)}
+.vin{border:3px dashed #cdb3da;background:#fbf7fd;color:var(--ink)}
+.vin.ok{border:3px solid var(--green);background:#e7f6ec}
+.vin.no{border:3px solid var(--red);background:#fdeaea}
+.fix{text-align:center;font-weight:800;color:var(--green);margin-top:4px}
+.fix:empty{display:none}
+.score{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font:600 17px Kanit,sans-serif;color:var(--mute);margin-top:16px}
+.score b{color:var(--ink);font:900 22px Nunito,sans-serif}
+.mis{display:grid;gap:12px}
+.mq{display:grid;grid-template-columns:3em minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:10px;border-radius:18px;background:#fbf7fd;border:2px solid var(--line)}
+.mq .no{font:900 22px Nunito,sans-serif;color:var(--pur);text-align:center}
+.mq .m{font:600 19px Kanit,sans-serif}
+.mq .given,.mq .vin{min-height:54px;font-size:clamp(18px,2.2vw,24px)}
+.mhead{display:grid;grid-template-columns:3em minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:10px;padding:0 12px;font:700 14px Kanit,sans-serif;color:var(--mute);text-align:center}
+.mhead span:nth-child(2){text-align:left}
+.mbar{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--pur);color:#fff;border-radius:18px;padding:10px 16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(91,31,120,.25)}
+.mbar b{font:900 28px Nunito,sans-serif}
+.mbar span{font:600 16px Kanit,sans-serif}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.rules{margin:10px 0 0;padding-left:1.2em;font:500 17px Kanit,sans-serif}
+.rules li{margin:4px 0}
+.badge{display:grid;place-items:center;aspect-ratio:1;max-width:240px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,transparent 45%),conic-gradient(#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0);box-shadow:0 12px 0 #e3cfee}
+.badge div{width:72%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:900 46px/1 Nunito,sans-serif;color:var(--pur2)}
+.badge small{display:block;font:600 15px Kanit,sans-serif;color:var(--mute)}
+.res{text-align:center}
+.res .big{font-size:clamp(56px,10vw,96px)}
+.sent{font:600 16px Kanit,sans-serif;color:var(--mute);text-align:center;margin-top:8px}
+/* battle */
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.team{border-radius:20px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;color:#fff;opacity:.55;transition:opacity .2s}
+.team.on{opacity:1;box-shadow:0 0 0 4px var(--bg),0 0 0 7px #21122c}
+.ta{background:var(--teal)}.tb{background:var(--pink)}
+.team span{font:700 20px Kanit,sans-serif}.team b{font:900 46px/1 Nunito,sans-serif}
+.timer{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.timer i{display:block;height:100%;width:100%;background:var(--org);transition:width .25s linear}
+.bq{text-align:center;font:600 clamp(22px,3.2vw,32px)/1.3 Kanit,sans-serif;margin:4px 0 20px}
+.bq .w{font:900 clamp(40px,7vw,66px) Nunito,sans-serif;color:var(--pur2);display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{font:900 clamp(24px,3.6vw,34px) Nunito,sans-serif;min-height:76px;border-radius:18px;border:3px solid var(--pur);background:#fff;color:#21122c;cursor:pointer;box-shadow:0 6px 0 var(--pur)}
+.opt:hover:not(:disabled){background:#f4e8fb}
+.opt.ok{background:var(--green);border-color:#157338;color:#fff;box-shadow:0 6px 0 #157338}
+.opt.no{background:var(--red);border-color:#a52323;color:#fff;box-shadow:0 6px 0 #a52323}
+.msg{min-height:34px;text-align:center;font:700 20px Kanit,sans-serif;margin-top:14px}
+/* memory */
+.mtop{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.mset{display:flex;flex-wrap:wrap;gap:8px}
+.mset button{font:700 16px Kanit,sans-serif;color:var(--pur2);background:#fff;border:3px solid var(--pur);border-radius:14px;padding:6px 14px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 var(--pur)}
+.mset button.on{background:var(--pur);color:#fff;border-color:#4a1763;box-shadow:0 4px 0 #4a1763}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{min-height:clamp(86px,12vw,116px);border-radius:18px;border:0;cursor:pointer;font:900 clamp(19px,2.6vw,28px)/1.15 Nunito,Kanit,sans-serif;color:#fff;background:var(--pur);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 10px,transparent 10px 20px);box-shadow:0 6px 0 var(--pur2);padding:8px;overflow-wrap:anywhere}
+.tile.th{font-family:Kanit,sans-serif;font-weight:600}
+.tile.open{background:#fff;color:var(--ink);border:3px solid var(--org);box-shadow:0 6px 0 var(--line)}
+.tile.v1.open{border-color:var(--teal)}
+.tile.done{background:var(--green);color:#fff;box-shadow:0 6px 0 #157338;cursor:default}
+/* ranking */
+.rk-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.rk-head select{font:600 17px Kanit,sans-serif;min-height:48px;border-radius:14px;border:3px solid var(--pur);padding:6px 12px;background:#fff;color:var(--ink)}
+.rk td{font-weight:700}
+.rk td.n{font:600 17px Kanit,sans-serif}
+.rk td.r,.rk td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk td.r{text-align:right}
+.medal{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font:900 18px Nunito,sans-serif;background:#efe3f6;color:var(--pur2)}
+.m1{background:var(--gold);color:#21122c}.m2{background:#c9ced6;color:#21122c}.m3{background:#e3a36b;color:#21122c}
+.rk tr.me{background:#fff3c4!important}
+.empty{text-align:center;color:var(--mute);font:500 17px Kanit,sans-serif;padding:24px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr)}.badge{max-width:180px}}
+@media(max-width:760px){.mhead{display:none}.mq{grid-template-columns:2.4em minmax(0,1fr);grid-template-areas:"n m" "a a"}.mq .no{grid-area:n}.mq .m{grid-area:m}.mq .trio{grid-area:a}}
+.mq .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:761px){.mq .trio{display:contents}}
+@media(max-width:600px){
+#vb{padding:10px 10px 32px}.hd{border-radius:20px;padding:12px 12px 14px}
+h1{font-size:24px;gap:10px}h1 small{font-size:13px}.wheel{width:34px;height:34px}
+.set{gap:5px}.set button{font-size:14px;padding:4px 2px;min-height:46px;border-radius:12px}.set small{font-size:11px}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tabs button{font-size:14px;min-height:50px;padding:4px 2px;border-radius:12px}.tabs small{display:none}
+main{padding-top:14px}
+.forms,.slots{grid-template-columns:minmax(0,1fr)}.slots{gap:8px}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:62px}.flash{min-height:270px}
+.mq .given,.mq .vin{min-height:48px;font-size:16px;padding:4px 2px;border-radius:12px}.mq{padding:8px;gap:6px 8px}.mq .m{font-size:17px}
+table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-child{font-size:15px}.long{display:none}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{min-height:76px;font-size:18px}
+.card{border-radius:20px;padding:16px 12px}.btn{font-size:17px;padding:10px 16px;min-height:52px}.ctrl .btn{flex:1 1 40%}
+.team{padding:10px 12px}.team b{font-size:34px}.medal{width:32px;height:32px;font-size:15px}
+}
+@media(max-width:380px){.set small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="page"><div id="vb">
+<div class="hd">
+  <div class="top">
+    <h1><span class="wheel" aria-hidden="true"></span><span><small>บทที่ 9 · ทบทวนท้ายเล่ม</small>Irregular Verbs</span></h1>
+    <div class="set" id="set" role="group" aria-label="เลือกพาร์ท">
+      <button data-s="1" class="on">Part 1<small>be–eat</small></button>
+      <button data-s="2">Part 2<small>fall–hit</small></button>
+      <button data-s="3">Part 3<small>keep–sell</small></button>
+      <button data-s="4">Part 4<small>send–write</small></button>
+      <button data-s="all">ทั้งหมด<small>64 คำ</small></button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-v="list" class="on">ตาราง<small>Word list</small></button>
+    <button data-v="flash">บัตรคำ<small>Flashcards</small></button>
+    <button data-v="fill">ฝึกเติม<small>Practice</small></button>
+    <button data-v="mission" class="star">ภารกิจ<small>จับเวลา · เก็บคะแนน</small></button>
+    <button data-v="memo">จับคู่<small>Memory</small></button>
+    <button data-v="rank">อันดับ<small>Top 10 ในห้อง</small></button>
+    <button data-v="battle">แข่งทีม<small>ในห้องเรียน</small></button>
+    <button data-v="stats" class="tonly">สถิติครู<small>ใครเข้ามาทำมากสุด</small></button>
+  </nav>
+</div>
+<main>
+  <section class="view on" id="list">
+    <div class="scroll"><table class="wl"><thead><tr><th>ลำดับ</th><th>V1<span class="long"> (Base form)</span></th><th>V2<span class="long"> (Simple past)</span></th><th>V3<span class="long"> (Past participle)</span></th><th>ความหมาย</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="note">ท่องจากตาราง → ฝึกด้วยบัตรคำและฝึกเติม → ทำภารกิจจับเวลาเพื่อขึ้นอันดับของห้อง</p>
+  </section>
+
+  <section class="view" id="flash">
+    <div class="card flash" id="fcard" tabindex="0" aria-live="polite"></div>
+    <div class="row ctrl">
+      <button class="btn ghost" id="fprev">◀ ก่อนหน้า</button>
+      <button class="btn" id="fflip">พลิกบัตร</button>
+      <button class="btn ghost" id="fnext">ถัดไป ▶</button>
+      <button class="btn ghost" id="fshuf">สลับลำดับ</button>
+    </div>
+  </section>
+
+  <section class="view" id="fill">
+    <div class="card">
+      <p class="qmean" id="qmean"></p>
+      <div class="slots" id="slots"></div>
+      <div class="row ctrl"><button class="btn" id="gcheck">ตรวจคำตอบ</button><button class="btn ghost" id="gnext">ข้อต่อไป ▶</button></div>
+      <div class="score"><span>ถูก <b id="gok">0</b></span><span>ตอบแล้ว <b id="gall">0</b> ช่อง</span></div>
+    </div>
+    <p class="note">ฝึกได้ไม่จำกัด ไม่เก็บคะแนน · พร้อมแล้วไปที่ “ภารกิจ”</p>
+  </section>
+
+  <section class="view" id="mission"><div id="mbox"></div></section>
+
+  <section class="view" id="memo">
+    <div class="mtop">
+      <div class="mset" id="mset" role="group" aria-label="แบบจับคู่">
+        <button data-m="1" class="on">V1 ↔ V2</button><button data-m="2">V1 ↔ V3</button><button data-m="3">V1 ↔ ความหมาย</button>
+      </div>
+      <div class="score" style="margin:0"><span>เวลา <b id="mtime">0</b> วิ</span><span>เปิด <b id="mmove">0</b> ครั้ง</span><span>คู่ <b id="mpair">0</b>/6</span></div>
+    </div>
+    <div class="grid" id="mgrid"></div>
+    <p class="msg" id="mmsg"></p>
+    <div class="row"><button class="btn" id="mnew">เล่นใหม่</button></div>
+  </section>
+
+  <section class="view" id="rank">
+    <div class="card">
+      <div class="rk-head"><div><h2 id="rkT">🏆 Top 10</h2><span class="hint" id="rkSub"></span></div>
+        <div class="row" style="justify-content:flex-end"><select id="rkCls" hidden aria-label="เลือกห้อง"></select><button class="btn ghost" id="rkRe">↻ อัปเดต</button></div></div>
+      <div class="scroll" id="rkBody"></div>
+      <p class="note">เรียงจากคะแนนภารกิจสูงสุด ถ้าคะแนนเท่ากัน ใช้เวลาน้อยกว่าได้อันดับดีกว่า · นับรอบที่ดีที่สุดของแต่ละคน</p>
+    </div>
+  </section>
+
+  <section class="view" id="battle">
+    <div class="teams"><div class="team ta on" id="tA"><span>ทีม A</span><b id="sA">0</b></div><div class="team tb" id="tB"><span>ทีม B</span><b id="sB">0</b></div></div>
+    <div class="card">
+      <div class="timer"><i id="bar"></i></div>
+      <p class="bq" id="bq"></p>
+      <div class="opts" id="opts"></div>
+      <p class="msg" id="bmsg"></p>
+      <div class="row ctrl"><button class="btn" id="bnext">ข้อต่อไป (สลับทีม) ▶</button><button class="btn ghost" id="breset">เริ่มใหม่</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="stats">
+    <div class="card">
+      <div class="rk-head"><div><h2>👩‍🏫 นักเรียนที่เข้ามาทำมากที่สุด 10 อันดับ</h2><span class="hint">นับทุกครั้งที่ทำภารกิจจบ และเล่นจับคู่ครบ ทุกพาร์ท</span></div>
+        <div class="row" style="justify-content:flex-end"><select id="stCls" aria-label="เลือกห้อง"><option value="">ทุกห้อง</option></select><button class="btn ghost" id="stRe">↻ อัปเดต</button></div></div>
+      <div class="scroll" id="stBody"></div>
+    </div>
+  </section>
+</main>
+</div></div>
+
+<script src="../config.js"></script>
+<script>
+{
+const D=[["be","was/were","been","เป็น, อยู่"],["become","became","become","กลายเป็น"],["begin","began","begun","เริ่มต้น"],["break","broke","broken","แตก, ทำแตก"],["bring","brought","brought","นำมา"],["build","built","built","สร้าง"],["buy","bought","bought","ซื้อ"],["catch","caught","caught","จับ"],["choose","chose","chosen","เลือก"],["come","came","come","มา"],["cut","cut","cut","ตัด"],["do","did","done","ทำ"],["drink","drank","drunk","ดื่ม"],["drive","drove","driven","ขับ (รถ)"],["eat","ate","eaten","กิน"],
+["fall","fell","fallen","ตก, หล่น"],["feed","fed","fed","ให้อาหาร"],["feel","felt","felt","รู้สึก"],["find","found","found","หา, พบ"],["fly","flew","flown","บิน"],["forget","forgot","forgotten","ลืม"],["get","got","got/gotten","ได้รับ"],["give","gave","given","ให้"],["go","went","gone","ไป"],["grow","grew","grown","เติบโต, ปลูก"],["hang","hung","hung","แขวน"],["have","had","had","มี"],["hear","heard","heard","ได้ยิน"],["hit","hit","hit","ตี"],
+["keep","kept","kept","เก็บ, รักษา"],["know","knew","known","รู้, รู้จัก"],["lay","laid","laid","วาง"],["leave","left","left","ออกจาก, ทิ้งไว้"],["let","let","let","ปล่อยให้, อนุญาต"],["lose","lost","lost","ทำหาย, แพ้"],["make","made","made","ทำ, สร้าง"],["meet","met","met","พบ"],["pay","paid","paid","จ่าย"],["put","put","put","วาง, ใส่"],["read","read","read","อ่าน"],["ride","rode","ridden","ขี่"],["ring","rang","rung","(กริ่ง) ดัง, โทรศัพท์"],["run","ran","run","วิ่ง"],["say","said","said","พูด, กล่าว"],["see","saw","seen","เห็น"],["sell","sold","sold","ขาย"],
+["send","sent","sent","ส่ง"],["shine","shone","shone","ส่องแสง"],["sing","sang","sung","ร้องเพลง"],["sit","sat","sat","นั่ง"],["sleep","slept","slept","นอนหลับ"],["speak","spoke","spoken","พูด (ภาษา)"],["spend","spent","spent","ใช้ (เงิน, เวลา)"],["sweep","swept","swept","กวาด"],["swim","swam","swum","ว่ายน้ำ"],["take","took","taken","หยิบ, เอาไป"],["teach","taught","taught","สอน"],["tell","told","told","บอก"],["think","thought","thought","คิด"],["throw","threw","thrown","ขว้าง, โยน"],["understand","understood","understood","เข้าใจ"],["wake","woke","woken","ตื่น"],["win","won","won","ชนะ"],["write","wrote","written","เขียน"]];
+const CUT={"1":[0,15],"2":[15,29],"3":[29,46],"4":[46,64],"all":[0,64]};
+const PNAME={"1":"Part 1","2":"Part 2","3":"Part 3","4":"Part 4","all":"ทั้งหมด"};
+const LBL=["Base form (V1)","Simple past (V2)","Past participle (V3)"];
+const CFG=window.M3_CONFIG||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ME=null,TEACHER=false,PIN="";
+try{ME=JSON.parse(localStorage.getItem("m3:me")||"null");TEACHER=sessionStorage.getItem("m3:t")==="1";PIN=sessionStorage.getItem("m3:tp")||""}catch(e){}
+if(!ME&&!TEACHER){location.replace("../index.html#login")}
+if(TEACHER)document.documentElement.classList.add("is-t");
+let part=LS.get("m3:verbs:part","1");if(!CUT[part])part="1";
+const words=()=>D.slice(CUT[part][0],CUT[part][1]);
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+
+/* sound */
+let ac=null;
+const tone=(f,t,d,type)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.16,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}};
+const good=()=>{tone(660,0,.15);tone(880,.12,.25)};
+const bad=()=>{tone(220,0,.3,"square")};
+
+/* database */
+const H=()=>({apikey:CFG.supabaseKey,Authorization:"Bearer "+CFG.supabaseKey,"Content-Type":"application/json"});
+async function rpc(fn,body){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/${fn}`,{method:"POST",headers:H(),body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
+async function post(row){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/m3_verb_plays`,{method:"POST",keepalive:true,headers:Object.assign(H(),{Prefer:"return=minimal"}),body:JSON.stringify(row)});if(!r.ok)throw new Error("save")}
+async function record(mode,score,max,seconds){
+  if(TEACHER||!ME)return "teacher";if(!CFG.supabaseUrl)return "local";
+  const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
+  try{await post(row);return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
+function flush(){const q=LS.get("m3:vqueue",[]);if(!q.length||!CFG.supabaseUrl)return;const keep=[];Promise.all(q.map(r=>post(r).catch(()=>keep.push(r)))).then(()=>LS.set("m3:vqueue",keep))}
+setTimeout(flush,1200);addEventListener("online",flush);
+
+/* word list */
+const tRender=()=>{const off=CUT[part][0];$("tbody").innerHTML=words().map((w,i)=>`<tr><td>${i+1+off}</td><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td></tr>`).join("")};
+
+/* flashcards */
+let fl=[],fi=0,flip=false;
+const fRender=()=>{const w=fl[fi];$("fcard").innerHTML=`<span class="count">${fi+1} / ${fl.length}</span>`+(flip
+  ?`<div style="width:100%"><div class="forms">${[0,1,2].map(k=>`<div class="form f${k+1}"><small>${LBL[k]}</small><b>${esc(w[k])}</b></div>`).join("")}</div><div class="mean">${esc(w[3])}</div></div>`
+  :`<div><div class="big">${esc(w[0])}</div><div class="hint">แตะบัตรเพื่อดู V2, V3 และความหมาย</div></div>`)};
+const fReset=()=>{fl=words().slice();fi=0;flip=false;fRender()};
+const fGo=d=>{fi=(fi+d+fl.length)%fl.length;flip=false;fRender()};
+$("fcard").addEventListener("click",()=>{flip=!flip;fRender()});
+$("fflip").addEventListener("click",()=>{flip=!flip;fRender()});
+$("fprev").addEventListener("click",()=>fGo(-1));
+$("fnext").addEventListener("click",()=>fGo(1));
+$("fshuf").addEventListener("click",()=>{fl=shuffle(fl);fi=0;flip=false;fRender()});
+
+/* answer checking */
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g," ");
+const accept=(ans,typed)=>{const t=norm(typed);return t!==""&&(norm(ans)===t||ans.split("/").some(a=>norm(a)===t))};
+const inp=(id,extra,ph)=>`<input class="vin" id="${id}" ${extra||""} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph||"?"}">`;
+
+/* practice */
+let gw=null,gGiven=0,gDone=false,gOk=0,gAll=0;
+const gNew=()=>{gw=pick(words());gGiven=Math.floor(Math.random()*3);gDone=false;$("qmean").textContent="ความหมาย: "+gw[3];
+  $("slots").innerHTML=[0,1,2].map(k=>`<div class="slot"><label for="in${k}">${LBL[k]}</label>${k===gGiven?`<div class="given">${esc(gw[k])}</div>`:inp("in"+k)}<div class="fix" id="fx${k}"></div></div>`).join("")};
+const gCheck=()=>{if(gDone)return gNew();gDone=true;let all=true;
+  [0,1,2].forEach(k=>{if(k===gGiven)return;const el=$("in"+k),ok=accept(gw[k],el.value);el.classList.add(ok?"ok":"no");el.readOnly=true;gAll++;if(ok)gOk++;else{all=false;$("fx"+k).textContent="✓ "+gw[k]}});
+  $("gok").textContent=gOk;$("gall").textContent=gAll;all?good():bad()};
+$("gcheck").addEventListener("click",gCheck);$("gnext").addEventListener("click",gNew);
+$("slots").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const ins=[...document.querySelectorAll("#slots input")],i=ins.indexOf(e.target);if(!gDone&&i<ins.length-1)ins[i+1].focus();else gCheck()});
+
+/* mission: 10 words, meaning + one form given, type two forms; 20 points, timed */
+const MQ=10;let M=null,mT=null;
+const mIntro=()=>{clearInterval(mT);M=null;const best=LS.get("m3:verbs:best:"+part,null);
+  $("mbox").innerHTML=`<div class="card intro"><div><h2>🎯 ภารกิจจับเวลา · ${PNAME[part]}</h2>
+    <ul class="rules"><li>คำศัพท์ ${MQ} คำ สุ่มจาก ${PNAME[part]} แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
+    <div class="row ctrl" style="justify-content:flex-start"><button class="btn go" id="mGo">▶ เริ่มภารกิจ</button><button class="btn ghost" data-goto="rank">🏆 ดูอันดับห้อง</button></div>
+    ${TEACHER?'<p class="note" style="text-align:left">โหมดครู: ทดลองทำได้ ไม่บันทึกคะแนน</p>':""}</div>
+    <div class="badge"><div>${best?best.s+"<small>/"+best.m+" · "+mmss(best.t)+"</small>":"?<small>ยังไม่มีสถิติ</small>"}</div></div></div>`;
+  $("mGo").addEventListener("click",mStart)};
+const mStart=()=>{const list=shuffle(words()).slice(0,MQ).map(w=>({w,g:Math.floor(Math.random()*3)}));M={list,t0:Date.now(),done:false};
+  $("mbox").innerHTML=`<div class="mbar"><span>🎯 ${PNAME[part]} · ${MQ} ข้อ</span><span>⏱ <b id="mClock">0:00</b></span><span>ตอบแล้ว <b id="mCount">0</b>/${MQ*2}</span></div>
+    <div class="mhead"><span>ข้อ</span><span>ความหมาย</span><span>V1</span><span>V2</span><span>V3</span></div>
+    <div class="mis" id="mis">${list.map((q,i)=>`<div class="mq"><span class="no">${i+1}</span><span class="m">${esc(q.w[3])}</span><div class="trio">${[0,1,2].map(k=>`<div>${k===q.g?`<div class="given">${esc(q.w[k])}</div>`:inp(`mq${i}_${k}`,`aria-label="ข้อ ${i+1} ${LBL[k]}" `,"V"+(k+1))}<div class="fix" id="mf${i}_${k}"></div></div>`).join("")}</div></div>`).join("")}</div>
+    <div class="row ctrl"><button class="btn go" id="mSend">📤 ส่งคำตอบ</button><button class="btn ghost" id="mQuit">ยกเลิก</button></div>`;
+  clearInterval(mT);mT=setInterval(()=>{const c=$("mClock");if(c)c.textContent=mmss(Math.floor((Date.now()-M.t0)/1000))},500);
+  $("mSend").addEventListener("click",mSubmit);$("mQuit").addEventListener("click",mIntro);
+  const first=document.querySelector("#mis input");if(first&&matchMedia("(pointer:fine)").matches)first.focus()};
+const mCountUpd=()=>{const c=$("mCount");if(c)c.textContent=[...document.querySelectorAll("#mis input")].filter(x=>x.value.trim()).length};
+$("mbox").addEventListener("input",mCountUpd);
+$("mbox").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.classList.contains("vin"))return;e.preventDefault();const ins=[...document.querySelectorAll("#mis input")],i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else mSubmit()});
+async function mSubmit(){if(!M||M.done)return;const blank=[...document.querySelectorAll("#mis input")].filter(x=>!x.value.trim()).length;
+  if(blank&&!M.warned){M.warned=true;const b=$("mSend");b.textContent=`ยังว่าง ${blank} ช่อง · กดอีกครั้งเพื่อส่ง`;return}
+  M.done=true;clearInterval(mT);const secs=Math.max(1,Math.round((Date.now()-M.t0)/1000));let s=0;
+  M.list.forEach((q,i)=>[0,1,2].forEach(k=>{if(k===q.g)return;const el=$(`mq${i}_${k}`),ok=accept(q.w[k],el.value);el.classList.add(ok?"ok":"no");el.readOnly=true;if(ok)s++;else $(`mf${i}_${k}`).textContent="✓ "+q.w[k]}));
+  const m=MQ*2,best=LS.get("m3:verbs:best:"+part,null),nb=!best||s>best.s||(s===best.s&&secs<best.t);if(nb)LS.set("m3:verbs:best:"+part,{s,m,t:secs});
+  s>=m*.8?(good(),setTimeout(good,250)):bad();
+  const res=document.createElement("div");res.className="card res";res.style.marginTop="18px";
+  res.innerHTML=`<div class="big">${s}<span style="font-size:.45em;color:var(--mute)">/${m}</span></div><div class="mean">⏱ ${mmss(secs)} นาที ${nb?"· 🎉 สถิติใหม่ของฉัน":""}</div>
+    <p class="sent" id="mSent">กำลังบันทึก…</p><div class="row ctrl"><button class="btn go" id="mAgain">↺ ทำภารกิจใหม่</button><button class="btn ghost" data-goto="rank">🏆 ดูอันดับห้อง</button></div>`;
+  $("mbox").prepend(res);$("mSend").remove();$("mQuit").textContent="กลับ";window.scrollTo({top:0,behavior:"smooth"});
+  $("mAgain").addEventListener("click",mStart);
+  const st=await record("challenge",s,m,secs);const el=$("mSent");
+  if(el)el.textContent=st==="sent"?"✅ บันทึกคะแนนแล้ว ดูอันดับห้องได้เลย":st==="queued"?"📶 ยังส่งไม่ได้ (ไม่มีอินเทอร์เน็ต) ระบบจะส่งให้อัตโนมัติ":st==="teacher"?"👩‍🏫 โหมดครู: ไม่บันทึกคะแนน":"บันทึกในเครื่องนี้แล้ว"}
+
+/* memory */
+let mMode=1,mCards=[],mOpen=[],mMoves=0,mPairs=0,mSec=0,mId=null,mBusy=false;
+const mStop=()=>{clearInterval(mId);mId=null};
+const mNew=()=>{mStop();mOpen=[];mMoves=0;mPairs=0;mSec=0;mBusy=false;$("mmsg").textContent="";
+  const pool=words().filter(w=>mMode===3||w[0]!==w[mMode]);
+  mCards=shuffle(shuffle(pool).slice(0,6).flatMap((w,i)=>[{p:i,t:w[0],v1:true},{p:i,t:w[mMode===3?3:mMode],v1:false,th:mMode===3}])).map(c=>Object.assign(c,{open:false,done:false}));
+  $("mtime").textContent=0;$("mmove").textContent=0;$("mpair").textContent=0;mDraw()};
+const mDraw=()=>{$("mgrid").innerHTML=mCards.map((c,i)=>`<button class="tile${c.v1?" v1":""}${c.th&&(c.open||c.done)?" th":""}${c.open?" open":""}${c.done?" done":""}" data-i="${i}" aria-label="${c.open||c.done?esc(c.t):"การ์ดคว่ำ"}">${c.open||c.done?esc(c.t):"?"}</button>`).join("")};
+$("mgrid").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b||mBusy)return;const c=mCards[+b.dataset.i];if(c.open||c.done)return;
+  if(!mId)mId=setInterval(()=>{mSec++;$("mtime").textContent=mSec},1000);
+  c.open=true;mOpen.push(c);tone(520,0,.06);mDraw();if(mOpen.length<2)return;
+  mMoves++;$("mmove").textContent=mMoves;const [a,b2]=mOpen;
+  if(a.p===b2.p&&a.v1!==b2.v1){a.done=b2.done=true;a.open=b2.open=false;mOpen=[];mPairs++;$("mpair").textContent=mPairs;good();mDraw();
+    if(mPairs===6){mStop();$("mmsg").textContent=`เยี่ยมมาก! จับคู่ครบใน ${mSec} วินาที เปิด ${mMoves} ครั้ง`;record("memo",6,6,mSec||1)}}
+  else{mBusy=true;setTimeout(()=>{a.open=b2.open=false;mOpen=[];mBusy=false;mDraw()},900)}});
+$("mnew").addEventListener("click",mNew);
+$("mset").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mMode=+b.dataset.m;document.querySelectorAll("#mset button").forEach(x=>x.classList.toggle("on",x===b));mNew()});
+
+/* class ranking */
+let rkClass=ME?ME.cls:"";
+const medal=r=>`<span class="medal ${r<=3?"m"+r:""}">${r}</span>`;
+async function rkLoad(){const body=$("rkBody");$("rkT").textContent=`🏆 Top 10 · ${PNAME[part]}`;
+  if(TEACHER){const sel=$("rkCls");sel.hidden=false;if(!sel.options.length||sel.dataset.ok!=="1"){try{const cl=await rpc("m3_verb_classes",{});sel.innerHTML=cl.length?cl.map(c=>`<option>${esc(c.cls)}</option>`).join(""):'<option value="">ยังไม่มีข้อมูล</option>';sel.dataset.ok="1";$("stCls").innerHTML='<option value="">ทุกห้อง</option>'+cl.map(c=>`<option>${esc(c.cls)}</option>`).join("")}catch(e){}}rkClass=sel.value}
+  $("rkSub").textContent=rkClass?`ห้อง ${rkClass} · ภารกิจจับเวลา`:"";
+  if(!rkClass){body.innerHTML='<div class="empty">ยังไม่มีข้อมูลห้อง</div>';return}
+  if(!CFG.supabaseUrl){body.innerHTML='<div class="empty">ไม่พบการตั้งค่าฐานข้อมูล</div>';return}
+  body.innerHTML='<div class="empty">กำลังโหลด…</div>';
+  try{const rows=await rpc("m3_verb_top",{p_class:rkClass,p_part:part});
+    if(!rows.length){body.innerHTML=`<div class="empty">ยังไม่มีใครในห้องนี้ทำภารกิจ ${PNAME[part]} · เป็นคนแรกเลย!</div>`;return}
+    const mine=r=>ME&&norm(r.student_name)===norm(ME.name)&&String(r.student_no).trim()===String(ME.no).trim();
+    body.innerHTML=`<table class="rk"><thead><tr><th>อันดับ</th><th>ชื่อ</th><th>เลขที่</th><th style="text-align:right">คะแนน</th><th>เวลา</th><th style="text-align:right">ครั้ง</th></tr></thead><tbody>${rows.map(r=>`<tr class="${mine(r)?"me":""}"><td>${medal(r.rnk)}</td><td class="n">${esc(r.student_name)}${mine(r)?" (ฉัน)":""}</td><td class="c">${esc(r.student_no)}</td><td class="r"><b>${r.score}</b>/${r.max_score}</td><td class="t">${mmss(r.seconds)}</td><td class="r">${r.plays}</td></tr>`).join("")}</tbody></table>`}
+  catch(e){body.innerHTML='<div class="empty">โหลดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>'}}
+$("rkRe").addEventListener("click",rkLoad);$("rkCls").addEventListener("change",rkLoad);
+
+/* teacher: most active students */
+async function stLoad(){const body=$("stBody");if(!TEACHER){body.innerHTML="";return}
+  if(!PIN){body.innerHTML='<div class="empty">กรุณาเข้าโหมดครูใหม่ที่หน้าแรก (ใส่รหัสครู)</div>';return}
+  body.innerHTML='<div class="empty">กำลังโหลด…</div>';
+  try{if($("stCls").options.length<2){const cl=await rpc("m3_verb_classes",{});$("stCls").innerHTML='<option value="">ทุกห้อง</option>'+cl.map(c=>`<option>${esc(c.cls)}</option>`).join("")}
+    const rows=await rpc("m3_verb_activity",{p_pin:PIN,p_class:$("stCls").value||null});
+    if(!rows.length){body.innerHTML='<div class="empty">ยังไม่มีนักเรียนเข้ามาทำ</div>';return}
+    body.innerHTML=`<table class="rk"><thead><tr><th>อันดับ</th><th>ชื่อ</th><th>ห้อง</th><th>เลขที่</th><th style="text-align:right">ทำทั้งหมด</th><th style="text-align:right">ภารกิจ</th><th style="text-align:right">ดีที่สุด</th><th>ล่าสุด</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${medal(r.rnk)}</td><td class="n">${esc(r.student_name)}</td><td class="t">${esc(r.class)}</td><td class="c">${esc(r.student_no)}</td><td class="r"><b>${r.plays}</b> ครั้ง</td><td class="r">${r.challenges}</td><td class="r">${r.challenges?r.best_pct+"%":"–"}</td><td class="t">${esc(new Date(r.last_at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}))}</td></tr>`).join("")}</tbody></table>`}
+  catch(e){body.innerHTML=/pin/.test(String(e.message))?'<div class="empty">รหัสครูไม่ถูกต้อง กรุณาเข้าโหมดครูใหม่</div>':'<div class="empty">โหลดไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>'}}
+$("stRe").addEventListener("click",stLoad);$("stCls").addEventListener("change",stLoad);
+
+/* team battle */
+const fake=v=>/e$/.test(v)?v+"d":v+"ed";
+let team=0,sc=[0,0],bAns="",bLock=false,tLeft=0,tId=null;const TIME=15;
+const tick=()=>{tLeft--;$("bar").style.width=Math.max(0,tLeft/TIME*100)+"%";if(tLeft<=0){clearInterval(tId);if(!bLock)bEnd(null)}};
+const bEnd=btn=>{bLock=true;clearInterval(tId);const ok=btn&&btn.dataset.a===bAns;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.a===bAns)b.classList.add("ok")});if(btn&&!ok)btn.classList.add("no");
+  if(ok){sc[team]++;good();$("bmsg").textContent=`ถูกต้อง! ทีม ${team?"B":"A"} +1`}else{bad();$("bmsg").textContent=(btn?"ยังไม่ถูก":"หมดเวลา")+" คำตอบคือ "+bAns}
+  $("sA").textContent=sc[0];$("sB").textContent=sc[1]};
+const bNew=run=>{bLock=false;$("bmsg").textContent="";$("tA").classList.toggle("on",team===0);$("tB").classList.toggle("on",team===1);
+  const w=pick(words()),k=1+Math.floor(Math.random()*2),ask=Math.random()<.25?0:k;let q,ans,opts;
+  if(ask===0){q=`V1 ของคำที่แปลว่า <span class="w" style="font-family:Kanit">${esc(w[3])}</span>`;ans=w[0];opts=shuffle(D.filter(x=>x[0]!==w[0])).slice(0,3).map(x=>x[0])}
+  else{ans=w[k].split("/")[0];q=`${k===1?"V2 (Simple past)":"V3 (Past participle)"} ของ <span class="w">${esc(w[0])}</span>`;
+    const wrong=new Set([fake(w[0])]),other=w[k===1?2:1].split("/")[0];if(other!==ans)wrong.add(other);
+    shuffle(D.filter(x=>x[0]!==w[0])).forEach(x=>{if(wrong.size<3){const v=x[k].split("/")[0];if(v!==ans)wrong.add(v)}});opts=[...wrong].filter(v=>v!==ans).slice(0,3)}
+  bAns=ans;$("bq").innerHTML=q;$("opts").innerHTML=shuffle([ans,...opts]).map(o=>`<button class="opt" data-a="${esc(o)}">${esc(o)}</button>`).join("");
+  tLeft=TIME;$("bar").style.width="100%";clearInterval(tId);if(run)tId=setInterval(tick,1000)};
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!bLock)bEnd(b)});
+$("bnext").addEventListener("click",()=>{team=1-team;bNew(true)});
+$("breset").addEventListener("click",()=>{sc=[0,0];team=0;$("sA").textContent=0;$("sB").textContent=0;bNew(true)});
+
+/* tabs and parts */
+let view="list";
+const show=v=>{if(v==="stats"&&!TEACHER)v="list";view=v;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+  if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
+  if(v!=="memo")mStop();
+  if(v==="rank")rkLoad();if(v==="stats")stLoad();
+  if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v)};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)show(g.dataset.goto)});
+const setPart=p=>{part=p;LS.set("m3:verbs:part",p);document.querySelectorAll("#set button").forEach(x=>x.classList.toggle("on",x.dataset.s===p));
+  tRender();fReset();gNew();mNew();mIntro();bNew(false);if(view==="rank")rkLoad()};
+$("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
+function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังทำภารกิจ · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
+document.addEventListener("keydown",e=>{if(view!=="flash"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")fGo(1);if(e.key==="ArrowLeft")fGo(-1);if(e.key===" "){e.preventDefault();flip=!flip;fRender()}});
+
+setPart(part);
+const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("view"))show(h);
+}
+</script>
+<script src="../assets/shell.js" data-root="../" data-wrap="#page" data-active="teach"></script>
+</body>
+</html>
