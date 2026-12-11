@@ -226,7 +226,7 @@ function showPicker(){
    </button><a class="pk-dl" href="${PDF(n)}" download>📥 ดาวน์โหลดสไลด์ Unit ${n} (PDF)</a></div>`}).join('')
    +`<div class="pk-item"><a class="pk-card pk-verbs" href="../verbs/" style="--uc:#7b2f9e;--ubg:#f1e3f8;text-decoration:none;color:inherit">
      <div class="pk-art" style="background:conic-gradient(from 20deg,#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0)"><span class="pk-term">ท้ายเล่ม</span><span style="flex:1;display:grid;place-items:center;font:900 34px/1 Nunito,sans-serif;color:#fff;text-shadow:0 3px 0 #5b1f78">V1·V2·V3</span><span class="pk-pill">บทเสริม</span></div>
-     <div class="pk-body"><h3>Irregular Verbs</h3><div class="th">กริยา 3 ช่อง 64 คำ · 4 พาร์ท</div><div class="g">5 เกม: ฝนคำกริยา · ถูกหรือผิด · ตะกร้า 3 ช่อง · จับคู่ · แข่งทีม</div><div class="n">🏆 จัดอันดับ Top 10 ในห้อง${STU?'':' · 👩‍🏫 สถิติครู'}</div></div>
+     <div class="pk-body"><h3>Irregular Verbs</h3><div class="th">กริยา 3 ช่อง 64 คำ · 4 พาร์ท + กริยาปกติ -ed</div><div class="g">5 เกม: ฝนคำกริยา · ถูกหรือผิด · ตะกร้า 3 ช่อง · จับคู่ · แข่งทีม</div><div class="n">🏆 จัดอันดับ Top 10 ในห้อง${STU?'':' · 👩‍🏫 สถิติครู'}</div></div>
    </a><a class="pk-dl" href="../verbs/#${STU?'games':'stats'}">${STU?'🎮 ไปเล่นเกม →':'📊 ดูใครเข้ามาทำมากที่สุด →'}</a></div>`;
   g.onclick=e=>{const b=e.target.closest('.pk-card');if(b)location.hash='u'+b.dataset.u};
 }

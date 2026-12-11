@@ -173,6 +173,35 @@ tbody tr:nth-child(even){background:#fbf5fd}
 @keyframes bounce{40%{transform:translateY(-12px) scale(1.05)}}
 .endbox{text-align:center}
 .endbox .big{font-size:clamp(56px,10vw,90px)}
+/* regular verbs */
+.edrules{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.edrules h2{font-size:clamp(19px,2.2vw,23px)}
+.rl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:#fbf5fd;margin-top:8px}
+.rn{width:36px;height:36px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font:900 18px Nunito,sans-serif}
+.rl b{display:block;font:600 17px/1.3 Kanit,sans-serif}
+.rl small,.snd small{display:block;font:800 17px Nunito,sans-serif;color:var(--mute)}
+.rl em,.edq em{font-style:normal;color:var(--pink)}
+.snd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 12px;align-items:center;border-radius:16px;padding:10px 14px;margin-top:8px;color:#21122c}
+.snd b{grid-row:span 2;font:900 26px Nunito,sans-serif;text-align:center}
+.snd span{font:600 16px/1.3 Kanit,sans-serif}
+.s-t{background:#d9f2f3}.s-d{background:#ddf3e3}.s-id{background:#fde4c9}
+.sbtn .s-t{background:var(--teal);border-color:#07797b;box-shadow:0 6px 0 #07797b}
+.sbtn .s-d{background:var(--green);border-color:#157338;box-shadow:0 6px 0 #157338}
+.sbtn .s-id{background:var(--org);border-color:#b8650f;box-shadow:0 6px 0 #b8650f}
+.sbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.sbtn.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sbtn .btn{min-height:84px;font:900 clamp(26px,4vw,38px) Nunito,Kanit,sans-serif;flex-direction:column}
+.sbtn .btn small{font:600 15px Kanit,sans-serif}
+.edq{min-height:240px;display:grid;place-items:center;text-align:center}
+.edq .w{font:900 clamp(46px,8vw,80px)/1.05 Nunito,sans-serif;color:var(--pur2)}
+.edq .m{font:600 clamp(19px,2.4vw,24px) Kanit,sans-serif;color:var(--mute);margin-top:6px}
+.edq .vin{max-width:420px;margin:16px auto 0;display:block;min-height:64px}
+.edq .say{margin-top:10px}
+.edq.ok{background:#e7f6ec;border-color:var(--green)}.edq.no{background:#fdeaea;border-color:var(--red)}
+.fb{font:600 18px/1.4 Kanit,sans-serif;margin-top:12px}
+.fb b{font-family:Nunito,sans-serif;font-weight:900}
+@media(max-width:900px){.edrules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sbtn{gap:8px}.sbtn .btn{min-height:70px}.rl b,.snd span{font-size:15px}}
 /* ranking list */
 .rkcard{margin-top:18px}
 .rkl{display:grid;gap:6px}
@@ -218,7 +247,7 @@ tbody tr:nth-child(even){background:#fbf5fd}
 #vb{padding:10px 10px 32px}.hd{border-radius:20px;padding:12px 12px 14px}
 h1{font-size:24px;gap:10px}h1 small{font-size:13px}.wheel{width:34px;height:34px}
 .set{gap:5px}.set button{font-size:14px;padding:4px 2px;min-height:46px;border-radius:12px}.set small{font-size:11px}
-.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tabs button{font-size:14px;min-height:50px;padding:4px 2px;border-radius:12px}.tabs small{display:none}
+.tabs{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px;margin-top:10px}.tabs button{font-size:14px;min-height:50px;padding:4px 2px;border-radius:12px}.tabs small{display:none}
 main{padding-top:14px}
 .forms,.slots{grid-template-columns:minmax(0,1fr)}.slots{gap:8px}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:62px}.flash{min-height:270px}
 .mq .given,.mq .vin{min-height:48px;font-size:16px;padding:4px 2px;border-radius:12px}.mq{padding:8px;gap:6px 8px}.mq .m{font-size:17px}
@@ -249,6 +278,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <button data-v="list" class="on">ตาราง<small>Word list</small></button>
     <button data-v="flash">บัตรคำ<small>Flashcards</small></button>
     <button data-v="games" class="star">เกม<small>5 เกมสนุก</small></button>
+    <button data-v="ed">กริยา -ed<small>Regular verbs</small></button>
     <button data-v="mission" class="star">ท้าชิง<small>จับเวลา · อันดับห้อง</small></button>
     <button data-v="stats" class="tonly">สถิติครู<small>ใครเข้ามาทำมากสุด</small></button>
   </nav>
@@ -298,6 +328,50 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <div class="card scard" id="sCard"></div>
     <div class="baskets" id="baskets"><button class="bk f1" data-k="0"><b>V1</b><small>Base form</small></button><button class="bk f2" data-k="1"><b>V2</b><small>Simple past</small></button><button class="bk f3" data-k="2"><b>V3</b><small>Past participle</small></button></div>
     <p class="msg" id="sMsg"></p>
+  </section>
+
+  <section class="view" id="ed">
+    <div class="card edrules">
+      <div>
+        <h2>กริยาปกติ (Regular verbs) เติม -ed ทำเป็นรูปอดีต</h2>
+        <p class="hint" style="margin:0 0 10px">V2 และ V3 เหมือนกัน · ใช้กับ Past Simple เช่น I <b>played</b> football yesterday.</p>
+        <div class="rl"><span class="rn">1</span><div><b>ทั่วไป เติม -ed</b><small>walk → walk<em>ed</em> · open → open<em>ed</em></small></div></div>
+        <div class="rl"><span class="rn">2</span><div><b>ลงท้ายด้วย e เติมแค่ -d</b><small>like → like<em>d</em> · dance → dance<em>d</em></small></div></div>
+        <div class="rl"><span class="rn">3</span><div><b>พยัญชนะ + y เปลี่ยน y เป็น i แล้วเติม -ed</b><small>study → stud<em>ied</em> · แต่ สระ + y เติม -ed เลย: play → play<em>ed</em></small></div></div>
+        <div class="rl"><span class="rn">4</span><div><b>สระเดียว + พยัญชนะเดียว (พยางค์เน้นท้าย) ซ้ำตัวท้ายแล้วเติม -ed</b><small>stop → stop<em>ped</em> · plan → plan<em>ned</em> · chat → chat<em>ted</em></small></div></div>
+      </div>
+      <div>
+        <h2>เสียงลงท้าย -ed มี 3 เสียง</h2>
+        <div class="snd s-t"><b>/t/</b><span>ท้ายคำเดิมเป็นเสียงไม่ก้อง p, k, s, sh, ch, f</span><small>walked · watched · stopped</small></div>
+        <div class="snd s-d"><b>/d/</b><span>ท้ายคำเดิมเป็นเสียงก้องหรือสระ</span><small>played · cleaned · lived</small></div>
+        <div class="snd s-id"><b>/ɪd/</b><span>ท้ายคำเดิมเป็นเสียง t หรือ d (เพิ่ม 1 พยางค์)</span><small>wanted · needed · visited</small></div>
+      </div>
+    </div>
+    <div class="ghub" style="margin-top:18px">
+      <button class="gcard" data-goto="edspell" style="--c:#0a7fa8"><span class="gic">✍️</span><b>สะกด -ed ให้ถูก</b><small>เห็นกริยา V1 พิมพ์รูปอดีต 10 ข้อ ตอบแล้วบอกว่าใช้กฎข้อไหน</small></button>
+      <button class="gcard" data-goto="edsound" style="--c:#1e9e4a"><span class="gic">🔊</span><b>เสียง /t/ /d/ /ɪd/</b><small>ฟังและเลือกเสียงลงท้ายให้ถูก 10 ข้อ</small></button>
+      <button class="gcard" data-goto="edsort" style="--c:#e2357a"><span class="gic">🔀</span><b>ปกติ หรือ ไม่ปกติ?</b><small>กริยานี้เติม -ed หรือเปลี่ยนรูป 15 ข้อ แล้วดูรูปอดีตที่ถูก</small></button>
+    </div>
+    <p class="note">กริยาปกติ 47 คำ · ทุกครั้งที่ทำจบนับเป็นการฝึก 1 ครั้ง (ครูเห็นในสถิติ)</p>
+  </section>
+
+  <section class="view" id="edspell">
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้ากริยา -ed</button><div class="score" style="margin:0"><span>ข้อ <b id="esNo">1</b>/10</span><span>ถูก <b id="esOk">0</b></span><span>เวลา <b id="esTime">0</b> วิ</span></div></div>
+    <div class="card edq" id="esCard"></div>
+  </section>
+
+  <section class="view" id="edsound">
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้ากริยา -ed</button><div class="score" style="margin:0"><span>ข้อ <b id="eoNo">1</b>/10</span><span>ถูก <b id="eoOk">0</b></span></div></div>
+    <div class="card edq" id="eoCard"></div>
+    <div class="sbtn" id="eoBtns"><button class="btn s-t" data-s="t">/t/</button><button class="btn s-d" data-s="d">/d/</button><button class="btn s-id" data-s="id">/ɪd/</button></div>
+    <p class="msg" id="eoMsg"></p>
+  </section>
+
+  <section class="view" id="edsort">
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้ากริยา -ed</button><div class="score" style="margin:0"><span>ข้อ <b id="erNo">1</b>/15</span><span>ถูก <b id="erOk">0</b></span></div></div>
+    <div class="card edq" id="erCard"></div>
+    <div class="sbtn two" id="erBtns"><button class="btn s-d" data-r="1">ปกติ<small>เติม -ed</small></button><button class="btn s-id" data-r="0">ไม่ปกติ<small>เปลี่ยนรูป</small></button></div>
+    <p class="msg" id="erMsg"></p>
   </section>
 
   <section class="view" id="mission"><div id="mbox"></div>
@@ -381,7 +455,7 @@ async function rpc(fn,body){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/
 async function post(row){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/m3_verb_plays`,{method:"POST",keepalive:true,headers:Object.assign(H(),{Prefer:"return=minimal"}),body:JSON.stringify(row)});if(!r.ok)throw new Error("save")}
 async function record(mode,score,max,seconds){
   if(TEACHER||!ME)return "teacher";if(!CFG.supabaseUrl)return "local";
-  const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
+  const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part:/^ed_/.test(mode)?"all":part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
   try{await post(row);return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
 function flush(){const q=LS.get("m3:vqueue",[]);if(!q.length||!CFG.supabaseUrl)return;const keep=[];Promise.all(q.map(r=>post(r).catch(()=>keep.push(r)))).then(()=>LS.set("m3:vqueue",keep))}
 setTimeout(flush,1200);addEventListener("online",flush);
@@ -534,6 +608,60 @@ function soEnd(){clearInterval(SO.id);$("sMsg").textContent="";const secs=Math.m
 document.addEventListener("keydown",e=>{if(view==="tf"){if(e.key==="ArrowRight"){e.preventDefault();tfAns(true)}if(e.key==="ArrowLeft"){e.preventDefault();tfAns(false)}}
   if(view==="sort"&&["1","2","3"].includes(e.key)){const b=document.querySelector(`.bk[data-k="${+e.key-1}"]`);b&&b.click()}});
 
+/* regular verbs: [base, past, rule, sound, meaning]; rule 1 +ed, 2 +d, 3 y→ied, 4 double, 5 vowel+y +ed */
+const REG=[["walk","walked",1,"t","เดิน"],["talk","talked",1,"t","พูดคุย"],["work","worked",1,"t","ทำงาน"],["watch","watched",1,"t","ดู"],["wash","washed",1,"t","ล้าง"],["cook","cooked",1,"t","ทำอาหาร"],["help","helped",1,"t","ช่วย"],["jump","jumped",1,"t","กระโดด"],["look","looked",1,"t","มอง"],["finish","finished",1,"t","ทำเสร็จ"],["miss","missed",1,"t","คิดถึง, พลาด"],["laugh","laughed",1,"t","หัวเราะ"],
+["like","liked",2,"t","ชอบ"],["dance","danced",2,"t","เต้น"],["hope","hoped",2,"t","หวัง"],["stop","stopped",4,"t","หยุด"],["shop","shopped",4,"t","ซื้อของ"],["drop","dropped",4,"t","ทำตก"],
+["play","played",5,"d","เล่น"],["stay","stayed",5,"d","พัก"],["enjoy","enjoyed",5,"d","สนุกกับ"],["open","opened",1,"d","เปิด"],["clean","cleaned",1,"d","ทำความสะอาด"],["listen","listened",1,"d","ฟัง"],["call","called",1,"d","โทร, เรียก"],["rain","rained",1,"d","ฝนตก"],
+["live","lived",2,"d","อาศัยอยู่"],["love","loved",2,"d","รัก"],["arrive","arrived",2,"d","มาถึง"],["move","moved",2,"d","ย้าย"],["close","closed",2,"d","ปิด"],["study","studied",3,"d","เรียน"],["cry","cried",3,"d","ร้องไห้"],["try","tried",3,"d","พยายาม"],["carry","carried",3,"d","ถือ, แบก"],["plan","planned",4,"d","วางแผน"],
+["want","wanted",1,"id","ต้องการ"],["visit","visited",1,"id","ไปเยี่ยม"],["start","started",1,"id","เริ่ม"],["paint","painted",1,"id","ทาสี"],["need","needed",1,"id","จำเป็นต้อง"],["end","ended",1,"id","จบ"],["wait","waited",1,"id","รอ"],["add","added",1,"id","เพิ่ม"],["decide","decided",2,"id","ตัดสินใจ"],["invite","invited",2,"id","เชิญ"],["chat","chatted",4,"id","คุย, แชท"]];
+const RULE={1:"กฎข้อ 1: เติม -ed",2:"กฎข้อ 2: ลงท้าย e เติม -d",3:"กฎข้อ 3: พยัญชนะ + y → ied",4:"กฎข้อ 4: ซ้ำตัวท้ายแล้วเติม -ed",5:"กฎข้อ 3 (ข้อยกเว้น): สระ + y เติม -ed เลย"};
+const SND={t:"/t/",d:"/d/",id:"/ɪd/"};
+const SWHY={t:"ท้ายคำเดิมเป็นเสียงไม่ก้อง (p, k, s, sh, ch, f)",d:"ท้ายคำเดิมเป็นเสียงก้องหรือสระ",id:"ท้ายคำเดิมเป็นเสียง t หรือ d"};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const hl=(base,past)=>{let i=0;while(i<base.length&&base[i]===past[i])i++;return esc(past.slice(0,i))+"<em>"+esc(past.slice(i))+"</em>"};
+/* spelling */
+let ES=null;
+const esIntro=()=>{if(ES)clearInterval(ES.id);ES=null;$("esNo").textContent=1;$("esOk").textContent=0;$("esTime").textContent=0;
+  $("esCard").className="card edq";$("esCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">สะกด -ed ให้ถูก</div><div class="m">พิมพ์รูปอดีตของกริยาปกติ 10 ข้อ (ดูกฎ 4 ข้อได้ที่หน้ากริยา -ed)</div><div class="row ctrl"><button class="btn go" id="esGo">▶ เริ่มเลย</button></div></div>`;$("esGo").addEventListener("click",esStart)};
+function esStart(){const a=shuffle(REG.filter(r=>r[2]!==1)).slice(0,6),b=shuffle(REG.filter(r=>r[2]===1)).slice(0,4);ES={list:shuffle(a.concat(b)),i:0,ok:0,t0:Date.now(),done:false,id:setInterval(()=>{$("esTime").textContent=Math.round((Date.now()-ES.t0)/1000)},1000)};esDraw()}
+function esDraw(){const r=ES.list[ES.i];ES.done=false;$("esNo").textContent=ES.i+1;$("esCard").className="card edq";
+  $("esCard").innerHTML=`<div style="width:100%"><div class="w">${esc(r[0])}</div><div class="m">${esc(r[4])} · รูปอดีต (V2) คือ?</div>${inp("esIn","","พิมพ์แล้วกด Enter")}<div class="row ctrl"><button class="btn go" id="esChk">ตรวจ</button></div></div>`;
+  $("esChk").addEventListener("click",esCheck);if(matchMedia("(pointer:fine)").matches)$("esIn").focus()}
+function esCheck(){if(!ES)return;if(ES.done){ES.i++;return ES.i<10?esDraw():esEnd()}const r=ES.list[ES.i],v=$("esIn").value;if(!v.trim()){$("esIn").focus();return}
+  ES.done=true;const ok=norm(v)===r[1];if(ok){ES.ok++;good()}else bad();$("esOk").textContent=ES.ok;$("esIn").readOnly=true;$("esIn").classList.add(ok?"ok":"no");$("esCard").classList.add(ok?"ok":"no");
+  $("esChk").insertAdjacentHTML("beforebegin",`<div class="fb" style="width:100%">${ok?"ถูกต้อง!":"คำตอบที่ถูก"} <b>${esc(r[0])} → ${hl(r[0],r[1])}</b><br>${RULE[r[2]]}</div>`);$("esChk").textContent=ES.i<9?"ข้อต่อไป ▶":"ดูผล";$("esChk").focus()}
+function esEnd(){clearInterval(ES.id);const secs=Math.max(1,Math.round((Date.now()-ES.t0)/1000));$("esCard").className="card edq";
+  $("esCard").innerHTML=`<div class="endbox"><div class="big">${ES.ok}<span style="font-size:.45em;color:var(--mute)">/10</span></div><div class="m">⏱ ${mmss(secs)} นาที</div><div class="row ctrl"><button class="btn go" id="esGo">↺ ทำอีกครั้ง</button><button class="btn ghost" data-goto="ed">ทบทวนกฎ</button></div></div>`;
+  $("esGo").addEventListener("click",esStart);record("ed_spell",ES.ok,10,secs);ES=null}
+$("esCard").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="esIn"){e.preventDefault();esCheck()}});
+/* sound */
+let EO=null;
+const eoIntro=()=>{EO=null;$("eoNo").textContent=1;$("eoOk").textContent=0;$("eoMsg").textContent="";$("eoCard").className="card edq";
+  $("eoCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">เสียง /t/ /d/ /ɪd/</div><div class="m">ฟังคำแล้วเลือกเสียงลงท้าย -ed 10 ข้อ</div><div class="row ctrl"><button class="btn go" id="eoGo">▶ เริ่มเลย</button></div></div>`;$("eoGo").addEventListener("click",eoStart)};
+function eoStart(){const g=k=>shuffle(REG.filter(r=>r[3]===k));EO={list:shuffle(g("t").slice(0,3).concat(g("d").slice(0,3),g("id").slice(0,4))),i:0,ok:0,lock:false,t0:Date.now()};eoDraw()}
+function eoDraw(){const r=EO.list[EO.i];EO.lock=false;$("eoNo").textContent=EO.i+1;$("eoMsg").textContent="";$("eoCard").className="card edq";
+  $("eoCard").innerHTML=`<div><div class="w">${hl(r[0],r[1])}</div><div class="m">${esc(r[0])} · ${esc(r[4])}</div><button class="btn ghost say" id="eoSay">🔊 ฟังเสียง</button></div>`;$("eoSay").addEventListener("click",()=>speak(r[1]));speak(r[1])}
+$("eoBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!EO||EO.lock)return;EO.lock=true;const r=EO.list[EO.i],ok=b.dataset.s===r[3];
+  if(ok){EO.ok++;good()}else bad();$("eoOk").textContent=EO.ok;$("eoCard").classList.add(ok?"ok":"no");$("eoMsg").textContent=`${ok?"ถูกต้อง!":"ยังไม่ถูก"} ${r[1]} ออกเสียง ${SND[r[3]]} เพราะ${SWHY[r[3]]}`;
+  setTimeout(()=>{EO.i++;if(EO.i<10)eoDraw();else eoEnd()},ok?1300:2600)});
+function eoEnd(){const secs=Math.max(1,Math.round((Date.now()-EO.t0)/1000));$("eoMsg").textContent="";$("eoCard").className="card edq";
+  $("eoCard").innerHTML=`<div class="endbox"><div class="big">${EO.ok}<span style="font-size:.45em;color:var(--mute)">/10</span></div><div class="row ctrl"><button class="btn go" id="eoGo">↺ ทำอีกครั้ง</button><button class="btn ghost" data-goto="ed">ทบทวนกฎ</button></div></div>`;
+  $("eoGo").addEventListener("click",eoStart);record("ed_sound",EO.ok,10,secs);EO=null}
+/* regular or irregular */
+let ER=null;
+const erIntro=()=>{ER=null;$("erNo").textContent=1;$("erOk").textContent=0;$("erMsg").textContent="";$("erCard").className="card edq";
+  $("erCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">ปกติ หรือ ไม่ปกติ?</div><div class="m">กริยานี้เติม -ed (ปกติ) หรือเปลี่ยนรูป (ไม่ปกติ) 15 ข้อ</div><div class="row ctrl"><button class="btn go" id="erGo">▶ เริ่มเลย</button></div></div>`;$("erGo").addEventListener("click",erStart)};
+function erStart(){const a=shuffle(REG).slice(0,8).map(r=>({w:r[0],m:r[4],reg:true,past:r[1]})),b=shuffle(D).slice(0,7).map(r=>({w:r[0],m:r[3],reg:false,past:r[1]}));ER={list:shuffle(a.concat(b)),i:0,ok:0,lock:false,t0:Date.now()};erDraw()}
+function erDraw(){const c=ER.list[ER.i];ER.lock=false;$("erNo").textContent=ER.i+1;$("erMsg").textContent="";$("erCard").className="card edq";$("erCard").innerHTML=`<div><div class="w">${esc(c.w)}</div><div class="m">${esc(c.m)}</div></div>`}
+$("erBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ER||ER.lock)return;ER.lock=true;const c=ER.list[ER.i],ok=(b.dataset.r==="1")===c.reg;
+  if(ok){ER.ok++;good()}else bad();$("erOk").textContent=ER.ok;$("erCard").classList.add(ok?"ok":"no");
+  $("erCard").insertAdjacentHTML("beforeend",`<div class="fb" style="width:100%">${c.reg?"ปกติ":"ไม่ปกติ"}: <b>${esc(c.w)} → ${c.reg?hl(c.w,c.past):esc(c.past)}</b></div>`);$("erMsg").textContent=ok?"ถูกต้อง!":"ยังไม่ถูก";
+  setTimeout(()=>{ER.i++;if(ER.i<15)erDraw();else erEnd()},ok?1100:2300)});
+function erEnd(){const secs=Math.max(1,Math.round((Date.now()-ER.t0)/1000));$("erMsg").textContent="";$("erCard").className="card edq";
+  $("erCard").innerHTML=`<div class="endbox"><div class="big">${ER.ok}<span style="font-size:.45em;color:var(--mute)">/15</span></div><div class="row ctrl"><button class="btn go" id="erGo">↺ ทำอีกครั้ง</button></div></div>`;
+  $("erGo").addEventListener("click",erStart);record("ed_sort",ER.ok,15,secs);ER=null}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(view==="edsound"&&["1","2","3"].includes(e.key)){const b=document.querySelectorAll("#eoBtns button")[+e.key-1];b&&b.click()}if(view==="edsort"&&["1","2"].includes(e.key)){const b=document.querySelectorAll("#erBtns button")[+e.key-1];b&&b.click()}});
+
 /* class ranking with rise animation */
 let rkClass=ME?ME.cls:"";
 const medal=r=>`<span class="medal ${r<=3?"m"+r:""}">${r}</span>`;
@@ -597,19 +725,20 @@ $("breset").addEventListener("click",()=>{sc=[0,0];team=0;$("sA").textContent=0;
 
 /* tabs and parts */
 let view="list";
-const GAMES=["games","rain","tf","sort","memo","battle"];
+const GAMES=["games","rain","tf","sort","memo","battle"],EDS=["ed","edspell","edsound","edsort"];
 const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();view=v;
-  const tab=GAMES.includes(v)?"games":v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+  const tab=GAMES.includes(v)?"games":EDS.includes(v)?"ed":v;document.getElementById("set").style.display=EDS.includes(v)?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
   if(v!=="memo")mStop();
   if(v==="mission"&&!(M&&!M.done))rkLoad();if(v==="stats")stLoad();
   if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
-  if(GAMES.includes(v)&&v!=="games")window.scrollTo({top:document.querySelector("main").offsetTop-10,behavior:"smooth"})};
+  if((GAMES.includes(v)&&v!=="games")||(EDS.includes(v)&&v!=="ed"))window.scrollTo({top:document.querySelector("main").offsetTop-10,behavior:"smooth"})};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){e.preventDefault();show(g.dataset.goto)}});
 const setPart=p=>{part=p;LS.set("m3:verbs:part",p);document.querySelectorAll("#set button").forEach(x=>x.classList.toggle("on",x.dataset.s===p));
   tRender();fReset();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro()};
+esIntro();eoIntro();erIntro();
 $("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
 function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังท้าชิง · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
 document.addEventListener("keydown",e=>{if(view!=="flash"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")fGo(1);if(e.key==="ArrowLeft")fGo(-1);if(e.key===" "){e.preventDefault();flip=!flip;fRender()}});
