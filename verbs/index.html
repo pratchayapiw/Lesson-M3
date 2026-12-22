@@ -491,7 +491,7 @@ const inp=(id,extra,ph)=>`<input class="vin" id="${id}" ${extra||""} autocomplet
 const MQ=10;let M=null,mT=null;
 const mIntro=()=>{clearInterval(mT);M=null;const best=LS.get("m3:verbs:best:"+part,null);
   $("mbox").innerHTML=`<div class="card intro"><div><h2>⚔️ ท้าชิงจับเวลา · ${PNAME[part]}</h2>
-    <ul class="rules"><li>${MQ} ข้อ: กริยาไม่ปกติ 7 ข้อ (70%) จาก ${PNAME[part]} + กริยาปกติ 3 ข้อ (30%) แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง (ดูอันดับด้านล่าง)</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
+    <ul class="rules"><li>${MQ} ข้อ: กริยาไม่ปกติ 7 ข้อ (70%) จาก ${PNAME[part]} + กริยาปกติ 3 ข้อ (30%) แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง (ดูอันดับด้านล่าง)</li><li>ข้อสอบสุ่มใหม่ทุกครั้งสำหรับแต่ละคน: คำ ลำดับข้อ และช่องที่ให้มาไม่ซ้ำกัน · พิมพ์เองเท่านั้น วางคำตอบไม่ได้</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
     <div class="row ctrl" style="justify-content:flex-start"><button class="btn go" id="mGo">▶ เริ่มท้าชิง</button><button class="btn ghost toRank">🏆 ดูอันดับห้อง</button></div>
     ${TEACHER?'<p class="note" style="text-align:left">โหมดครู: ทดลองทำได้ ไม่บันทึกคะแนน</p>':""}</div>
     <div class="badge"><div>${best?best.s+"<small>/"+best.m+" · "+mmss(best.t)+"</small>":"?<small>ยังไม่มีสถิติ</small>"}</div></div></div>`;
@@ -506,6 +506,7 @@ const mStart=()=>{$("rkCard").hidden=true;const list=mixList();M={list,t0:Date.n
   const first=document.querySelector("#mis input");if(first&&matchMedia("(pointer:fine)").matches)first.focus()};
 const mCountUpd=()=>{const c=$("mCount");if(c)c.textContent=[...document.querySelectorAll("#mis input")].filter(x=>x.value.trim()).length};
 $("mbox").addEventListener("input",mCountUpd);
+["paste","drop"].forEach(t=>$("mbox").addEventListener(t,e=>{if(e.target.closest("#mis")){e.preventDefault();const b=$("mSend");if(b&&!M.warned){b.textContent="ห้ามวางคำตอบ · พิมพ์เองนะ";setTimeout(()=>{if(b.isConnected&&!M.warned)b.textContent="📤 ส่งคำตอบ"},1800)}}}));
 $("mbox").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.classList.contains("vin"))return;e.preventDefault();const ins=[...document.querySelectorAll("#mis input")],i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else mSubmit()});
 async function mSubmit(){if(!M||M.done)return;const blank=[...document.querySelectorAll("#mis input")].filter(x=>!x.value.trim()).length;
   if(blank&&!M.warned){M.warned=true;const b=$("mSend");b.textContent=`ยังว่าง ${blank} ช่อง · กดอีกครั้งเพื่อส่ง`;return}
