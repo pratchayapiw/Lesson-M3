@@ -68,6 +68,8 @@ const UNITS=[[1,'Stories'],[2,'Then and Now'],[3,'Goals'],[4,'Spend!'],[5,'A Bet
 UNITS.forEach(([n,t])=>$('#unitSel').insertAdjacentHTML('beforeend',`<option value="${n}">Unit ${n} · ${t}</option>`));
 $('#unitSel').insertAdjacentHTML('beforeend','<option value="verbs">บทเสริม · Irregular &amp; Regular Verbs</option>');
 const ck=c=>{const d=String(c||'').replace(/[^0-9/]/g,'');return d||String(c||'').trim().toLowerCase()};
+const VPARTS=[['1','Part 1 · be–eat'],['2','Part 2 · fall–hit'],['3','Part 3 · keep–sell'],['4','Part 4 · send–write'],['all','ทั้งหมด 64 คำ']];let VP='1';
+const vsum=V=>{if(!V)return null;const ps=Object.values(V),sel=$('#scoreSel').value==='first'?'tf':'tb',sc=ps.map(p=>p[sel]).filter(x=>x!=null);return{top:sc.length?Math.max(...sc):null,pass:ps.filter(p=>p.passed).length,pn:ps.reduce((a,p)=>a+p.pn,0)}};
 const mmss=t=>t==null?'':Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 let DATA=null,CLS='',VIEW=[];
 const num=x=>{const m=String(x||'').match(/\d+/);return m?+m[0]:9999};
@@ -93,7 +95,7 @@ async function load(){const pin=SS.get('m3:tp');if(!pin){gate();return}
       if(!s)s=st['v|'+ck(x.class)+'|'+no+'|'+nm]={cls:(x.class||'').trim(),no,name:nm,u:{}};
       const pct=(a,m)=>a==null?null:a/(m||1),mix=pct(x.mix_best,20)||0,tot=c=>c==null?null:Math.round(c*80+mix*20);
       const tf=tot(pct(x.first_score,x.first_max)),tb=tot(pct(x.best_score,x.best_max));
-      s.v={pn:x.practice_n,mb:x.mix_best,cn:x.ch_n,first:x.first_score==null?null:{s:x.first_score,m:x.first_max,t:x.first_secs},best:x.best_score==null?null:{s:x.best_score,m:x.best_max,t:x.best_secs},tf,tb,passed:tb!=null&&tb>=60,last:x.last_at}});
+      s.v=s.v||{};s.v[x.part]={pn:x.practice_n,mb:x.mix_best,cn:x.ch_n,first:x.first_score==null?null:{s:x.first_score,m:x.first_max,t:x.first_secs},best:x.best_score==null?null:{s:x.best_score,m:x.best_max,t:x.best_secs},tf,tb,passed:tb!=null&&tb>=60,last:x.last_at}});
     DATA=Object.values(st);$('#ctl').hidden=false;
     const classes=[...new Set(DATA.map(s=>s.cls))].sort((a,b)=>a.localeCompare(b,'th',{numeric:true}));
     if(!CLS||!classes.includes(CLS))CLS=classes[0]||'';
@@ -102,24 +104,26 @@ async function load(){const pin=SS.get('m3:tp');if(!pin){gate();return}
   catch(e){if(e.message==='pin'){SS.set('m3:tp','');gate('รหัสไม่ถูกต้อง')}else $('#out').innerHTML=`<div class="msg no">${esc(e.message)}</div>`}}
 const pick=u=>u?($('#scoreSel').value==='first'?u.first:u.best):null;
 function cell(u){if(!u)return '<td class="c na">–</td>';const s=pick(u);const ok=s.s>=60;return `<td class="c"><span class="pill ${ok?'ok':'no'}">${s.s}</span>${u.passed?' ✅':''}</td>`}
-function vcell(v){if(!v)return '<td class="c na">–</td>';const t=$('#scoreSel').value==='first'?v.tf:v.tb;if(t==null)return `<td class="c na">ฝึก ${v.pn}</td>`;return `<td class="c"><span class="pill ${t>=60?'ok':'no'}">${t}</span>${v.passed?' ✅':''}</td>`}
+function vcell(V){const x=vsum(V);if(!x)return '<td class="c na">–</td>';if(x.top==null)return `<td class="c na">ฝึก ${x.pn}</td>`;return `<td class="c"><span class="pill ${x.top>=60?'ok':'no'}">${x.top}</span>${x.pass?` ✅<br><small>ผ่าน ${x.pass}/5 part</small>`:''}</td>`}
 function render(){if(!DATA)return;const unitV=$('#unitSel').value;
   const list=DATA.filter(s=>s.cls===CLS).sort((a,b)=>num(a.no)-num(b.no)||a.name.localeCompare(b.name,'th'));
   if(!list.length){$('#out').innerHTML='<div class="msg">ยังไม่มีนักเรียนส่งคะแนน</div>';VIEW=[];return}
   if(unitV==='all'){
-    VIEW=[['เลขที่','ชื่อ',...UNITS.map(([n])=>'U'+n),'ผ่าน (หน่วย)','บทเสริม Verbs']].concat(list.map(s=>[s.no,s.name,...UNITS.map(([n])=>{const u=s.u[n];if(!u)return '';const x=pick(u);return x.s+(u.passed?' ผ่าน':'')}),UNITS.filter(([n])=>s.u[n]&&s.u[n].passed).length,s.v?(($('#scoreSel').value==='first'?s.v.tf:s.v.tb)??'')+(s.v.passed?' ผ่าน':''):'']));
+    VIEW=[['เลขที่','ชื่อ',...UNITS.map(([n])=>'U'+n),'ผ่าน (หน่วย)','บทเสริม Verbs']].concat(list.map(s=>[s.no,s.name,...UNITS.map(([n])=>{const u=s.u[n];if(!u)return '';const x=pick(u);return x.s+(u.passed?' ผ่าน':'')}),UNITS.filter(([n])=>s.u[n]&&s.u[n].passed).length,(x=>x?(x.top??'')+(x.pass?' ผ่าน '+x.pass+'/5 part':''):'')(vsum(s.v))]));
     $('#out').innerHTML=`<div class="card"><h2>ห้อง ${esc(CLS)} · ภาพรวม 8 หน่วย <small>คะแนนรวมเต็ม 100 (${$('#scoreSel').value==='first'?'ครั้งแรก':'สูงสุด'}) · ✅ = ผ่าน 60</small></h2><div class="tw"><table>
-      <tr><th>เลขที่</th><th>ชื่อ</th>${UNITS.map(([n])=>`<th class="c">U${n}</th>`).join('')}<th class="c">ผ่าน</th><th class="c">บทเสริม<br>Verbs</th></tr>
+      <tr><th>เลขที่</th><th>ชื่อ</th>${UNITS.map(([n])=>`<th class="c">U${n}</th>`).join('')}<th class="c">ผ่าน</th><th class="c">บทเสริม<br>Verbs (สูงสุด)</th></tr>
       ${list.map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td>${UNITS.map(([n])=>cell(s.u[n])).join('')}<td class="c"><b>${UNITS.filter(([n])=>s.u[n]&&s.u[n].passed).length}</b>/8</td>${vcell(s.v)}</tr>`).join('')}</table></div></div>`;
     return}
-  if(unitV==='verbs'){const rows=list.map(s=>({s,v:s.v})),done=rows.filter(r=>r.v&&r.v.cn),passN=done.filter(r=>r.v.passed).length;
+  if(unitV==='verbs'){const rows=list.map(s=>({s,v:s.v&&s.v[VP]})),done=rows.filter(r=>r.v&&r.v.cn),passN=done.filter(r=>r.v.passed).length;
     const sc=x=>x?x.s+'/'+x.m:'',tm=x=>x?mmss(x.t):'';
     VIEW=[['เลขที่','ชื่อ','ฝึกรวมสูงสุด (/20)','ฝึกทั้งหมด (ครั้ง)','ท้าชิงครั้งแรก','เวลา','ท้าชิงสูงสุด','เวลา','คะแนนรวมครั้งแรก','คะแนนรวมสูงสุด','ท้าชิง (ครั้ง)','ผล','ล่าสุด']].concat(rows.map(({s,v})=>v?[s.no,s.name,v.mb??'',v.pn,sc(v.first),tm(v.first),sc(v.best),tm(v.best),v.tf??'',v.tb??'',v.cn,v.cn?(v.passed?'ผ่าน':'ยังไม่ผ่าน'):'ยังไม่ท้าชิง',new Date(v.last).toLocaleString('th-TH')]:[s.no,s.name,'','','','','','','','','','ยังไม่ทำ','']));
     $('#out').innerHTML=`<div class="sum"><div><b>${done.length}/${rows.length}</b><span>ท้าชิงแล้ว</span></div><div><b>${passN}</b><span>ผ่าน 60%</span></div><div><b>${done.length-passN}</b><span>ยังไม่ผ่าน</span></div></div>
-     <div class="card"><h2>ห้อง ${esc(CLS)} · บทเสริม Irregular &amp; Regular Verbs <small>คะแนนรวม = ท้าชิง 80% + ฝึกรวมสูงสุด 20% · ท้าชิงนับทุกพาร์ท</small></h2><div class="tw"><table>
+     <div class="tabs" id="vparts" style="margin:0 0 12px">${VPARTS.map(([k,t])=>`<button data-p="${k}" class="${k===VP?'on':''}">${t}</button>`).join('')}</div>
+     <div class="card"><h2>ห้อง ${esc(CLS)} · บทเสริม Verbs · ${VPARTS.find(p=>p[0]===VP)[1]} <small>คะแนนรวม = ท้าชิง 80% + ฝึกรวมสูงสุด 20% ของพาร์ทนี้ · ผ่าน 60</small></h2><div class="tw"><table>
      <tr><th>เลขที่</th><th>ชื่อ</th><th class="c">ฝึกรวม<br>สูงสุด</th><th class="c">ฝึก<br>ทั้งหมด</th><th class="c">ท้าชิง<br>ครั้งแรก</th><th class="c">ท้าชิง<br>สูงสุด</th><th class="c">รวม<br>ครั้งแรก</th><th class="c">รวม<br>สูงสุด</th><th class="c">ท้าชิง<br>(ครั้ง)</th><th class="c">ผล</th><th>ล่าสุด</th></tr>
      ${rows.map(({s,v})=>v?`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c">${v.mb!=null?v.mb+'/20':'–'}</td><td class="c">${v.pn}</td><td class="c">${v.first?esc(sc(v.first))+'<br><small>'+tm(v.first)+'</small>':'–'}</td><td class="c">${v.best?'<b>'+esc(sc(v.best))+'</b><br><small>'+tm(v.best)+'</small>':'–'}</td><td class="c">${v.tf??'–'}</td><td class="c"><b>${v.tb??'–'}</b></td><td class="c">${v.cn}</td><td class="c ${v.passed?'ok':'no'}">${v.cn?(v.passed?'ผ่าน ✅':'ยังไม่ผ่าน'):'ยังไม่ท้าชิง'}</td><td>${esc(new Date(v.last).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}))}</td></tr>`
-       :`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c na" colspan="9">ยังไม่ทำบทเสริม</td></tr>`).join('')}</table></div></div>`;
+       :`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c na" colspan="9">ยังไม่ทำพาร์ทนี้</td></tr>`).join('')}</table></div></div>`;
+    $('#vparts').onclick=e=>{const b=e.target.closest('[data-p]');if(b){VP=b.dataset.p;render()}};
     return}
   const n=+unitV,rows=list.map(s=>({s,u:s.u[n]}));const done=rows.filter(r=>r.u),passN=done.filter(r=>r.u.passed).length;
   VIEW=[['เลขที่','ชื่อ','แบบฝึกคำศัพท์','แบบฝึกไวยากรณ์','แบบฝึกรวม','แบบทดสอบล่าสุด','คะแนนรวมครั้งแรก','คะแนนรวมสูงสุด','จำนวนครั้ง','ผล','รหัสตรวจสอบล่าสุด','ส่งล่าสุด']].concat(rows.map(({s,u})=>u?[s.no,s.name,u.practice?u.practice.vocab+'/'+u.practice.vocabMax:'',u.practice?u.practice.gram+'/'+u.practice.gramMax:'',u.practice?u.practice.s+'/'+u.practice.m:'',u.quizRaw?u.quizRaw.s+'/'+u.quizRaw.m:'',u.first.s,u.best.s,u.n,u.passed?'ผ่าน':'ไม่ผ่าน',u.code,new Date(u.last).toLocaleString('th-TH')]:[s.no,s.name,'','','','','','','ยังไม่ส่ง','','']));
@@ -132,7 +136,7 @@ function render(){if(!DATA)return;const unitV=$('#unitSel').value;
 $('#cls').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;CLS=b.dataset.c;document.querySelectorAll('#cls button').forEach(x=>x.classList.toggle('on',x===b));render()};
 $('#unitSel').onchange=render;$('#scoreSel').onchange=render;$('#reload').onclick=load;
 $('#csv').onclick=()=>{if(!VIEW.length)return;const csv='﻿'+VIEW.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`scores-${CLS}-${$('#unitSel').value==='all'?'all':$('#unitSel').value==='verbs'?'verbs':'unit'+$('#unitSel').value}.csv`;a.click()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`scores-${CLS}-${$('#unitSel').value==='all'?'all':$('#unitSel').value==='verbs'?'verbs-part'+VP:'unit'+$('#unitSel').value}.csv`;a.click()};
 window.SCORES={setData(d){DATA=d;$('#ctl').hidden=false;const classes=[...new Set(d.map(s=>s.cls))].sort();CLS=classes[0];$('#cls').innerHTML=classes.map(c=>`<button data-c="${c}" class="${c===CLS?'on':''}">ห้อง ${c}</button>`).join('');render()}};
 load();
 })();

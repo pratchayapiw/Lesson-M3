@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="pre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@ body{margin:0;background:linear-gradient(160deg,#fff6f8 0%,#fdeef2 55%,#fff8f3 1
 #vb{padding:14px clamp(12px,2.4vw,26px) 40px;max-width:1240px;position:relative;z-index:1}
 .hd{background:var(--pur);color:#fff;border-radius:26px;padding:18px clamp(14px,2.4vw,26px) 20px;box-shadow:0 12px 30px rgba(91,31,120,.25)}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;align-items:center}
-h1{margin:0;font:900 clamp(26px,3.6vw,40px)/1.05 Nunito,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+h1{cursor:pointer;margin:0;font:900 clamp(26px,3.6vw,40px)/1.05 Nunito,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
 h1 small{display:block;font:600 15px Kanit,sans-serif;letter-spacing:0;opacity:.9}
 .wheel{width:46px;height:46px;border-radius:50%;flex:none;background:conic-gradient(#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0)}
 .set{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -127,6 +127,23 @@ tbody tr:nth-child(even){background:#fbf5fd}
 .tile.open{background:#fff;color:var(--ink);border:3px solid var(--org);box-shadow:0 6px 0 var(--line)}
 .tile.v1.open{border-color:var(--teal)}
 .tile.done{background:var(--green);color:#fff;box-shadow:0 6px 0 #157338;cursor:default}
+/* part landing */
+.pre .tabs{display:none}
+.pre .set button.on{background:#fff;color:var(--pur);border-color:#fff}
+.pre .set button{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 4px 0 #4a1763,0 0 0 5px rgba(242,194,27,.55)}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.pcard{text-align:left;border:3px solid var(--line);border-radius:22px;background:#fff;padding:16px 16px 18px;cursor:pointer;box-shadow:0 7px 0 var(--line);display:flex;flex-direction:column;gap:6px;font-family:Kanit,sans-serif;color:var(--ink)}
+.pcard:hover{border-color:var(--pur)}
+.pcard:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+.pcard b{font:900 26px Nunito,sans-serif;color:var(--pur2)}
+.pcard .rg{font:800 17px Nunito,sans-serif;color:var(--mute)}
+.pcard .st{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pcard .st span{background:#fbf5fd;border-radius:12px;padding:6px 8px;font-size:13px;color:var(--mute)}
+.pcard .st strong{display:block;font:900 20px Nunito,sans-serif;color:var(--ink)}
+.pcard .go{margin-top:8px;font-weight:700;color:var(--pink)}
+.pcard.done{border-color:var(--green)}
+@media(prefers-reduced-motion:reduce){.pre .set button{animation:none}}
 /* games */
 .ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .gcard{position:relative;text-align:left;border:0;border-radius:24px;padding:18px 18px 20px;min-height:160px;cursor:pointer;color:#fff;background:var(--c);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 70%,#000);display:flex;flex-direction:column;gap:6px;overflow:hidden}
@@ -284,7 +301,15 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
   </nav>
 </div>
 <main>
-  <section class="view on" id="list">
+  <section class="view on" id="home">
+    <div class="card">
+      <h2>เลือก Part ที่จะเรียน</h2>
+      <p class="hint" style="margin:0 0 14px">กดเลือก Part ด้านบนหรือการ์ดด้านล่าง แล้วจะมีเมนู ตาราง · บัตรคำ · เกม · แบบฝึก · ท้าชิง ของ Part นั้น</p>
+      <div class="pcards" id="pcards"></div>
+    </div>
+  </section>
+
+  <section class="view" id="list">
     <div class="scroll"><table class="wl"><thead><tr><th>ลำดับ</th><th>V1<span class="long"> (Base form)</span></th><th>V2<span class="long"> (Simple past)</span></th><th>V3<span class="long"> (Past participle)</span></th><th>ความหมาย</th></tr></thead><tbody id="tbody"></tbody></table></div>
     <p class="note">ท่องจากตาราง → ฝึกด้วยบัตรคำและเกม → ท้าชิงจับเวลาเพื่อขึ้นอันดับของห้อง</p>
   </section>
@@ -465,10 +490,10 @@ async function rpc(fn,body){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/
 async function post(row){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/m3_verb_plays`,{method:"POST",keepalive:true,headers:Object.assign(H(),{Prefer:"return=minimal"}),body:JSON.stringify(row)});if(!r.ok)throw new Error("save")}
 async function record(mode,score,max,seconds){
   if(TEACHER||!ME)return "teacher";
-  {const S=LS.get("m3:verbs:sum",{pn:0,mb:null,cn:0,first:null,best:null}),r={s:score,m:max,t:Math.round(seconds)};
+  {const SK="m3:verbs:sum:"+(/^ed_/.test(mode)?"ed":part),S=LS.get(SK,{pn:0,mb:null,cn:0,first:null,best:null}),r={s:score,m:max,t:Math.round(seconds)};
    if(mode==="challenge"){S.cn++;if(!S.first)S.first=r;if(!S.best||score/max>S.best.s/S.best.m||(score/max===S.best.s/S.best.m&&r.t<S.best.t))S.best=r}
    else{S.pn++;if(mode==="mix"&&(S.mb==null||score>S.mb))S.mb=score}
-   S.last=Date.now();LS.set("m3:verbs:sum",S)}
+   S.last=Date.now();LS.set(SK,S)}
   if(!CFG.supabaseUrl)return "local";
   const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part:/^ed_/.test(mode)?"all":part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
   try{await post(row);return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
@@ -758,10 +783,18 @@ $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!b
 $("bnext").addEventListener("click",()=>{team=1-team;bNew(true)});
 $("breset").addEventListener("click",()=>{newDeck("battle");sc=[0,0];team=0;$("sA").textContent=0;$("sB").textContent=0;bNew(true)});
 
+/* part landing with my scores per part */
+const PR={"1":"be – eat","2":"fall – hit","3":"keep – sell","4":"send – write","all":"ทุกคำ be – write"};
+function pcRender(){$("pcards").innerHTML=Object.keys(CUT).map(k=>{const n=CUT[k][1]-CUT[k][0],S=TEACHER?null:LS.get("m3:verbs:sum:"+k,null),b=S&&S.best,tot=b?Math.round(b.s/b.m*80+((S.mb||0)/20)*20):null;
+  return `<button class="pcard${tot!=null&&tot>=60?" done":""}" data-part="${k}"><b>${PNAME[k]}</b><span class="rg">${PR[k]} · ${n} คำ</span>${TEACHER?"":`<div class="st"><span>ท้าชิงสูงสุด<strong>${b?b.s+"/"+b.m:"–"}</strong>${b?mmss(b.t):""}</span><span>คะแนนรวม<strong>${tot!=null?tot:"–"}</strong>${tot!=null?(tot>=60?"ผ่าน ✅":"ยังไม่ผ่าน"):"ยังไม่ท้าชิง"}</span><span>ฝึกรวมสูงสุด<strong>${S&&S.mb!=null?S.mb+"/20":"–"}</strong></span><span>ฝึก/เล่นเกม<strong>${S?S.pn:0}</strong>ครั้ง</span></div>`}<span class="go">เริ่ม ${PNAME[k]} →</span></button>`}).join("")}
+let entered=false;
+function enter(p,v){entered=true;document.documentElement.classList.remove("pre");setPart(p);show(v||"list");window.scrollTo({top:0,behavior:"smooth"})}
+$("pcards").addEventListener("click",e=>{const b=e.target.closest("[data-part]");if(b)enter(b.dataset.part)});
+
 /* tabs and parts */
 let view="list";
 const GAMES=["games","rain","tf","sort","memo","battle"],EDS=["ed","edmix","edspell","edsound","edsort"];
-const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();if(v==="flash"&&view!=="flash")fReset();view=v;
+const show=v=>{if(v==="rank")v="mission";if(v==="home"){entered=false;document.documentElement.classList.add("pre");pcRender()}if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();if(v==="flash"&&view!=="flash")fReset();view=v;
   const tab=GAMES.includes(v)?"games":EDS.includes(v)?"ed":v;document.getElementById("set").style.display=EDS.includes(v)&&v!=="edmix"?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
@@ -774,12 +807,13 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if
 const setPart=p=>{part=p;LS.set("m3:verbs:part",p);document.querySelectorAll("#set button").forEach(x=>x.classList.toggle("on",x.dataset.s===p));
   tRender();fReset();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro();if(typeof mxIntro==="function")mxIntro()};
 esIntro();eoIntro();erIntro();
-$("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
+$("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!entered)return enter(b.dataset.s);if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
 function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังท้าชิง · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
 document.addEventListener("keydown",e=>{if(view!=="flash"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")fGo(1);if(e.key==="ArrowLeft")fGo(-1);if(e.key===" "){e.preventDefault();flip=!flip;fRender()}});
 
 setPart(part);
-let h=location.hash.slice(1);if(h==="rank")h="mission";if(h==="fill")h="list";if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("view"))show(h);
+let h=location.hash.slice(1);if(h==="rank")h="mission";if(h==="fill")h="list";if(h&&h!=="home"&&document.getElementById(h)&&document.getElementById(h).classList.contains("view")){entered=true;document.documentElement.classList.remove("pre");show(h)}else show("home");
+$("vb").querySelector("h1").addEventListener("click",()=>{if(!(M&&!M.done))show("home")});
 }
 </script>
 <script src="../assets/shell.js" data-root="../" data-wrap="#page" data-active="teach"></script>
