@@ -2,6 +2,7 @@
    <script src="../assets/shell.js" data-root="../" data-wrap="#target" data-active="units"></script>
    Wraps the target (default: body) in the pink sidebar layout used by the home page. */
 (function(){
+  try{const m=JSON.parse(localStorage.getItem('m3:me')||'null');if(m&&m.cls){const d=String(m.cls).replace(/[^0-9/]/g,'');if(/^3\/[1-8]$/.test(d)&&m.cls!=='ม.'+d){m.cls='ม.'+d;localStorage.setItem('m3:me',JSON.stringify(m))}}}catch(e){}
   const me_=document.currentScript, R=me_.dataset.root||'', W=me_.dataset.wrap, ACT=me_.dataset.active||'', EMBED=me_.dataset.mode==='embed';
   const css=document.createElement('link');css.rel='stylesheet';css.href=me_.dataset.css||R+'assets/shell.css';document.head.appendChild(css);
   let teacher=false,me=null;

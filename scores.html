@@ -56,6 +56,13 @@ td.c{text-align:center}th.c{text-align:center}
     <div class="tabs" id="cls"></div>
   </div>
   <div id="out"></div>
+  <details class="card" id="rosterBox" hidden style="margin-top:18px">
+    <summary style="cursor:pointer;font-weight:800;font-size:18px">👥 รายชื่อนักเรียนสำหรับหน้าเข้าระบบ (นักเรียนกดเลือกชื่อแทนการพิมพ์)</summary>
+    <p class="muted" style="margin:10px 0">เลือกห้อง แล้ววางรายชื่อ 1 คนต่อบรรทัด ขึ้นต้นด้วยเลขที่ เช่น <code>1 เด็กชายสมชาย ใจดี</code> (คัดลอกจาก Excel 2 คอลัมน์ เลขที่ | ชื่อ–นามสกุล ได้เลย) · บันทึกแล้วจะแทนที่รายชื่อเดิมของห้องนั้น</p>
+    <div class="bar"><label>ห้อง <select id="rCls"><option>ม.3/1</option><option>ม.3/2</option><option>ม.3/3</option><option>ม.3/4</option><option>ม.3/5</option><option>ม.3/6</option><option>ม.3/7</option><option>ม.3/8</option></select></label><button class="btn alt" id="rLoad" type="button">โหลดรายชื่อเดิม</button><span id="rInfo" class="muted"></span></div>
+    <textarea id="rText" rows="12" style="width:100%;font:16px/1.6 Sarabun,Kanit,sans-serif;border:2px solid #f3c6d3;border-radius:14px;padding:10px;margin-top:10px" placeholder="1 เด็กชาย... &#10;2 เด็กหญิง..."></textarea>
+    <div class="bar" style="margin-top:10px"><span id="rPrev" class="muted"></span><span style="flex:1"></span><button class="btn" id="rSave" type="button">💾 บันทึกรายชื่อห้องนี้</button></div>
+  </details>
 </div>
 <script src="config.js"></script>
 <script>
@@ -68,6 +75,9 @@ const UNITS=[[1,'Stories'],[2,'Then and Now'],[3,'Goals'],[4,'Spend!'],[5,'A Bet
 UNITS.forEach(([n,t])=>$('#unitSel').insertAdjacentHTML('beforeend',`<option value="${n}">Unit ${n} · ${t}</option>`));
 $('#unitSel').insertAdjacentHTML('beforeend','<option value="verbs">บทเสริม · Irregular &amp; Regular Verbs</option>');
 const ck=c=>{const d=String(c||'').replace(/[^0-9/]/g,'');return d||String(c||'').trim().toLowerCase()};
+const nc=c=>{const t=String(c||'').trim(),d=t.replace(/[^0-9/\-]/g,'').replace('-','/'),m=d.match(/^0?3\/0?([1-8])$/)||d.match(/^3([1-8])$/);return m?'ม.3/'+m[1]:t};
+const nn=n=>{const d=String(n||'').replace(/\D/g,'');return d?String(+d):String(n||'').trim()};
+const nm_=x=>String(x||'').trim().replace(/\s+/g,' ');
 const VPARTS=[['1','Part 1 · be–eat'],['2','Part 2 · fall–hit'],['3','Part 3 · keep–sell'],['4','Part 4 · send–write'],['all','ทั้งหมด 64 คำ']];let VP='1';
 const vsum=V=>{if(!V)return null;const ps=Object.values(V),sel=$('#scoreSel').value==='first'?'tf':'tb',sc=ps.map(p=>p[sel]).filter(x=>x!=null);return{top:sc.length?Math.max(...sc):null,pass:ps.filter(p=>p.passed).length,pn:ps.reduce((a,p)=>a+p.pn,0)}};
 const mmss=t=>t==null?'':Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
@@ -85,18 +95,17 @@ async function load(){const pin=SS.get('m3:tp');if(!pin){gate();return}
   try{const [res,verbs]=await Promise.all([Promise.all(UNITS.map(([n])=>fetchUnit(n,pin))),fetchVerbs(pin).catch(()=>[])]);
     const st={};
     res.forEach((rows,ui)=>{const n=UNITS[ui][0];rows.slice().sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))).forEach(x=>{
-      const k=(x.class||'').trim()+'|'+(x.student_no||'').trim()+'|'+(x.student_name||'').trim();
-      const s=st[k]=st[k]||{cls:(x.class||'').trim(),no:(x.student_no||'').trim(),name:(x.student_name||'').trim(),u:{}};
+      const k=nc(x.class)+'|'+nn(x.student_no)+'|'+nm_(x.student_name).toLowerCase();
+      const s=st[k]=st[k]||{cls:nc(x.class),no:nn(x.student_no),name:nm_(x.student_name),u:{}};
       const d=x.detail||{},u=s.u[n]=s.u[n]||{n:0,first:null,best:null,passed:false,practice:null,code:'',last:''};
       u.n++;const tot=d.total!=null?{s:+d.total,m:100}:{s:Math.round(+x.score/(+x.max_score||1)*100),m:100};const sc=tot;if(d.quiz)u.quizRaw=d.quiz;if(!u.first)u.first=sc;if(!u.best||sc.s>u.best.s)u.best=sc;
       u.passed=u.passed||(d.passed!=null?!!d.passed:sc.s>=60);if(!u.practice&&d.practice)u.practice=d.practice;u.code=d.code||u.code;u.last=x.created_at})});
-    verbs.forEach(x=>{const nm=(x.student_name||'').trim(),no=(x.student_no||'').trim();
-      let s=Object.values(st).find(t=>ck(t.cls)===ck(x.class)&&t.no===no&&t.name.toLowerCase()===nm.toLowerCase());
-      if(!s)s=st['v|'+ck(x.class)+'|'+no+'|'+nm]={cls:(x.class||'').trim(),no,name:nm,u:{}};
+    verbs.forEach(x=>{const nm=nm_(x.student_name),no=nn(x.student_no),k=nc(x.class)+'|'+no+'|'+nm.toLowerCase();
+      const s=st[k]=st[k]||{cls:nc(x.class),no,name:nm,u:{}};
       const pct=(a,m)=>a==null?null:a/(m||1),mix=pct(x.mix_best,20)||0,tot=c=>c==null?null:Math.round(c*80+mix*20);
       const tf=tot(pct(x.first_score,x.first_max)),tb=tot(pct(x.best_score,x.best_max));
       s.v=s.v||{};s.v[x.part]={pn:x.practice_n,mb:x.mix_best,cn:x.ch_n,first:x.first_score==null?null:{s:x.first_score,m:x.first_max,t:x.first_secs},best:x.best_score==null?null:{s:x.best_score,m:x.best_max,t:x.best_secs},tf,tb,passed:tb!=null&&tb>=60,last:x.last_at}});
-    DATA=Object.values(st);$('#ctl').hidden=false;
+    DATA=Object.values(st);$('#ctl').hidden=false;$('#rosterBox').hidden=false;
     const classes=[...new Set(DATA.map(s=>s.cls))].sort((a,b)=>a.localeCompare(b,'th',{numeric:true}));
     if(!CLS||!classes.includes(CLS))CLS=classes[0]||'';
     $('#cls').innerHTML=classes.map(c=>`<button data-c="${esc(c)}" class="${c===CLS?'on':''}">ห้อง ${esc(c)} (${DATA.filter(s=>s.cls===c).length})</button>`).join('');
@@ -138,6 +147,17 @@ $('#unitSel').onchange=render;$('#scoreSel').onchange=render;$('#reload').onclic
 $('#csv').onclick=()=>{if(!VIEW.length)return;const csv='﻿'+VIEW.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`scores-${CLS}-${$('#unitSel').value==='all'?'all':$('#unitSel').value==='verbs'?'verbs-part'+VP:'unit'+$('#unitSel').value}.csv`;a.click()};
 window.SCORES={setData(d){DATA=d;$('#ctl').hidden=false;const classes=[...new Set(d.map(s=>s.cls))].sort();CLS=classes[0];$('#cls').innerHTML=classes.map(c=>`<button data-c="${c}" class="${c===CLS?'on':''}">ห้อง ${c}</button>`).join('');render()}};
+/* roster for the sign-in picker */
+const rpc=async(fn,body)=>{const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:`Bearer ${CFG.supabaseKey}`,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()};
+const parseRoster=t=>t.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\d{1,2})[\s.,;:|\t-]+(.+)$/);return m?{no:+m[1],name:m[2].replace(/\s+/g,' ').trim()}:null});
+const rPrev=()=>{const rows=parseRoster($('#rText').value),ok=rows.filter(Boolean),bad=rows.length-ok.length,dup=ok.length-new Set(ok.map(x=>x.no)).size;
+  $('#rPrev').innerHTML=`อ่านได้ ${ok.length} คน${bad?` · <span class="no">${bad} บรรทัดไม่มีเลขที่นำหน้า</span>`:''}${dup?` · <span class="no">เลขที่ซ้ำ ${dup}</span>`:''}`;return {ok,bad,dup}};
+$('#rText').oninput=rPrev;
+$('#rLoad').onclick=async()=>{$('#rInfo').textContent='กำลังโหลด…';try{const l=await rpc('m3_roster_get',{p_cls:$('#rCls').value});$('#rText').value=l.map(x=>x.no+' '+x.name).join('\n');$('#rInfo').textContent=l.length?`มี ${l.length} คน`:'ยังไม่มีรายชื่อ';rPrev()}catch(e){$('#rInfo').textContent='โหลดไม่ได้'}};
+$('#rCls').onchange=()=>$('#rLoad').click();
+$('#rSave').onclick=async()=>{const {ok,dup}=rPrev();if(!ok.length){$('#rInfo').textContent='ยังไม่มีรายชื่อที่อ่านได้';return}if(dup){$('#rInfo').textContent='แก้เลขที่ซ้ำก่อนบันทึก';return}
+  $('#rInfo').textContent='กำลังบันทึก…';try{const n=await rpc('m3_roster_set',{p_pin:SS.get('m3:tp')||'',p_cls:$('#rCls').value,p_rows:ok});$('#rInfo').innerHTML=`<span class="ok">✅ บันทึก ${n} คน ห้อง ${esc($('#rCls').value)} แล้ว</span>`}
+  catch(e){$('#rInfo').innerHTML=`<span class="no">${/pin/.test(e.message)?'รหัสครูไม่ถูกต้อง':'บันทึกไม่ได้'}</span>`}};
 load();
 })();
 </script>
