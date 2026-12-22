@@ -210,8 +210,11 @@ function drawProgress(){const el=$('#pkProg');if(!el)return;el.classList.remove(
   const rows=Object.keys(U).sort((a,b)=>a-b).map(n=>{const r=LS.get('teach:res:u'+n,null)||{},q=r.quiz,p=r.practice;
     return `<tr><td><a href="#u${n}">Unit ${n}</a> ${esc(U[n].title)}</td><td>${p?p.s+'/'+p.m:'–'}</td><td>${q?q.first.s+'/'+q.first.m:'–'}</td><td><b>${q?q.best.s+'/'+q.best.m:'–'}</b></td><td>${q?q.attempts:'–'}</td><td>${q?(q.passed?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a href="#u'+n+'/quiz">ไปทำ →</a>'}</td></tr>`}).join('');
   const pass=Object.keys(U).filter(n=>((LS.get('teach:res:u'+n,null)||{}).quiz||{}).passed).length;
+  let V=null;try{V=JSON.parse(localStorage.getItem('m3:verbs:sum')||'null')}catch(e){}
+  const vt=c=>c?Math.round(c.s/c.m*80+((V&&V.mb)||0)/20*20):null,vf=V&&vt(V.first),vb=V&&vt(V.best);
+  const vrow=`<tr><td><a href="../verbs/">บทเสริม</a> Irregular &amp; Regular Verbs</td><td>${V&&V.mb!=null?V.mb+'/20':'–'}${V&&V.pn?' <small>('+V.pn+' ครั้ง)</small>':''}</td><td>${vf!=null?vf+'/100':'–'}</td><td><b>${vb!=null?vb+'/100':'–'}</b></td><td>${V&&V.cn?V.cn:'–'}</td><td>${vb!=null?(vb>=60?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a href="../verbs/#mission">ไปท้าชิง →</a>'}</td></tr>`;
   el.innerHTML=`<h2>📊 My Progress · สรุปคะแนนของฉัน</h2><p class="muted">${esc(ME?ME.name+' · ชั้น '+ME.cls+' · เลขที่ '+ME.no:'')} · ผ่านแล้ว ${pass}/8 หน่วย · คะแนนรวม = แบบทดสอบ 80% + แบบฝึก 20% · ผ่าน 60</p>
-   <div class="rs-wrap"><table class="rs"><tr><th>หน่วย</th><th>แบบฝึก</th><th>คะแนนรวมครั้งแรก</th><th>สูงสุด</th><th>ครั้ง</th><th>ผล</th></tr>${rows}</table></div>`}
+   <div class="rs-wrap"><table class="rs"><tr><th>หน่วย</th><th>แบบฝึก</th><th>คะแนนรวมครั้งแรก</th><th>สูงสุด</th><th>ครั้ง</th><th>ผล</th></tr>${rows}${vrow}</table></div><p class="muted" style="margin-top:6px">บทเสริม: คะแนนรวม = ท้าชิง 80% + ฝึกรวมสูงสุด 20% (ไม่นับใน 8 หน่วย)</p>`}
 function showPicker(){
   app.classList.add('hidden');pickpage.classList.remove('hidden');
   document.title=STU?'บทเรียน ม.3 · Get Involved! M3':'Teaching Hub · Get Involved! M3';

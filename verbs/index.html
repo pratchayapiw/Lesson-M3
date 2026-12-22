@@ -460,7 +460,12 @@ const H=()=>({apikey:CFG.supabaseKey,Authorization:"Bearer "+CFG.supabaseKey,"Co
 async function rpc(fn,body){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/${fn}`,{method:"POST",headers:H(),body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
 async function post(row){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/m3_verb_plays`,{method:"POST",keepalive:true,headers:Object.assign(H(),{Prefer:"return=minimal"}),body:JSON.stringify(row)});if(!r.ok)throw new Error("save")}
 async function record(mode,score,max,seconds){
-  if(TEACHER||!ME)return "teacher";if(!CFG.supabaseUrl)return "local";
+  if(TEACHER||!ME)return "teacher";
+  {const S=LS.get("m3:verbs:sum",{pn:0,mb:null,cn:0,first:null,best:null}),r={s:score,m:max,t:Math.round(seconds)};
+   if(mode==="challenge"){S.cn++;if(!S.first)S.first=r;if(!S.best||score/max>S.best.s/S.best.m||(score/max===S.best.s/S.best.m&&r.t<S.best.t))S.best=r}
+   else{S.pn++;if(mode==="mix"&&(S.mb==null||score>S.mb))S.mb=score}
+   S.last=Date.now();LS.set("m3:verbs:sum",S)}
+  if(!CFG.supabaseUrl)return "local";
   const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part:/^ed_/.test(mode)?"all":part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
   try{await post(row);return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
 function flush(){const q=LS.get("m3:vqueue",[]);if(!q.length||!CFG.supabaseUrl)return;const keep=[];Promise.all(q.map(r=>post(r).catch(()=>keep.push(r)))).then(()=>LS.set("m3:vqueue",keep))}
