@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Irregular Verbs · บทเสริม M3</title>
+<title>Irregular &amp; Regular Verbs · บทเสริม M3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -265,7 +265,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
 <div id="page"><div id="vb">
 <div class="hd">
   <div class="top">
-    <h1><span class="wheel" aria-hidden="true"></span><span><small>บทเสริมท้ายเล่ม · ต่อจาก Unit 8</small>Irregular Verbs</span></h1>
+    <h1><span class="wheel" aria-hidden="true"></span><span><small>บทเสริมท้ายเล่ม · ต่อจาก Unit 8</small>Irregular &amp; Regular Verbs</span></h1>
     <div class="set" id="set" role="group" aria-label="เลือกพาร์ท">
       <button data-s="1" class="on">Part 1<small>be–eat</small></button>
       <button data-s="2">Part 2<small>fall–hit</small></button>
@@ -278,7 +278,7 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
     <button data-v="list" class="on">ตาราง<small>Word list</small></button>
     <button data-v="flash">บัตรคำ<small>Flashcards</small></button>
     <button data-v="games" class="star">เกม<small>5 เกมสนุก</small></button>
-    <button data-v="ed">กริยา -ed<small>Regular verbs</small></button>
+    <button data-v="ed">แบบฝึก<small>ปกติ + ไม่ปกติ</small></button>
     <button data-v="mission" class="star">ท้าชิง<small>จับเวลา · อันดับห้อง</small></button>
     <button data-v="stats" class="tonly">สถิติครู<small>ใครเข้ามาทำมากสุด</small></button>
   </nav>
@@ -348,27 +348,33 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:16px}.wl td:last-chi
       </div>
     </div>
     <div class="ghub" style="margin-top:18px">
+      <button class="gcard" data-goto="edmix" style="--c:#7b2f9e"><span class="gic">🧩</span><b>ฝึกรวม ปกติ 30% + ไม่ปกติ 70%</b><small>10 ข้อ รูปแบบเดียวกับท้าชิง แต่ไม่จับเวลา ตรวจทีละข้อพร้อมเฉลย ใช้คำตามพาร์ทที่เลือก</small></button>
       <button class="gcard" data-goto="edspell" style="--c:#0a7fa8"><span class="gic">✍️</span><b>สะกด -ed ให้ถูก</b><small>เห็นกริยา V1 พิมพ์รูปอดีต 10 ข้อ ตอบแล้วบอกว่าใช้กฎข้อไหน</small></button>
       <button class="gcard" data-goto="edsound" style="--c:#1e9e4a"><span class="gic">🔊</span><b>เสียง /t/ /d/ /ɪd/</b><small>ฟังและเลือกเสียงลงท้ายให้ถูก 10 ข้อ</small></button>
-      <button class="gcard" data-goto="edsort" style="--c:#e2357a"><span class="gic">🔀</span><b>ปกติ หรือ ไม่ปกติ?</b><small>กริยานี้เติม -ed หรือเปลี่ยนรูป 15 ข้อ แล้วดูรูปอดีตที่ถูก</small></button>
+      <button class="gcard" data-goto="edsort" style="--c:#e2357a"><span class="gic">🔀</span><b>ปกติ หรือ ไม่ปกติ?</b><small>กริยานี้เติม -ed หรือเปลี่ยนรูป 15 ข้อ (ปกติ 30% · ไม่ปกติ 70%)</small></button>
     </div>
-    <p class="note">กริยาปกติ 47 คำ · ทุกครั้งที่ทำจบนับเป็นการฝึก 1 ครั้ง (ครูเห็นในสถิติ)</p>
+    <p class="note">กริยาปกติ 47 คำ + กริยาไม่ปกติ 64 คำ · ทุกครั้งที่ทำจบนับเป็นการฝึก 1 ครั้ง (ครูเห็นในสถิติ) · พร้อมแล้วไป “ท้าชิง”</p>
+  </section>
+
+  <section class="view" id="edmix">
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="mxNo">1</b>/10</span><span>ได้ <b id="mxOk">0</b>/20</span></div></div>
+    <div class="card" id="mxCard"></div>
   </section>
 
   <section class="view" id="edspell">
-    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้ากริยา -ed</button><div class="score" style="margin:0"><span>ข้อ <b id="esNo">1</b>/10</span><span>ถูก <b id="esOk">0</b></span><span>เวลา <b id="esTime">0</b> วิ</span></div></div>
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="esNo">1</b>/10</span><span>ถูก <b id="esOk">0</b></span><span>เวลา <b id="esTime">0</b> วิ</span></div></div>
     <div class="card edq" id="esCard"></div>
   </section>
 
   <section class="view" id="edsound">
-    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้ากริยา -ed</button><div class="score" style="margin:0"><span>ข้อ <b id="eoNo">1</b>/10</span><span>ถูก <b id="eoOk">0</b></span></div></div>
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="eoNo">1</b>/10</span><span>ถูก <b id="eoOk">0</b></span></div></div>
     <div class="card edq" id="eoCard"></div>
     <div class="sbtn" id="eoBtns"><button class="btn s-t" data-s="t">/t/</button><button class="btn s-d" data-s="d">/d/</button><button class="btn s-id" data-s="id">/ɪd/</button></div>
     <p class="msg" id="eoMsg"></p>
   </section>
 
   <section class="view" id="edsort">
-    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้ากริยา -ed</button><div class="score" style="margin:0"><span>ข้อ <b id="erNo">1</b>/15</span><span>ถูก <b id="erOk">0</b></span></div></div>
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="erNo">1</b>/15</span><span>ถูก <b id="erOk">0</b></span></div></div>
     <div class="card edq" id="erCard"></div>
     <div class="sbtn two" id="erBtns"><button class="btn s-d" data-r="1">ปกติ<small>เติม -ed</small></button><button class="btn s-id" data-r="0">ไม่ปกติ<small>เปลี่ยนรูป</small></button></div>
     <p class="msg" id="erMsg"></p>
@@ -485,13 +491,13 @@ const inp=(id,extra,ph)=>`<input class="vin" id="${id}" ${extra||""} autocomplet
 const MQ=10;let M=null,mT=null;
 const mIntro=()=>{clearInterval(mT);M=null;const best=LS.get("m3:verbs:best:"+part,null);
   $("mbox").innerHTML=`<div class="card intro"><div><h2>⚔️ ท้าชิงจับเวลา · ${PNAME[part]}</h2>
-    <ul class="rules"><li>คำศัพท์ ${MQ} คำ สุ่มจาก ${PNAME[part]} แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง (ดูอันดับด้านล่าง)</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
+    <ul class="rules"><li>${MQ} ข้อ: กริยาไม่ปกติ 7 ข้อ (70%) จาก ${PNAME[part]} + กริยาปกติ 3 ข้อ (30%) แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง (ดูอันดับด้านล่าง)</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
     <div class="row ctrl" style="justify-content:flex-start"><button class="btn go" id="mGo">▶ เริ่มท้าชิง</button><button class="btn ghost toRank">🏆 ดูอันดับห้อง</button></div>
     ${TEACHER?'<p class="note" style="text-align:left">โหมดครู: ทดลองทำได้ ไม่บันทึกคะแนน</p>':""}</div>
     <div class="badge"><div>${best?best.s+"<small>/"+best.m+" · "+mmss(best.t)+"</small>":"?<small>ยังไม่มีสถิติ</small>"}</div></div></div>`;
   $("mGo").addEventListener("click",mStart);$("rkCard").hidden=false;if(view==="mission")rkLoad()};
-const mStart=()=>{$("rkCard").hidden=true;const list=shuffle(words()).slice(0,MQ).map(w=>({w,g:Math.floor(Math.random()*3)}));M={list,t0:Date.now(),done:false};
-  $("mbox").innerHTML=`<div class="mbar"><span>🎯 ${PNAME[part]} · ${MQ} ข้อ</span><span>⏱ <b id="mClock">0:00</b></span><span>ตอบแล้ว <b id="mCount">0</b>/${MQ*2}</span></div>
+const mStart=()=>{$("rkCard").hidden=true;const list=mixList();M={list,t0:Date.now(),done:false};
+  $("mbox").innerHTML=`<div class="mbar"><span>🎯 ${PNAME[part]} · ไม่ปกติ 7 + ปกติ 3</span><span>⏱ <b id="mClock">0:00</b></span><span>ตอบแล้ว <b id="mCount">0</b>/${MQ*2}</span></div>
     <div class="mhead"><span>ข้อ</span><span>ความหมาย</span><span>V1</span><span>V2</span><span>V3</span></div>
     <div class="mis" id="mis">${list.map((q,i)=>`<div class="mq"><span class="no">${i+1}</span><span class="m">${esc(q.w[3])}</span><div class="trio">${[0,1,2].map(k=>`<div>${k===q.g?`<div class="given">${esc(q.w[k])}</div>`:inp(`mq${i}_${k}`,`aria-label="ข้อ ${i+1} ${LBL[k]}" `,"V"+(k+1))}<div class="fix" id="mf${i}_${k}"></div></div>`).join("")}</div></div>`).join("")}</div>
     <div class="row ctrl"><button class="btn go" id="mSend">📤 ส่งคำตอบ</button><button class="btn ghost" id="mQuit">ยกเลิก</button></div>`;
@@ -651,7 +657,7 @@ function eoEnd(){const secs=Math.max(1,Math.round((Date.now()-EO.t0)/1000));$("e
 let ER=null;
 const erIntro=()=>{ER=null;$("erNo").textContent=1;$("erOk").textContent=0;$("erMsg").textContent="";$("erCard").className="card edq";
   $("erCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">ปกติ หรือ ไม่ปกติ?</div><div class="m">กริยานี้เติม -ed (ปกติ) หรือเปลี่ยนรูป (ไม่ปกติ) 15 ข้อ</div><div class="row ctrl"><button class="btn go" id="erGo">▶ เริ่มเลย</button></div></div>`;$("erGo").addEventListener("click",erStart)};
-function erStart(){const a=shuffle(REG).slice(0,8).map(r=>({w:r[0],m:r[4],reg:true,past:r[1]})),b=shuffle(D).slice(0,7).map(r=>({w:r[0],m:r[3],reg:false,past:r[1]}));ER={list:shuffle(a.concat(b)),i:0,ok:0,lock:false,t0:Date.now()};erDraw()}
+function erStart(){const a=shuffle(REG).slice(0,5).map(r=>({w:r[0],m:r[4],reg:true,past:r[1]})),b=shuffle(D).slice(0,10).map(r=>({w:r[0],m:r[3],reg:false,past:r[1]}));ER={list:shuffle(a.concat(b)),i:0,ok:0,lock:false,t0:Date.now()};erDraw()}
 function erDraw(){const c=ER.list[ER.i];ER.lock=false;$("erNo").textContent=ER.i+1;$("erMsg").textContent="";$("erCard").className="card edq";$("erCard").innerHTML=`<div><div class="w">${esc(c.w)}</div><div class="m">${esc(c.m)}</div></div>`}
 $("erBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ER||ER.lock)return;ER.lock=true;const c=ER.list[ER.i],ok=(b.dataset.r==="1")===c.reg;
   if(ok){ER.ok++;good()}else bad();$("erOk").textContent=ER.ok;$("erCard").classList.add(ok?"ok":"no");
@@ -661,6 +667,25 @@ function erEnd(){const secs=Math.max(1,Math.round((Date.now()-ER.t0)/1000));$("e
   $("erCard").innerHTML=`<div class="endbox"><div class="big">${ER.ok}<span style="font-size:.45em;color:var(--mute)">/15</span></div><div class="row ctrl"><button class="btn go" id="erGo">↺ ทำอีกครั้ง</button></div></div>`;
   $("erGo").addEventListener("click",erStart);record("ed_sort",ER.ok,15,secs);ER=null}
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(view==="edsound"&&["1","2","3"].includes(e.key)){const b=document.querySelectorAll("#eoBtns button")[+e.key-1];b&&b.click()}if(view==="edsort"&&["1","2"].includes(e.key)){const b=document.querySelectorAll("#erBtns button")[+e.key-1];b&&b.click()}});
+
+/* 30% regular + 70% irregular, used by practice and challenge */
+function mixList(){const irr=shuffle(words()).slice(0,7).map(w=>({w,g:Math.floor(Math.random()*3),reg:false})),reg=shuffle(REG).slice(0,3).map(r=>({w:[r[0],r[1],r[1],r[4]],g:0,reg:true,rule:r[2]}));return shuffle(irr.concat(reg))}
+let MX=null;
+const mxIntro=()=>{MX=null;$("mxNo").textContent=1;$("mxOk").textContent=0;$("mxCard").className="card edq";
+  $("mxCard").innerHTML=`<div><div class="w" style="font-size:clamp(28px,4.6vw,44px)">ฝึกรวม ${PNAME[part]}</div><div class="m">10 ข้อ: กริยาไม่ปกติ 7 ข้อ + กริยาปกติ 3 ข้อ · เติม 2 ช่องให้ถูก ตรวจทีละข้อ</div><div class="row ctrl"><button class="btn go" id="mxGo">▶ เริ่มฝึก</button></div></div>`;$("mxGo").addEventListener("click",mxStart)};
+function mxStart(){MX={list:mixList(),i:0,ok:0,t0:Date.now(),done:false};mxDraw()}
+function mxDraw(){const q=MX.list[MX.i];MX.done=false;$("mxNo").textContent=MX.i+1;$("mxCard").className="card";
+  $("mxCard").innerHTML=`<p class="qmean">ความหมาย: ${esc(q.w[3])}</p><div class="slots">${[0,1,2].map(k=>`<div class="slot"><label for="mx${k}">${LBL[k]}</label>${k===q.g?`<div class="given">${esc(q.w[k])}</div>`:inp("mx"+k,"","V"+(k+1))}</div>`).join("")}</div><div class="fb" id="mxFb" style="text-align:center"></div><div class="row ctrl"><button class="btn go" id="mxChk">ตรวจคำตอบ</button></div>`;
+  $("mxChk").addEventListener("click",mxCheck);const f=$("mx"+[0,1,2].find(k=>k!==q.g));if(f&&matchMedia("(pointer:fine)").matches)f.focus()}
+function mxCheck(){if(!MX)return;if(MX.done){MX.i++;return MX.i<10?mxDraw():mxEnd()}const q=MX.list[MX.i];MX.done=true;let n=0;
+  [0,1,2].forEach(k=>{if(k===q.g)return;const el=$("mx"+k),ok=accept(q.w[k],el.value);el.classList.add(ok?"ok":"no");el.readOnly=true;if(ok)n++});
+  MX.ok+=n;$("mxOk").textContent=MX.ok;n===2?good():bad();
+  $("mxFb").innerHTML=`${n===2?"ถูกทั้ง 2 ช่อง!":"เฉลย"} <b>${esc(q.w[0])} – ${esc(q.w[1])} – ${esc(q.w[2])}</b><br>${q.reg?"กริยาปกติ · "+RULE[q.rule]:"กริยาไม่ปกติ · ต้องจำรูป"}`;
+  $("mxChk").textContent=MX.i<9?"ข้อต่อไป ▶":"ดูผล";$("mxChk").focus()}
+function mxEnd(){const secs=Math.max(1,Math.round((Date.now()-MX.t0)/1000));$("mxCard").className="card edq";
+  $("mxCard").innerHTML=`<div class="endbox"><div class="big">${MX.ok}<span style="font-size:.45em;color:var(--mute)">/20</span></div><div class="m">${MX.ok>=16?"พร้อมท้าชิงแล้ว!":"ฝึกอีกรอบก่อนท้าชิงนะ"}</div><div class="row ctrl"><button class="btn go" id="mxGo">↺ ฝึกอีกครั้ง</button><button class="btn ghost" data-goto="mission">⚔️ ไปท้าชิง</button></div></div>`;
+  $("mxGo").addEventListener("click",mxStart);record("mix",MX.ok,20,secs);MX=null}
+$("mxCard").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.tagName!=="INPUT")return;e.preventDefault();const ins=[...document.querySelectorAll("#mxCard input")],i=ins.indexOf(e.target);if(!MX||MX.done||i===ins.length-1)mxCheck();else ins[i+1].focus()});
 
 /* class ranking with rise animation */
 let rkClass=ME?ME.cls:"";
@@ -725,9 +750,9 @@ $("breset").addEventListener("click",()=>{sc=[0,0];team=0;$("sA").textContent=0;
 
 /* tabs and parts */
 let view="list";
-const GAMES=["games","rain","tf","sort","memo","battle"],EDS=["ed","edspell","edsound","edsort"];
+const GAMES=["games","rain","tf","sort","memo","battle"],EDS=["ed","edmix","edspell","edsound","edsort"];
 const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();view=v;
-  const tab=GAMES.includes(v)?"games":EDS.includes(v)?"ed":v;document.getElementById("set").style.display=EDS.includes(v)?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+  const tab=GAMES.includes(v)?"games":EDS.includes(v)?"ed":v;document.getElementById("set").style.display=EDS.includes(v)&&v!=="edmix"?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
   if(v!=="memo")mStop();
@@ -737,7 +762,7 @@ const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){e.preventDefault();show(g.dataset.goto)}});
 const setPart=p=>{part=p;LS.set("m3:verbs:part",p);document.querySelectorAll("#set button").forEach(x=>x.classList.toggle("on",x.dataset.s===p));
-  tRender();fReset();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro()};
+  tRender();fReset();mNew();mIntro();bNew(false);rIntro();tfIntro();soIntro();if(typeof mxIntro==="function")mxIntro()};
 esIntro();eoIntro();erIntro();
 $("set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(M&&!M.done&&!confirmLeave())return;setPart(b.dataset.s)});
 function confirmLeave(){const b=$("mQuit");if(b&&!b.dataset.ask){b.dataset.ask="1";b.textContent="กำลังท้าชิง · กดเปลี่ยนพาร์ทอีกครั้งเพื่อยกเลิก";return false}return true}
