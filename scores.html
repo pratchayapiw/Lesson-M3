@@ -40,6 +40,7 @@ td.c{text-align:center}th.c{text-align:center}
 .sum b{display:block;font:800 22px Nunito,sans-serif;color:var(--rose-d)}.sum span{font-size:13px;color:var(--muted)}
 @media (max-width:600px){.wrap{padding:10px 10px 30px}th,td{padding:6px;font-size:13px}}
 th.vh{background:#f1e3f8;color:#5b1f78}
+.vov tr.on td{background:#f6ecfb}.card h2 a{color:#7b2f9e}.vov td a{color:#7b2f9e;font-weight:700}
 </style>
 </head>
 <body>
@@ -130,12 +131,19 @@ function render(){if(!DATA)return;const unitV=$('#unitSel').value;
   if(unitV==='verbs'){const rows=list.map(s=>({s,v:s.v&&s.v[VP]})),done=rows.filter(r=>r.v&&r.v.cn),passN=done.filter(r=>r.v.passed).length;
     const sc=x=>x?x.s+'/'+x.m:'',tm=x=>x?mmss(x.t):'';
     VIEW=[['เลขที่','ชื่อ','ฝึกรวมสูงสุด (/20)','ฝึกทั้งหมด (ครั้ง)','ท้าชิงครั้งแรก','เวลา','ท้าชิงสูงสุด','เวลา','คะแนนรวมครั้งแรก','คะแนนรวมสูงสุด','ท้าชิง (ครั้ง)','ผล','ล่าสุด']].concat(rows.map(({s,v})=>v?[s.no,s.name,v.mb??'',v.pn,sc(v.first),tm(v.first),sc(v.best),tm(v.best),v.tf??'',v.tb??'',v.cn,v.cn?(v.passed?'ผ่าน':'ยังไม่ผ่าน'):'ยังไม่ท้าชิง',new Date(v.last).toLocaleString('th-TH')]:[s.no,s.name,'','','','','','','','','','ยังไม่ทำ','']));
-    $('#out').innerHTML=`<div class="sum"><div><b>${done.length}/${rows.length}</b><span>ท้าชิงแล้ว</span></div><div><b>${passN}</b><span>ผ่าน 60%</span></div><div><b>${done.length-passN}</b><span>ยังไม่ผ่าน</span></div></div>
-     <div class="tabs" id="vparts" style="margin:0 0 12px">${VPARTS.map(([k,t])=>`<button data-p="${k}" class="${k===VP?'on':''}">${t}</button>`).join('')}</div>
-     <div class="card"><h2>ห้อง ${esc(CLS)} · บทเสริม Verbs · ${VPARTS.find(p=>p[0]===VP)[1]} <small>คะแนนรวม = ท้าชิง 80% + ฝึกรวมสูงสุด 20% ของพาร์ทนี้ · ผ่าน 60</small></h2><div class="tw"><table>
-     <tr><th>เลขที่</th><th>ชื่อ</th><th class="c">ฝึกรวม<br>สูงสุด</th><th class="c">ฝึก<br>ทั้งหมด</th><th class="c">ท้าชิง<br>ครั้งแรก</th><th class="c">ท้าชิง<br>สูงสุด</th><th class="c">รวม<br>ครั้งแรก</th><th class="c">รวม<br>สูงสุด</th><th class="c">ท้าชิง<br>(ครั้ง)</th><th class="c">ผล</th><th>ล่าสุด</th></tr>
-     ${rows.map(({s,v})=>v?`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c">${v.mb!=null?v.mb+'/20':'–'}</td><td class="c">${v.pn}</td><td class="c">${v.first?esc(sc(v.first))+'<br><small>'+tm(v.first)+'</small>':'–'}</td><td class="c">${v.best?'<b>'+esc(sc(v.best))+'</b><br><small>'+tm(v.best)+'</small>':'–'}</td><td class="c">${v.tf??'–'}</td><td class="c"><b>${v.tb??'–'}</b></td><td class="c">${v.cn}</td><td class="c ${v.passed?'ok':'no'}">${v.cn?(v.passed?'ผ่าน ✅':'ยังไม่ผ่าน'):'ยังไม่ท้าชิง'}</td><td>${esc(new Date(v.last).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}))}</td></tr>`
-       :`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c na" colspan="9">ยังไม่ทำพาร์ทนี้</td></tr>`).join('')}</table></div></div>`;
+    const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+    const ov=VPARTS.map(([k,t])=>{const vs=list.map(s=>s.v&&s.v[k]).filter(Boolean),ch=vs.filter(v=>v.cn),pr=vs.filter(v=>v.mb!=null);
+      return {k,t,n:vs.length,ch:ch.length,pass:ch.filter(v=>v.passed).length,mb:avg(pr.map(v=>v.mb)),tf:avg(ch.filter(v=>v.tf!=null).map(v=>v.tf)),tb:avg(ch.filter(v=>v.tb!=null).map(v=>v.tb)),cn:ch.reduce((a,v)=>a+v.cn,0)}});
+    $('#out').innerHTML=`<div class="card"><h2>ห้อง ${esc(CLS)} · <a href="verbs/">บทเสริม</a> Irregular &amp; Regular Verbs · แยกตาม Part <small>ค่าเฉลี่ยของห้อง (${list.length} คน) · แตะ Part เพื่อดูรายคน</small></h2><div class="tw"><table class="vov">
+     <tr><th>Part</th><th class="c">แบบฝึก<br><small>เฉลี่ย /20</small></th><th class="c">คะแนนรวม<br>ครั้งแรก</th><th class="c">สูงสุด</th><th class="c">ครั้ง<br><small>ท้าชิงรวม</small></th><th class="c">ผล</th></tr>
+     ${ov.map(o=>`<tr data-p="${o.k}" class="${o.k===VP?'on':''}"${o.k==='all'?' style="font-weight:700"':''}><td><a href="#" data-p="${o.k}">${esc(o.t)}</a></td><td class="c">${o.mb!=null?o.mb+'/20':'–'}</td><td class="c">${o.tf!=null?o.tf+'/100':'–'}</td><td class="c"><b>${o.tb!=null?o.tb+'/100':'–'}</b></td><td class="c">${o.cn||'–'}</td><td class="c">${o.ch?`<span class="pill ${o.pass/o.ch>=.6?'ok':'no'}">ผ่าน ${o.pass}/${o.ch}</span><br><small>ท้าชิงแล้ว ${o.ch}/${list.length} คน</small>`:'<span class="na">ยังไม่มีใครท้าชิง</span>'}</td></tr>`).join('')}</table></div>
+     <p class="muted" style="margin:8px 2px 0;font-size:14px">คะแนนรวมของแต่ละ Part = ท้าชิง 80% + ฝึกรวมสูงสุด 20% ของ Part นั้น · ผ่าน 60 (ไม่นับใน 8 หน่วย)</p></div>
+     <div class="tabs" id="vparts" style="margin:14px 0 12px">${VPARTS.map(([k,t])=>`<button data-p="${k}" class="${k===VP?'on':''}">${t}</button>`).join('')}</div>
+     <div class="card"><h2>รายคน · ${VPARTS.find(p=>p[0]===VP)[1]} <small>ท้าชิงแล้ว ${done.length}/${rows.length} คน · ผ่าน ${passN} · ยังไม่ผ่าน ${done.length-passN}</small></h2><div class="tw"><table>
+     <tr><th>เลขที่</th><th>ชื่อ</th><th class="c">แบบฝึก<br><small>สูงสุด /20</small></th><th class="c">คะแนนรวม<br>ครั้งแรก</th><th class="c">สูงสุด</th><th class="c">ครั้ง</th><th class="c">ผล</th><th class="c">ท้าชิง<br>ครั้งแรก</th><th class="c">ท้าชิง<br>สูงสุด</th><th class="c">ฝึก<br>ทั้งหมด</th><th>ล่าสุด</th></tr>
+     ${rows.map(({s,v})=>v?`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c">${v.mb!=null?v.mb+'/20':'–'}</td><td class="c">${v.tf!=null?v.tf+'/100':'–'}</td><td class="c"><b>${v.tb!=null?v.tb+'/100':'–'}</b></td><td class="c">${v.cn||'–'}</td><td class="c ${v.passed?'ok':'no'}">${v.cn?(v.passed?'ผ่าน ✅':'ยังไม่ผ่าน'):'ยังไม่ท้าชิง'}</td><td class="c">${v.first?esc(sc(v.first))+'<br><small>'+tm(v.first)+'</small>':'–'}</td><td class="c">${v.best?esc(sc(v.best))+'<br><small>'+tm(v.best)+'</small>':'–'}</td><td class="c">${v.pn}</td><td>${esc(new Date(v.last).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}))}</td></tr>`
+       :`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="c na" colspan="9">ยังไม่ทำ Part นี้</td></tr>`).join('')}</table></div></div>`;
+    $('#out').querySelector('.vov').onclick=e=>{const a=e.target.closest('[data-p]');if(a){e.preventDefault();VP=a.dataset.p;render();setTimeout(()=>{const t=$('#vparts');t&&t.scrollIntoView({behavior:'smooth',block:'start'})},50)}};
     $('#vparts').onclick=e=>{const b=e.target.closest('[data-p]');if(b){VP=b.dataset.p;render()}};
     return}
   const n=+unitV,rows=list.map(s=>({s,u:s.u[n]}));const done=rows.filter(r=>r.u),passN=done.filter(r=>r.u.passed).length;
