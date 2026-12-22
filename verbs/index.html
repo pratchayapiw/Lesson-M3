@@ -229,9 +229,6 @@ html:not(.pre) #set{display:none!important}
 @media(max-width:600px){.sbtn{gap:8px}.sbtn .btn{min-height:70px}.rl b,.snd span{font-size:15px}}
 /* ranking list */
 .rkcard{margin-top:18px}
-.rkt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.rkt button{font:700 15px Kanit,sans-serif;border:2px solid var(--pur);background:#fff;color:var(--pur2);border-radius:999px;padding:6px 14px;min-height:42px;cursor:pointer}
-.rkt button.on{background:var(--pur);color:#fff}
 .rkl{display:grid;gap:6px}
 .rkr{display:grid;grid-template-columns:52px minmax(0,1fr) 92px 76px 64px;gap:10px;align-items:center;padding:8px 12px;border-radius:16px;background:#fbf5fd;border:2px solid transparent;position:relative}
 .rkr.hd{background:none;padding-block:0;font:700 14px Kanit,sans-serif;color:var(--mute)}
@@ -404,14 +401,14 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:15px}.wl td:last-chi
   </section>
 
   <section class="view" id="edsound">
-    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="eoNo">1</b>/10</span><span>ถูก <b id="eoOk">0</b></span><span>เวลา <b id="eoTime">0</b> วิ</span></div></div>
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="eoNo">1</b>/10</span><span>ถูก <b id="eoOk">0</b></span></div></div>
     <div class="card edq" id="eoCard"></div>
     <div class="sbtn" id="eoBtns"><button class="btn s-t" data-s="t">/t/</button><button class="btn s-d" data-s="d">/d/</button><button class="btn s-id" data-s="id">/ɪd/</button></div>
     <p class="msg" id="eoMsg"></p>
   </section>
 
   <section class="view" id="edsort">
-    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="erNo">1</b>/15</span><span>ถูก <b id="erOk">0</b></span><span>เวลา <b id="erTime">0</b> วิ</span></div></div>
+    <div class="gbar"><button class="btn ghost back" data-goto="ed">← กลับหน้าแบบฝึก</button><div class="score" style="margin:0"><span>ข้อ <b id="erNo">1</b>/15</span><span>ถูก <b id="erOk">0</b></span></div></div>
     <div class="card edq" id="erCard"></div>
     <div class="sbtn two" id="erBtns"><button class="btn s-d" data-r="1">ปกติ<small>เติม -ed</small></button><button class="btn s-id" data-r="0">ไม่ปกติ<small>เปลี่ยนรูป</small></button></div>
     <p class="msg" id="erMsg"></p>
@@ -421,7 +418,6 @@ table{font-size:14px}th,td{padding:8px 5px}.wl td{font-size:15px}.wl td:last-chi
     <div class="card rkcard" id="rkCard">
       <div class="rk-head"><div><h2 id="rkT">🏆 Top 10</h2><span class="hint" id="rkSub"></span></div>
         <div class="row" style="justify-content:flex-end"><select id="rkCls" hidden aria-label="เลือกห้อง"></select><button class="btn ghost" id="rkRe">↻ อัปเดต</button></div></div>
-      <div class="rkt" id="rkType"></div>
       <div id="rkBody"></div>
       <p class="note">เรียงจากคะแนนท้าชิงสูงสุด ถ้าคะแนนเท่ากัน ใช้เวลาน้อยกว่าได้อันดับดีกว่า · นับรอบที่ดีที่สุดของแต่ละคน</p>
     </div>
@@ -503,12 +499,12 @@ async function rpc(fn,body){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/
 async function post(row){const r=await fetch(`${CFG.supabaseUrl}/rest/v1/m3_verb_plays`,{method:"POST",keepalive:true,headers:Object.assign(H(),{Prefer:"return=minimal"}),body:JSON.stringify(row)});if(!r.ok)throw new Error("save")}
 async function record(mode,score,max,seconds){
   if(TEACHER||!ME)return "teacher";
-  {const SK="m3:verbs:sum:"+(/^ed_/.test(mode)?"ed":/^ch_/.test(mode)?"ch":part),S=LS.get(SK,{pn:0,mb:null,cn:0,first:null,best:null}),r={s:score,m:max,t:Math.round(seconds)};
+  {const SK="m3:verbs:sum:"+(/^ed_/.test(mode)?"ed":part),S=LS.get(SK,{pn:0,mb:null,cn:0,first:null,best:null}),r={s:score,m:max,t:Math.round(seconds)};
    if(mode==="challenge"){S.cn++;if(!S.first)S.first=r;if(!S.best||score/max>S.best.s/S.best.m||(score/max===S.best.s/S.best.m&&r.t<S.best.t))S.best=r}
    else{S.pn++;if(mode==="mix"&&(S.mb==null||score>S.mb))S.mb=score}
    S.last=Date.now();LS.set(SK,S)}
   if(!CFG.supabaseUrl)return "local";
-  const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part:/^(ed|ch)_/.test(mode)?"all":part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
+  const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part:/^ed_/.test(mode)?"all":part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
   try{await post(row);return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
 function flush(){const q=LS.get("m3:vqueue",[]);if(!q.length||!CFG.supabaseUrl)return;const keep=[];Promise.all(q.map(r=>post(r).catch(()=>keep.push(r)))).then(()=>LS.set("m3:vqueue",keep))}
 setTimeout(flush,1200);addEventListener("online",flush);
@@ -537,15 +533,12 @@ const inp=(id,extra,ph)=>`<input class="vin" id="${id}" ${extra||""} autocomplet
 /* mission: 10 words, meaning + one form given, type two forms; 20 points, timed */
 const MQ=10;let M=null,mT=null;
 const mIntro=()=>{clearInterval(mT);M=null;const best=LS.get("m3:verbs:best:"+part,null);
-  $("mbox").innerHTML=`<div class="card"><h2>⚔️ ท้าชิงจับเวลา · ${PNAME[part]}</h2><p class="hint" style="margin:0 0 14px">เลือกด่านท้าชิง ทุกด่านจับเวลา สุ่มข้อใหม่ทุกครั้ง และมีอันดับ Top 10 ของห้องแยกกัน (ดูด้านล่าง)${TEACHER?" · โหมดครู: ทดลองได้ ไม่บันทึกคะแนน":""}</p>
-    <div class="ghub" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
-      <button class="gcard" id="mGo" style="--c:#7b2f9e"><span class="gic">🧩</span><b>ท้าชิงรวม ปกติ 30% + ไม่ปกติ 70%</b><small>${MQ} ข้อ จาก ${PNAME[part]} เติม 2 ช่อง เต็ม ${MQ*2} · พิมพ์เองเท่านั้น${best?` · สถิติของฉัน ${best.s}/${best.m} (${mmss(best.t)})`:""}</small></button>
-      <button class="gcard" data-ch="spell" style="--c:#0a7fa8"><span class="gic">✍️</span><b>ท้าชิงสะกด -ed</b><small>เห็น V1 พิมพ์รูปอดีตของกริยาปกติ 10 ข้อ · ไม่แยก Part</small></button>
-      <button class="gcard" data-ch="sound" style="--c:#1e9e4a"><span class="gic">🔊</span><b>ท้าชิงเสียง /t/ /d/ /ɪd/</b><small>ฟังแล้วเลือกเสียงลงท้าย -ed 10 ข้อ · ไม่แยก Part</small></button>
-      <button class="gcard" data-ch="sort" style="--c:#e2357a"><span class="gic">🔀</span><b>ท้าชิงปกติ หรือ ไม่ปกติ?</b><small>15 ข้อ (ปกติ 30% · ไม่ปกติ 70%) · ไม่แยก Part</small></button>
-    </div></div>`;
-  $("mGo").addEventListener("click",()=>{RK_MODE="challenge";mStart()});$("mbox").querySelectorAll("[data-ch]").forEach(b=>b.addEventListener("click",()=>startCh(b.dataset.ch)));
-  $("rkCard").hidden=false;rkTypes();if(view==="mission")rkLoad()};
+  $("mbox").innerHTML=`<div class="card intro"><div><h2>⚔️ ท้าชิงจับเวลา · ${PNAME[part]}</h2>
+    <ul class="rules"><li>${MQ} ข้อ: กริยาไม่ปกติ 7 ข้อ (70%) จาก ${PNAME[part]} + กริยาปกติ 3 ข้อ (30%) แต่ละข้อมีความหมายและคำให้ 1 ช่อง</li><li>เติมอีก 2 ช่องให้ถูก ช่องละ 1 คะแนน เต็ม ${MQ*2} คะแนน</li><li>นาฬิกาเริ่มเดินเมื่อกดเริ่ม · คะแนนสูงและเวลาน้อยจะได้อันดับดีในห้อง (ดูอันดับด้านล่าง)</li><li>ข้อสอบสุ่มใหม่ทุกครั้งสำหรับแต่ละคน: คำ ลำดับข้อ และช่องที่ให้มาไม่ซ้ำกัน · พิมพ์เองเท่านั้น วางคำตอบไม่ได้</li><li>ทำซ้ำได้ ระบบเก็บรอบที่ดีที่สุด</li></ul>
+    <div class="row ctrl" style="justify-content:flex-start"><button class="btn go" id="mGo">▶ เริ่มท้าชิง</button><button class="btn ghost toRank">🏆 ดูอันดับห้อง</button></div>
+    ${TEACHER?'<p class="note" style="text-align:left">โหมดครู: ทดลองทำได้ ไม่บันทึกคะแนน</p>':""}</div>
+    <div class="badge"><div>${best?best.s+"<small>/"+best.m+" · "+mmss(best.t)+"</small>":"?<small>ยังไม่มีสถิติ</small>"}</div></div></div>`;
+  $("mGo").addEventListener("click",mStart);$("rkCard").hidden=false;if(view==="mission")rkLoad()};
 const mStart=()=>{$("rkCard").hidden=true;const list=mixList();M={list,t0:Date.now(),done:false};
   $("mbox").innerHTML=`<div class="mbar"><span>🎯 ${PNAME[part]} · ไม่ปกติ 7 + ปกติ 3</span><span>⏱ <b id="mClock">0:00</b></span><span>ตอบแล้ว <b id="mCount">0</b>/${MQ*2}</span></div>
     <div class="mhead"><span>ข้อ</span><span>ความหมาย</span><span>V1</span><span>V2</span><span>V3</span></div>
@@ -676,12 +669,6 @@ const SND={t:"/t/",d:"/d/",id:"/ɪd/"};
 const SWHY={t:"ท้ายคำเดิมเป็นเสียงไม่ก้อง (p, k, s, sh, ch, f)",d:"ท้ายคำเดิมเป็นเสียงก้องหรือสระ",id:"ท้ายคำเดิมเป็นเสียง t หรือ d"};
 const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const hl=(base,past)=>{let i=0;while(i<base.length&&base[i]===past[i])i++;return esc(past.slice(0,i))+"<em>"+esc(past.slice(i))+"</em>"};
-/* challenge versions of the three -ed exercises */
-let CHMODE=null,LASTREC=Promise.resolve(),RK_MODE="challenge",RK_FROM=false;
-const CHV={spell:"edspell",sound:"edsound",sort:"edsort"},CHN={challenge:"ท้าชิงรวม 30/70",ch_spell:"สะกด -ed",ch_sound:"เสียง -ed",ch_sort:"ปกติ/ไม่ปกติ"};
-function startCh(t){CHMODE=t;RK_MODE="ch_"+t;show._ch=true;show(CHV[t]);show._ch=false;({spell:esStart,sound:eoStart,sort:erStart})[t]()}
-function chTail(mode,score,max,secs){LASTREC=record(CHMODE?"ch_"+CHMODE:mode,score,max,secs);return CHMODE?`<button class="btn ghost" data-rank="ch_${CHMODE}">🏆 ดูอันดับห้อง</button>`:`<button class="btn ghost" data-goto="ed">ทบทวนกฎ</button>`}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-rank]");if(!b)return;b.disabled=true;await LASTREC;RK_MODE=b.dataset.rank;RK_FROM=true;show("mission");setTimeout(()=>$("rkCard").scrollIntoView({behavior:"smooth",block:"start"}),150)});
 /* spelling */
 let ES=null;
 const esIntro=()=>{if(ES)clearInterval(ES.id);ES=null;$("esNo").textContent=1;$("esOk").textContent=0;$("esTime").textContent=0;
@@ -694,35 +681,35 @@ function esCheck(){if(!ES)return;if(ES.done){ES.i++;return ES.i<10?esDraw():esEn
   ES.done=true;const ok=norm(v)===r[1];if(ok){ES.ok++;good()}else bad();$("esOk").textContent=ES.ok;$("esIn").readOnly=true;$("esIn").classList.add(ok?"ok":"no");$("esCard").classList.add(ok?"ok":"no");
   $("esChk").insertAdjacentHTML("beforebegin",`<div class="fb" style="width:100%">${ok?"ถูกต้อง!":"คำตอบที่ถูก"} <b>${esc(r[0])} → ${hl(r[0],r[1])}</b><br>${RULE[r[2]]}</div>`);$("esChk").textContent=ES.i<9?"ข้อต่อไป ▶":"ดูผล";$("esChk").focus()}
 function esEnd(){clearInterval(ES.id);const secs=Math.max(1,Math.round((Date.now()-ES.t0)/1000));$("esCard").className="card edq";
-  $("esCard").innerHTML=`<div class="endbox"><div class="big">${ES.ok}<span style="font-size:.45em;color:var(--mute)">/10</span></div><div class="m">⏱ ${mmss(secs)} นาที</div><div class="row ctrl"><button class="btn go" id="esGo">↺ ทำอีกครั้ง</button>${chTail("ed_spell",ES.ok,10,secs)}</div></div>`;
-  $("esGo").addEventListener("click",()=>esStart());ES=null}
+  $("esCard").innerHTML=`<div class="endbox"><div class="big">${ES.ok}<span style="font-size:.45em;color:var(--mute)">/10</span></div><div class="m">⏱ ${mmss(secs)} นาที</div><div class="row ctrl"><button class="btn go" id="esGo">↺ ทำอีกครั้ง</button><button class="btn ghost" data-goto="ed">ทบทวนกฎ</button></div></div>`;
+  $("esGo").addEventListener("click",esStart);record("ed_spell",ES.ok,10,secs);ES=null}
 $("esCard").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="esIn"){e.preventDefault();esCheck()}});
 /* sound */
 let EO=null;
 const eoIntro=()=>{EO=null;$("eoNo").textContent=1;$("eoOk").textContent=0;$("eoMsg").textContent="";$("eoCard").className="card edq";
   $("eoCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">เสียง /t/ /d/ /ɪd/</div><div class="m">ฟังคำแล้วเลือกเสียงลงท้าย -ed 10 ข้อ</div><div class="row ctrl"><button class="btn go" id="eoGo">▶ เริ่มเลย</button></div></div>`;$("eoGo").addEventListener("click",eoStart)};
-function eoStart(){const g=k=>shuffle(REG.filter(r=>r[3]===k));EO={list:shuffle(g("t").slice(0,3).concat(g("d").slice(0,3),g("id").slice(0,4))),i:0,ok:0,lock:false,t0:Date.now()};clearInterval(eoStart.id);eoStart.id=setInterval(()=>{$("eoTime").textContent=EO?Math.round((Date.now()-EO.t0)/1000):$("eoTime").textContent},1000);eoDraw()}
+function eoStart(){const g=k=>shuffle(REG.filter(r=>r[3]===k));EO={list:shuffle(g("t").slice(0,3).concat(g("d").slice(0,3),g("id").slice(0,4))),i:0,ok:0,lock:false,t0:Date.now()};eoDraw()}
 function eoDraw(){const r=EO.list[EO.i];EO.lock=false;$("eoNo").textContent=EO.i+1;$("eoMsg").textContent="";$("eoCard").className="card edq";
   $("eoCard").innerHTML=`<div><div class="w">${hl(r[0],r[1])}</div><div class="m">${esc(r[0])} · ${esc(r[4])}</div><button class="btn ghost say" id="eoSay">🔊 ฟังเสียง</button></div>`;$("eoSay").addEventListener("click",()=>speak(r[1]));speak(r[1])}
 $("eoBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!EO||EO.lock)return;EO.lock=true;const r=EO.list[EO.i],ok=b.dataset.s===r[3];
   if(ok){EO.ok++;good()}else bad();$("eoOk").textContent=EO.ok;$("eoCard").classList.add(ok?"ok":"no");$("eoMsg").textContent=`${ok?"ถูกต้อง!":"ยังไม่ถูก"} ${r[1]} ออกเสียง ${SND[r[3]]} เพราะ${SWHY[r[3]]}`;
   setTimeout(()=>{EO.i++;if(EO.i<10)eoDraw();else eoEnd()},ok?1300:2600)});
 function eoEnd(){const secs=Math.max(1,Math.round((Date.now()-EO.t0)/1000));$("eoMsg").textContent="";$("eoCard").className="card edq";
-  $("eoCard").innerHTML=`<div class="endbox"><div class="big">${EO.ok}<span style="font-size:.45em;color:var(--mute)">/10</span></div><div class="row ctrl"><button class="btn go" id="eoGo">↺ ทำอีกครั้ง</button>${chTail("ed_sound",EO.ok,10,secs)}</div></div>`;
-  $("eoGo").addEventListener("click",()=>eoStart());EO=null}
+  $("eoCard").innerHTML=`<div class="endbox"><div class="big">${EO.ok}<span style="font-size:.45em;color:var(--mute)">/10</span></div><div class="row ctrl"><button class="btn go" id="eoGo">↺ ทำอีกครั้ง</button><button class="btn ghost" data-goto="ed">ทบทวนกฎ</button></div></div>`;
+  $("eoGo").addEventListener("click",eoStart);record("ed_sound",EO.ok,10,secs);EO=null}
 /* regular or irregular */
 let ER=null;
 const erIntro=()=>{ER=null;$("erNo").textContent=1;$("erOk").textContent=0;$("erMsg").textContent="";$("erCard").className="card edq";
   $("erCard").innerHTML=`<div><div class="w" style="font-size:clamp(30px,5vw,46px)">ปกติ หรือ ไม่ปกติ?</div><div class="m">กริยานี้เติม -ed (ปกติ) หรือเปลี่ยนรูป (ไม่ปกติ) 15 ข้อ</div><div class="row ctrl"><button class="btn go" id="erGo">▶ เริ่มเลย</button></div></div>`;$("erGo").addEventListener("click",erStart)};
-function erStart(){const a=shuffle(REG).slice(0,5).map(r=>({w:r[0],m:r[4],reg:true,past:r[1]})),b=shuffle(D).slice(0,10).map(r=>({w:r[0],m:r[3],reg:false,past:r[1]}));ER={list:shuffle(a.concat(b)),i:0,ok:0,lock:false,t0:Date.now()};clearInterval(erStart.id);erStart.id=setInterval(()=>{$("erTime").textContent=ER?Math.round((Date.now()-ER.t0)/1000):$("erTime").textContent},1000);erDraw()}
+function erStart(){const a=shuffle(REG).slice(0,5).map(r=>({w:r[0],m:r[4],reg:true,past:r[1]})),b=shuffle(D).slice(0,10).map(r=>({w:r[0],m:r[3],reg:false,past:r[1]}));ER={list:shuffle(a.concat(b)),i:0,ok:0,lock:false,t0:Date.now()};erDraw()}
 function erDraw(){const c=ER.list[ER.i];ER.lock=false;$("erNo").textContent=ER.i+1;$("erMsg").textContent="";$("erCard").className="card edq";$("erCard").innerHTML=`<div><div class="w">${esc(c.w)}</div><div class="m">${esc(c.m)}</div></div>`}
 $("erBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ER||ER.lock)return;ER.lock=true;const c=ER.list[ER.i],ok=(b.dataset.r==="1")===c.reg;
   if(ok){ER.ok++;good()}else bad();$("erOk").textContent=ER.ok;$("erCard").classList.add(ok?"ok":"no");
   $("erCard").insertAdjacentHTML("beforeend",`<div class="fb" style="width:100%">${c.reg?"ปกติ":"ไม่ปกติ"}: <b>${esc(c.w)} → ${c.reg?hl(c.w,c.past):esc(c.past)}</b></div>`);$("erMsg").textContent=ok?"ถูกต้อง!":"ยังไม่ถูก";
   setTimeout(()=>{ER.i++;if(ER.i<15)erDraw();else erEnd()},ok?1100:2300)});
 function erEnd(){const secs=Math.max(1,Math.round((Date.now()-ER.t0)/1000));$("erMsg").textContent="";$("erCard").className="card edq";
-  $("erCard").innerHTML=`<div class="endbox"><div class="big">${ER.ok}<span style="font-size:.45em;color:var(--mute)">/15</span></div><div class="row ctrl"><button class="btn go" id="erGo">↺ ทำอีกครั้ง</button>${chTail("ed_sort",ER.ok,15,secs)}</div></div>`;
-  $("erGo").addEventListener("click",()=>erStart());ER=null}
+  $("erCard").innerHTML=`<div class="endbox"><div class="big">${ER.ok}<span style="font-size:.45em;color:var(--mute)">/15</span></div><div class="row ctrl"><button class="btn go" id="erGo">↺ ทำอีกครั้ง</button></div></div>`;
+  $("erGo").addEventListener("click",erStart);record("ed_sort",ER.ok,15,secs);ER=null}
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(view==="edsound"&&["1","2","3"].includes(e.key)){const b=document.querySelectorAll("#eoBtns button")[+e.key-1];b&&b.click()}if(view==="edsort"&&["1","2"].includes(e.key)){const b=document.querySelectorAll("#erBtns button")[+e.key-1];b&&b.click()}});
 
 /* 30% regular + 70% irregular, used by practice and challenge */
@@ -749,21 +736,19 @@ let rkClass=ME?ME.cls:"";
 const medal=r=>`<span class="medal ${r<=3?"m"+r:""}">${r}</span>`;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function celebrate(cls){good();setTimeout(good,300);setTimeout(()=>tone(1046,0,.4),600);
-  const ov=document.createElement("div");ov.className="cele";ov.innerHTML=`<div class="cele-box"><div class="cele-cup">🏆</div><b>ยินดีด้วย!</b><span>คุณคืออันดับ 1 ของห้อง ${esc(cls)}</span><small>${RK_MODE==="challenge"?PNAME[part]+" · "+CHN[RK_MODE]:CHN[RK_MODE]} · แตะเพื่อปิด</small></div>`;
+  const ov=document.createElement("div");ov.className="cele";ov.innerHTML=`<div class="cele-box"><div class="cele-cup">🏆</div><b>ยินดีด้วย!</b><span>คุณคืออันดับ 1 ของห้อง ${esc(cls)}</span><small>${PNAME[part]} · แตะเพื่อปิด</small></div>`;
   if(!reduce){const cols=["#f2c21b","#e2357a","#0aa5a8","#1e9e4a","#f08a1c","#5b6fd6","#fff"];for(let i=0;i<110;i++){const c=document.createElement("i");c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${2.2+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg;--x:${Math.random()*160-80}px;width:${6+Math.random()*8}px;height:${8+Math.random()*10}px`;ov.appendChild(c)}}
   document.body.appendChild(ov);const close=()=>ov.remove();ov.addEventListener("click",close);setTimeout(close,5200)}
-function rkTypes(){$("rkType").innerHTML=Object.keys(CHN).map(k=>`<button data-rk="${k}" class="${k===RK_MODE?"on":""}">${CHN[k]}</button>`).join("")}
-$("rkType").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");if(!b)return;RK_MODE=b.dataset.rk;rkTypes();rkLoad()});
-async function rkLoad(opt){opt=opt||{};rkTypes();const body=$("rkBody");$("rkT").textContent=`🏆 Top 10 ของห้อง · ${RK_MODE==="challenge"?PNAME[part]+" · ":""}${CHN[RK_MODE]}`;
+async function rkLoad(opt){opt=opt||{};const body=$("rkBody");$("rkT").textContent=`🏆 Top 10 ของห้อง · ${PNAME[part]}`;
   if(TEACHER){const sel=$("rkCls");sel.hidden=false;if(sel.dataset.ok!=="1"){try{const cl=await rpc("m3_verb_classes",{});sel.innerHTML=cl.length?cl.map(c=>`<option>${esc(c.cls)}</option>`).join(""):'<option value="">ยังไม่มีข้อมูล</option>';sel.dataset.ok="1";$("stCls").innerHTML='<option value="">ทุกห้อง</option>'+cl.map(c=>`<option>${esc(c.cls)}</option>`).join("")}catch(e){}}rkClass=sel.value}
   $("rkSub").textContent=rkClass?`ห้อง ${rkClass} · ท้าชิงจับเวลา`:"";
   if(!rkClass){body.innerHTML='<div class="empty">ยังไม่มีข้อมูลห้อง</div>';return}
   if(!CFG.supabaseUrl){body.innerHTML='<div class="empty">ไม่พบการตั้งค่าฐานข้อมูล</div>';return}
   if(!body.querySelector(".rkl"))body.innerHTML='<div class="empty">กำลังโหลด…</div>';
-  let rows;try{rows=await rpc("m3_verb_top",{p_class:rkClass,p_part:part,p_mode:RK_MODE})}catch(e){body.innerHTML='<div class="empty">โหลดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>';return}
-  if(!rows.length){body.innerHTML=`<div class="empty">ยังไม่มีใครในห้องนี้ท้าชิง ${CHN[RK_MODE]}${RK_MODE==="challenge"?" "+PNAME[part]:""} · เป็นคนแรกเลย!</div>`;return}
+  let rows;try{rows=await rpc("m3_verb_top",{p_class:rkClass,p_part:part})}catch(e){body.innerHTML='<div class="empty">โหลดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วกด ↻ อัปเดต</div>';return}
+  if(!rows.length){body.innerHTML=`<div class="empty">ยังไม่มีใครในห้องนี้ท้าชิง ${PNAME[part]} · เป็นคนแรกเลย!</div>`;return}
   const mine=r=>!TEACHER&&ME&&norm(r.student_name)===norm(ME.name)&&String(r.student_no).trim()===String(ME.no).trim();
-  const key="m3:verbs:rk:"+norm(rkClass)+":"+(RK_MODE==="challenge"?part:RK_MODE),prev=TEACHER?null:LS.get(key,null),meIdx=rows.findIndex(mine),now=meIdx<0?null:rows[meIdx].rnk;
+  const key="m3:verbs:rk:"+norm(rkClass)+":"+part,prev=TEACHER?null:LS.get(key,null),meIdx=rows.findIndex(mine),now=meIdx<0?null:rows[meIdx].rnk;
   const up=now&&(prev==null?opt.fromSubmit:now<prev),down=now&&prev!=null&&now>prev;
   const tag=r=>{if(!mine(r))return"";if(up)return`<span class="mv up">▲ ${prev==null||prev>10?"เข้า Top 10":"ขึ้น "+(prev-now)+" อันดับ"}</span>`;if(down)return`<span class="mv dn">▼ ${now-prev}</span>`;return""};
   body.innerHTML=`<div class="rkl"><div class="rkr hd"><span>อันดับ</span><span>ชื่อ</span><span class="r">คะแนน</span><span class="r">เวลา</span><span class="r pl">ครั้ง</span></div>${rows.map(r=>`<div class="rkr${mine(r)?" me":""}${r.rnk===1?" top":""}">${medal(r.rnk)}<span class="n">${esc(r.student_name)}${mine(r)?" (ฉัน)":""}<small>เลขที่ ${esc(r.student_no)}</small>${tag(r)}</span><span class="r"><b>${r.score}</b>/${r.max_score}</span><span class="r t">${mmss(r.seconds)}</span><span class="r pl">${r.plays}</span></div>`).join("")}</div>`;
@@ -819,12 +804,12 @@ $("pBack").addEventListener("click",()=>{if(M&&!M.done){const b=$("mQuit");if(b&
 /* tabs and parts */
 let view="list";
 const GAMES=["games","rain","tf","sort","memo","battle"],EDS=["ed","edmix","edspell","edsound","edsort"];
-const show=v=>{if(v==="rank")v="mission";if(["edspell","edsound","edsort"].includes(v)&&!show._ch)CHMODE=null;if(v==="home"){entered=false;document.documentElement.classList.add("pre");pcRender()}if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();if(v==="flash"&&view!=="flash")fReset();view=v;
-  const tab=GAMES.includes(v)?"games":EDS.includes(v)?(CHMODE&&v!=="ed"&&v!=="edmix"?"mission":"ed"):v;document.getElementById("set").style.display=EDS.includes(v)&&v!=="edmix"?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+const show=v=>{if(v==="rank")v="mission";if(v==="home"){entered=false;document.documentElement.classList.add("pre");pcRender()}if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();if(v==="flash"&&view!=="flash")fReset();view=v;
+  const tab=GAMES.includes(v)?"games":EDS.includes(v)?"ed":v;document.getElementById("set").style.display=EDS.includes(v)&&v!=="edmix"?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
   if(v!=="memo")mStop();
-  if(v==="mission"&&!(M&&!M.done)){rkLoad({fromSubmit:RK_FROM});RK_FROM=false}if(["edspell","edsound","edsort"].includes(v)){document.querySelectorAll("#"+v+" .back").forEach(b=>{b.dataset.goto=CHMODE?"mission":"ed";b.textContent=CHMODE?"← กลับหน้าท้าชิง":"← กลับหน้าแบบฝึก"})}if(v==="stats")stLoad();
+  if(v==="mission"&&!(M&&!M.done))rkLoad();if(v==="stats")stLoad();
   if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
   if((GAMES.includes(v)&&v!=="games")||(EDS.includes(v)&&v!=="ed"))window.scrollTo({top:document.querySelector("main").offsetTop-10,behavior:"smooth"})};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
