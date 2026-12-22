@@ -84,7 +84,11 @@ main{padding:18px 26px 50px;min-width:0}
 .skill b{display:block;font:600 17px Kanit}
 .skill small{color:var(--muted);font-size:13px}
 /* user picker */
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;align-items:start}
+.pick #rf{grid-column:1/-1;margin:0}
+.pick.st #rf{grid-column:1}.pick.te #rf{grid-column:2}
+.pick.st #rf,.pick.te #rf{border:3px solid #d63a6c;position:relative}
+.pick.st #rf::before,.pick.te #rf::before{content:"";position:absolute;top:-13px;left:40px;width:20px;height:20px;background:#fff;border-left:3px solid #d63a6c;border-top:3px solid #d63a6c;transform:rotate(45deg)}
 .role{position:relative;border:3px solid var(--line);background:#fff;border-radius:28px;padding:0;text-align:left;overflow:hidden;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column}
 .role .art{height:150px;background:var(--bg) center 85%/cover no-repeat;display:flex;align-items:flex-end;justify-content:center}
 .role .art img{width:150px;height:118px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15));margin-bottom:-6px}
@@ -122,6 +126,7 @@ main{padding:18px 26px 50px;min-width:0}
   main{padding:12px}
   .banner{padding:22px;min-height:210px}.banner svg.scene{opacity:.3;width:100%}
   .dash,.pick{grid-template-columns:1fr}
+  .pick #rf,.pick.st #rf,.pick.te #rf{grid-column:auto}.pick .role[data-r="student"]{order:1}.pick.st #rf{order:2}.pick .role[data-r="teacher"]{order:3}.pick.te #rf{order:4}.pick:not(.st):not(.te) #rf{order:5}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hello small{display:none}
 }
@@ -263,13 +268,13 @@ function viewLogin() {
       <button class="role ${pickRole === "student" ? "on" : ""}" data-r="student" style="--bg:url(assets/bg/unit6.svg)"><span class="art"><img src="assets/icons/az.png" alt=""></span>
         <span class="tx"><b>นักเรียน</b><small>เรียน 6 สถานี ฝึกพูด ทำข้อสอบย่อย ส่งคะแนนให้ครู และเปิดสไลด์ทบทวนเอง</small></span></button>
       <button class="role ${pickRole === "teacher" ? "on" : ""}" data-r="teacher" style="--bg:url(assets/bg/unit3.svg)"><span class="art"><img src="assets/icons/clipboard.png" alt=""></span>
-        <span class="tx"><b>ครู</b><small>สไลด์สอน แอนิเมชันเฉลย โน้ตครู และผลนักเรียน (ใช้รหัสครู)</small></span></button></div>
-    <div class="card" id="rf" style="margin-top:18px"></div>
+        <span class="tx"><b>ครู</b><small>สไลด์สอน แอนิเมชันเฉลย โน้ตครู และผลนักเรียน (ใช้รหัสครู)</small></span></button>
+      <div class="card" id="rf"></div></div>
     <div class="card" style="margin-top:18px"><h3>ขั้นตอนการใช้</h3><div class="how">
       <div><b>1 · เลือกผู้ใช้งาน</b>นักเรียนกดเลือกห้อง แล้วกดเลือกชื่อของตัวเอง · ครูใส่รหัสครู</div><div><b>2 · สารบัญ</b>เลือกหน่วยตามหนังสือ Get Involved! ม.3</div>
       <div><b>3 · บทเรียน</b>6 สถานี + สไลด์บทเรียน (เลือกหน้าได้) + ข้อสอบหลังเรียน</div><div><b>4 · ทบทวน</b>กลับมาเปิดสไลด์และแบบฝึกซ้ำได้ตลอด</div></div></div>`;
   const form = () => {
-    const rf = $("#rf");
+    const rf = $("#rf"), pk = $(".pick"); pk.classList.toggle("st", pickRole === "student"); pk.classList.toggle("te", pickRole === "teacher");
     if (pickRole === "teacher") {
       if (role === "teacher") { rf.innerHTML = `<h3>เข้าสู่โหมดครูแล้ว</h3><div class="row" style="margin-top:10px"><a class="btn p" href="teach/">ไปหน้าบทเรียน →</a><button class="btn" id="out">ออกจากโหมดครู</button></div>`;
         $("#out").onclick = () => { SS.del("m3:t"); SS.del("m3:tp"); role = me ? "student" : null; pickRole = role; route(); }; return; }
@@ -318,7 +323,7 @@ function viewLogin() {
     const out = $("#out"); if (out) out.onclick = () => { LS.del("m3:me"); me = null; role = null; route(); };
   };
   $(".pick").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; pickRole = b.dataset.r;
-    document.querySelectorAll(".role").forEach(x => x.classList.toggle("on", x === b)); form(); };
+    document.querySelectorAll(".role").forEach(x => x.classList.toggle("on", x === b)); form(); setTimeout(() => $("#rf").scrollIntoView({ behavior: "smooth", block: "nearest" }), 60); };
   form();
 }
 function viewContents() {
