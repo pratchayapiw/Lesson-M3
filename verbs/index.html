@@ -505,7 +505,7 @@ async function record(mode,score,max,seconds){
    S.last=Date.now();LS.set(SK,S)}
   if(!CFG.supabaseUrl)return "local";
   const row={student_name:ME.name,class:ME.cls,student_no:String(ME.no),mode,part:/^ed_/.test(mode)?"all":part,score,max_score:max,seconds:Math.max(1,Math.min(7200,Math.round(seconds)))};
-  try{await post(row);return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
+  try{await post(row);pcRender.asked=false;VDB=null;return "sent"}catch(e){const q=LS.get("m3:vqueue",[]);q.push(row);LS.set("m3:vqueue",q.slice(-40));return "queued"}}
 function flush(){const q=LS.get("m3:vqueue",[]);if(!q.length||!CFG.supabaseUrl)return;const keep=[];Promise.all(q.map(r=>post(r).catch(()=>keep.push(r)))).then(()=>LS.set("m3:vqueue",keep))}
 setTimeout(flush,1200);addEventListener("online",flush);
 
@@ -794,7 +794,9 @@ $("breset").addEventListener("click",()=>{newDeck("battle");sc=[0,0];team=0;$("s
 
 /* part landing with my scores per part */
 const PR={"1":"be – eat","2":"fall – hit","3":"keep – sell","4":"send – write","all":"ทุกคำ be – write"};
-function pcRender(){$("pcards").innerHTML=Object.keys(CUT).map(k=>{const n=CUT[k][1]-CUT[k][0],S=TEACHER?null:LS.get("m3:verbs:sum:"+k,null),b=S&&S.best,tot=b?Math.round(b.s/b.m*80+((S.mb||0)/20)*20):null;
+let VDB=null;
+async function loadMine(){if(TEACHER||!ME||!CFG.supabaseUrl)return;try{const rows=await rpc("m3_verb_mine",{p_name:ME.name,p_cls:ME.cls,p_no:String(ME.no)});VDB={};rows.forEach(x=>{VDB[x.part]={pn:x.practice_n,mb:x.mix_best,cn:x.ch_n,best:x.best_score==null?null:{s:x.best_score,m:x.best_max,t:x.best_secs}}});if(!entered)pcRender()}catch(e){}}
+function pcRender(){if(VDB===null&&!pcRender.asked){pcRender.asked=true;loadMine()}$("pcards").innerHTML=Object.keys(CUT).map(k=>{const n=CUT[k][1]-CUT[k][0],S=TEACHER?null:(VDB&&VDB[k])||LS.get("m3:verbs:sum:"+k,null),b=S&&S.best,tot=b?Math.round(b.s/b.m*80+((S.mb||0)/20)*20):null;
   return `<button class="pcard${tot!=null&&tot>=60?" done":""}" data-part="${k}"><b>${PNAME[k]}</b><span class="rg">${PR[k]} · ${n} คำ</span>${TEACHER?"":`<div class="st"><span>ท้าชิงสูงสุด<strong>${b?b.s+"/"+b.m:"–"}</strong>${b?mmss(b.t):""}</span><span>คะแนนรวม<strong>${tot!=null?tot:"–"}</strong>${tot!=null?(tot>=60?"ผ่าน ✅":"ยังไม่ผ่าน"):"ยังไม่ท้าชิง"}</span><span>ฝึกรวมสูงสุด<strong>${S&&S.mb!=null?S.mb+"/20":"–"}</strong></span><span>ฝึก/เล่นเกม<strong>${S?S.pn:0}</strong>ครั้ง</span></div>`}<span class="go">เริ่ม ${PNAME[k]} →</span></button>`}).join("")}
 let entered=false;
 function enter(p,v){entered=true;document.documentElement.classList.remove("pre");setPart(p);show(v||"list");window.scrollTo({top:0,behavior:"smooth"})}

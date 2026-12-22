@@ -206,12 +206,17 @@ const STU=ROLE==='s';if(STU){notesOn=false;document.documentElement.classList.ad
 const app=$('#app'), pickpage=$('#pickpage');
 
 /* ================= UNIT PICKER ================= */
-function drawProgress(){const el=$('#pkProg');if(!el)return;el.classList.remove('hidden');
+/* the bonus-lesson scores come from the database (all devices); local copy is the fallback */
+let VDB=null,VDBload=false;
+async function loadVerbs(){if(VDBload||!ME)return;VDBload=true;const C=window.M3_CONFIG||{};if(!C.supabaseUrl)return;
+  try{const r=await fetch(C.supabaseUrl+'/rest/v1/rpc/m3_verb_mine',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_name:ME.name,p_cls:ME.cls,p_no:String(ME.no)})});
+    if(!r.ok)return;const rows=await r.json();VDB={};rows.forEach(x=>{VDB[x.part]={pn:x.practice_n,mb:x.mix_best,cn:x.ch_n,first:x.first_score==null?null:{s:x.first_score,m:x.first_max,t:x.first_secs},best:x.best_score==null?null:{s:x.best_score,m:x.best_max,t:x.best_secs}}});drawProgress()}catch(e){}}
+function drawProgress(){loadVerbs();const el=$('#pkProg');if(!el)return;el.classList.remove('hidden');
   const rows=Object.keys(U).sort((a,b)=>a-b).map(n=>{const r=LS.get('teach:res:u'+n,null)||{},q=r.quiz,p=r.practice;
     return `<tr><td><a href="#u${n}">Unit ${n}</a> ${esc(U[n].title)}</td><td>${p?p.s+'/'+p.m:'–'}</td><td>${q?q.first.s+'/'+q.first.m:'–'}</td><td><b>${q?q.best.s+'/'+q.best.m:'–'}</b></td><td>${q?q.attempts:'–'}</td><td>${q?(q.passed?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a href="#u'+n+'/quiz">ไปทำ →</a>'}</td></tr>`}).join('');
   const pass=Object.keys(U).filter(n=>((LS.get('teach:res:u'+n,null)||{}).quiz||{}).passed).length;
   const VP=[['1','Part 1 · be–eat'],['2','Part 2 · fall–hit'],['3','Part 3 · keep–sell'],['4','Part 4 · send–write'],['all','ทั้งหมด 64 คำ']];
-  const vrow=`<tr><td colspan="6" style="background:#f6ecfb;font-weight:700"><a href="../verbs/">บทเสริม</a> Irregular &amp; Regular Verbs · แยกตาม Part</td></tr>`+VP.map(([k,t])=>{let V=null;try{V=JSON.parse(localStorage.getItem('m3:verbs:sum:'+k)||'null')}catch(e){}
+  const vrow=`<tr><td colspan="6" style="background:#f6ecfb;font-weight:700"><a href="../verbs/">บทเสริม</a> Irregular &amp; Regular Verbs · แยกตาม Part</td></tr>`+VP.map(([k,t])=>{let V=null;try{V=JSON.parse(localStorage.getItem('m3:verbs:sum:'+k)||'null')}catch(e){}if(VDB&&VDB[k])V=VDB[k];
     const vt=c=>c?Math.round(c.s/c.m*80+((V&&V.mb)||0)/20*20):null,vf=V&&vt(V.first),vb=V&&vt(V.best);
     return `<tr><td style="padding-left:22px">${t}</td><td>${V&&V.mb!=null?V.mb+'/20':'–'}${V&&V.pn?' <small>('+V.pn+' ครั้ง)</small>':''}</td><td>${vf!=null?vf+'/100':'–'}</td><td><b>${vb!=null?vb+'/100':'–'}</b></td><td>${V&&V.cn?V.cn:'–'}</td><td>${vb!=null?(vb>=60?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a href="../verbs/">ไปท้าชิง →</a>'}</td></tr>`}).join('');
   el.innerHTML=`<h2>📊 My Progress · สรุปคะแนนของฉัน</h2><p class="muted">${esc(ME?ME.name+' · ชั้น '+ME.cls+' · เลขที่ '+ME.no:'')} · ผ่านแล้ว ${pass}/8 หน่วย · คะแนนรวม = แบบทดสอบ 80% + แบบฝึก 20% · ผ่าน 60</p>
