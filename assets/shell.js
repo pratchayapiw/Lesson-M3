@@ -13,7 +13,7 @@
     user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',test:'<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'};
   const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
   const items=EMBED
-    ?[['teach','#','slides','สไลด์สอน 8 หน่วย'],['hr'],['site',R,'home','เปิดเว็บไซต์เต็ม ↗']]
+    ?[['teach','#','slides','สไลด์สอน 8 หน่วย'],['site',R+'verbs/','verbs','บทเสริม Irregular Verbs ↗'],['hr'],['site',R,'home','เปิดเว็บไซต์เต็ม ↗']]
     :teacher
     ?[['home',R+'index.html#home','home','Home'],['teach',R+'teach/','slides','บทเรียน / สไลด์สอน'],['verbs',R+'verbs/','verbs','บทเสริม Irregular Verbs'],['scores',R+'scores.html','prog','สรุปคะแนนนักเรียน'],['guide',R+'guide.html','book','คำแนะนำการเรียน'],['hr'],['user',R+'index.html#login','user','ผู้ใช้งาน']]
     :[['home',R+'index.html#home','home','Home'],['teach',R+'teach/','slides','บทเรียนทุกหน่วย'],['verbs',R+'verbs/','verbs','บทเสริม Irregular Verbs'],['progress',R+'teach/#progress','prog','My Progress'],['guide',R+'guide.html','book','คำแนะนำการเรียน'],['hr'],['user',R+'index.html#login','user','ผู้ใช้งาน']];

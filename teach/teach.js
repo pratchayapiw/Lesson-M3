@@ -202,6 +202,7 @@ let unit=null, idx=0, steps=[], si=0, notesOn=true;
 /* who is using it: teacher (code 2536 on the home page), student (signed in), or the Claude preview copy */
 let ROLE='t';try{if(!window.TEACH_ASSETS&&sessionStorage.getItem('m3:t')!=='1')ROLE=localStorage.getItem('m3:me')?'s':'none'}catch(e){}
 if(ROLE==='none')location.replace('../index.html#login');
+const VB=window.TEACH_ASSETS?'https://pratchayapiw.github.io/Lesson-M3/verbs/':'../verbs/',VBH=window.TEACH_ASSETS?'target="_blank" rel="noopener" ':'';
 const STU=ROLE==='s';if(STU){notesOn=false;document.documentElement.classList.add('stu')}
 const app=$('#app'), pickpage=$('#pickpage');
 
@@ -216,9 +217,9 @@ function drawProgress(){loadVerbs();const el=$('#pkProg');if(!el)return;el.class
     return `<tr><td><a href="#u${n}">Unit ${n}</a> ${esc(U[n].title)}</td><td>${p?p.s+'/'+p.m:'–'}</td><td>${q?q.first.s+'/'+q.first.m:'–'}</td><td><b>${q?q.best.s+'/'+q.best.m:'–'}</b></td><td>${q?q.attempts:'–'}</td><td>${q?(q.passed?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a href="#u'+n+'/quiz">ไปทำ →</a>'}</td></tr>`}).join('');
   const pass=Object.keys(U).filter(n=>((LS.get('teach:res:u'+n,null)||{}).quiz||{}).passed).length;
   const VP=[['1','Part 1 · be–eat'],['2','Part 2 · fall–hit'],['3','Part 3 · keep–sell'],['4','Part 4 · send–write'],['all','ทั้งหมด 64 คำ']];
-  const vrow=`<tr><td colspan="6" style="background:#f6ecfb;font-weight:700"><a href="../verbs/">บทเสริม</a> Irregular &amp; Regular Verbs · แยกตาม Part</td></tr>`+VP.map(([k,t])=>{let V=null;try{V=JSON.parse(localStorage.getItem('m3:verbs:sum:'+k)||'null')}catch(e){}if(VDB&&VDB[k])V=VDB[k];
+  const vrow=`<tr><td colspan="6" style="background:#f6ecfb;font-weight:700"><a ${VBH}href="${VB}">บทเสริม</a> Irregular &amp; Regular Verbs · แยกตาม Part</td></tr>`+VP.map(([k,t])=>{let V=null;try{V=JSON.parse(localStorage.getItem('m3:verbs:sum:'+k)||'null')}catch(e){}if(VDB&&VDB[k])V=VDB[k];
     const vt=c=>c?Math.round(c.s/c.m*80+((V&&V.mb)||0)/20*20):null,vf=V&&vt(V.first),vb=V&&vt(V.best);
-    return `<tr><td style="padding-left:22px">${t}</td><td>${V&&V.mb!=null?V.mb+'/20':'–'}${V&&V.pn?' <small>('+V.pn+' ครั้ง)</small>':''}</td><td>${vf!=null?vf+'/100':'–'}</td><td><b>${vb!=null?vb+'/100':'–'}</b></td><td>${V&&V.cn?V.cn:'–'}</td><td>${vb!=null?(vb>=60?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a href="../verbs/">ไปท้าชิง →</a>'}</td></tr>`}).join('');
+    return `<tr><td style="padding-left:22px">${t}</td><td>${V&&V.mb!=null?V.mb+'/20':'–'}${V&&V.pn?' <small>('+V.pn+' ครั้ง)</small>':''}</td><td>${vf!=null?vf+'/100':'–'}</td><td><b>${vb!=null?vb+'/100':'–'}</b></td><td>${V&&V.cn?V.cn:'–'}</td><td>${vb!=null?(vb>=60?'<span class="ok">ผ่าน ✅</span>':'<span class="no">ยังไม่ผ่าน</span>'):'<a ${VBH}href="${VB}">ไปท้าชิง →</a>'}</td></tr>`}).join('');
   el.innerHTML=`<h2>📊 My Progress · สรุปคะแนนของฉัน</h2><p class="muted">${esc(ME?ME.name+' · ชั้น '+ME.cls+' · เลขที่ '+ME.no:'')} · ผ่านแล้ว ${pass}/8 หน่วย · คะแนนรวม = แบบทดสอบ 80% + แบบฝึก 20% · ผ่าน 60</p>
    <div class="rs-wrap"><table class="rs"><tr><th>หน่วย</th><th>แบบฝึก</th><th>คะแนนรวมครั้งแรก</th><th>สูงสุด</th><th>ครั้ง</th><th>ผล</th></tr>${rows}${vrow}</table></div><p class="muted" style="margin-top:6px">บทเสริม: คะแนนรวมของแต่ละ Part = ท้าชิง 80% + ฝึกรวมสูงสุด 20% ของ Part นั้น (ไม่นับใน 8 หน่วย)</p>`}
 function showPicker(){
@@ -233,10 +234,10 @@ function showPicker(){
      <div class="pk-art"><span class="pk-term">เทอม ${u.term}</span><img src="${IMG(n)}" alt=""><span class="pk-pill">Unit ${n}</span></div>
      <div class="pk-body"><h3>${u.title}</h3><div class="th">${u.th}</div><div class="g">${u.gram}</div><div class="n">📽️ ${u.slides.length} สไลด์ · 🧰 เครื่องมือ ${3+['flash','sort','detect','puzzle','scramble','media'].filter(k=>u[k]).length} ชุด</div></div>
    </button><a class="pk-dl" href="${PDF(n)}" download>📥 ดาวน์โหลดสไลด์ Unit ${n} (PDF)</a></div>`}).join('')
-   +`<div class="pk-item"><a class="pk-card pk-verbs" href="../verbs/" style="--uc:#7b2f9e;--ubg:#f1e3f8;text-decoration:none;color:inherit">
+   +`<div class="pk-item"><a class="pk-card pk-verbs" ${VBH}href="${VB}" style="--uc:#7b2f9e;--ubg:#f1e3f8;text-decoration:none;color:inherit">
      <div class="pk-art" style="background:conic-gradient(from 20deg,#0aa5a8 0 60deg,#1e9e4a 0 120deg,#f2c21b 0 180deg,#f08a1c 0 240deg,#e2357a 0 300deg,#5b6fd6 0)"><span class="pk-term">ท้ายเล่ม</span><span style="flex:1;display:grid;place-items:center;font:900 34px/1 Nunito,sans-serif;color:#fff;text-shadow:0 3px 0 #5b1f78">V1·V2·V3</span><span class="pk-pill">บทเสริม</span></div>
      <div class="pk-body"><h3>Irregular &amp; Regular Verbs</h3><div class="th">กริยา 3 ช่อง 64 คำ · 4 พาร์ท + กริยาปกติ -ed</div><div class="g">5 เกม: ฝนคำกริยา · ถูกหรือผิด · ตะกร้า 3 ช่อง · จับคู่ · แข่งทีม</div><div class="n">🏆 จัดอันดับ Top 10 ในห้อง${STU?'':' · 👩‍🏫 สถิติครู'}</div></div>
-   </a><a class="pk-dl" href="../verbs/${STU?'':'#stats'}">${STU?'📚 เลือก Part แล้วเริ่มเรียน →':'📊 ดูใครเข้ามาทำมากที่สุด →'}</a></div>`;
+   </a><a class="pk-dl" ${VBH}href="${VB}${STU?'':'#stats'}">${STU?'📚 เลือก Part แล้วเริ่มเรียน →':'📊 ดูใครเข้ามาทำมากที่สุด →'}</a></div>`;
   g.onclick=e=>{const b=e.target.closest('.pk-card');if(b)location.hash='u'+b.dataset.u};
 }
 
