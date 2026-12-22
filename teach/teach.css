@@ -698,3 +698,4 @@ a.ibtn{text-decoration:none;display:inline-flex;align-items:center}
 .trl .gp .ga{font-family:'Kanit','Nunito',sans-serif;font-weight:600}
 .glist.trl:has(.gitem:nth-child(5)) .gitem{font-size:28px;padding:9px 20px}
 @media (max-width:760px){.bp b,.ben{font-size:22px}.bth{font-size:21px}}
+.brand .home{white-space:nowrap;font-weight:600}
