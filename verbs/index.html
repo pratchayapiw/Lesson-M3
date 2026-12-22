@@ -439,6 +439,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* draw words without repeats: every word of the part comes up once, in a new random order, before any repeats */
+const DECK={};
+const draw=(key,list)=>{let d=DECK[key];if(!d||d.part!==part||!d.q.length){const q=shuffle(list);if(d&&d.last&&q.length>1&&q[q.length-1]===d.last)q.unshift(q.pop());d=DECK[key]={q,part,last:d&&d.last}}d.last=d.q.pop();return d.last};
+const newDeck=key=>{delete DECK[key]};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ME=null,TEACHER=false,PIN="";
 try{ME=JSON.parse(localStorage.getItem("m3:me")||"null");TEACHER=sessionStorage.getItem("m3:t")==="1";PIN=sessionStorage.getItem("m3:tp")||""}catch(e){}
@@ -479,7 +483,7 @@ let fl=[],fi=0,flip=false;
 const fRender=()=>{const w=fl[fi];$("fcard").innerHTML=`<span class="count">${fi+1} / ${fl.length}</span>`+(flip
   ?`<div style="width:100%"><div class="forms">${[0,1,2].map(k=>`<div class="form f${k+1}"><small>${LBL[k]}</small><b>${esc(w[k])}</b></div>`).join("")}</div><div class="mean">${esc(w[3])}</div></div>`
   :`<div><div class="big">${esc(w[0])}</div><div class="hint">แตะบัตรเพื่อดู V2, V3 และความหมาย</div></div>`)};
-const fReset=()=>{fl=words().slice();fi=0;flip=false;fRender()};
+const fReset=()=>{fl=shuffle(words());fi=0;flip=false;fRender()};
 const fGo=d=>{fi=(fi+d+fl.length)%fl.length;flip=false;fRender()};
 $("fcard").addEventListener("click",()=>{flip=!flip;fRender()});
 $("fflip").addEventListener("click",()=>{flip=!flip;fRender()});
@@ -554,9 +558,9 @@ const rIntro=()=>{rStop();$("rScore").textContent=0;$("rLife").textContent="♥�
   $("skyMsg").innerHTML=`<div><b>ฝนคำกริยา</b>คำกริยาจะตกลงมาพร้อมป้าย <span style="background:#1e9e4a;padding:0 8px;border-radius:8px">V2</span> หรือ <span style="background:#f08a1c;padding:0 8px;border-radius:8px">V3</span><br>พิมพ์รูปที่ป้ายบอกแล้วกด Enter ก่อนคำตกถึงพื้น<div class="row ctrl"><button class="btn go" id="rGo" type="button">▶ เริ่มเล่น</button></div></div>`;
   $("rGo").addEventListener("click",rStart)};
 function rStop(){if(RN){cancelAnimationFrame(RN.raf);RN.run=false}}
-function rStart(){rStop();$("sky").querySelectorAll(".drop").forEach(d=>d.remove());$("skyMsg").innerHTML="";
+function rStart(){newDeck("rain");rStop();$("sky").querySelectorAll(".drop").forEach(d=>d.remove());$("skyMsg").innerHTML="";
   RN={run:true,drops:[],score:0,life:3,miss:0,last:performance.now(),spawn:0,gap:2600,speed:34,t0:Date.now(),raf:0};$("rIn").value="";$("rIn").focus();RN.raf=requestAnimationFrame(rLoop)}
-function rSpawn(){const sky=$("sky"),w=pick(words()),k=Math.random()<.5?1:2,el=document.createElement("div");
+function rSpawn(){const sky=$("sky"),w=draw("rain",words()),k=Math.random()<.5?1:2,el=document.createElement("div");
   el.className="drop";el.innerHTML=`${esc(w[0])}<i class="k${k}">V${k+1}</i>`;sky.appendChild(el);
   const x=Math.random()*Math.max(10,sky.clientWidth-el.offsetWidth-10)+5;el.style.left=x+"px";RN.drops.push({el,w,k,y:-50})}
 function rLoop(t){if(!RN||!RN.run)return;const dt=Math.min(.05,(t-RN.last)/1000);RN.last=t;RN.spawn-=dt*1000;
@@ -585,8 +589,8 @@ const tfIntro=()=>{tfStop();$("tTime").textContent=60;$("tScore").textContent=0;
   $("tfCard").innerHTML=`<div><div class="q" style="font-size:clamp(30px,5vw,48px)">ถูกหรือผิด?</div><div class="m">ดูคู่คำกริยาแล้วตัดสินให้ไว 60 วินาที · ตอบถูกติดกัน 5 ข้อ ได้โบนัส +2</div><div class="row ctrl"><button class="btn go" id="tfGo">▶ เริ่มเลย</button></div></div>`;
   $("tfGo").addEventListener("click",tfStart)};
 function tfStop(){if(TF)clearInterval(TF.id)}
-function tfStart(){tfStop();TF={left:60,score:0,ok:0,n:0,combo:0,cur:null,lock:false,id:0};TF.id=setInterval(()=>{TF.left--;$("tTime").textContent=TF.left;if(TF.left<=0)tfEnd()},1000);tfNext()}
-function tfNext(){const w=pick(words()),k=1+Math.floor(Math.random()*2),right=w[k];let shown,truth=Math.random()<.5;
+function tfStart(){newDeck("tf");tfStop();TF={left:60,score:0,ok:0,n:0,combo:0,cur:null,lock:false,id:0};TF.id=setInterval(()=>{TF.left--;$("tTime").textContent=TF.left;if(TF.left<=0)tfEnd()},1000);tfNext()}
+function tfNext(){const w=draw("tf",words()),k=1+Math.floor(Math.random()*2),right=w[k];let shown,truth=Math.random()<.5;
   if(truth)shown=right.split("/")[0];else{const opts=[fake(w[0]),w[0],w[k===1?2:1].split("/")[0],pick(D.filter(x=>x[0]!==w[0]))[k].split("/")[0]].filter(o=>!accept(right,o));
     if(opts.length)shown=pick(opts);else{truth=true;shown=right.split("/")[0]}}
   TF.cur={truth,w,k,shown};TF.lock=false;$("tfCard").className="card tfcard";
@@ -743,7 +747,7 @@ const bEnd=btn=>{bLock=true;clearInterval(tId);const ok=btn&&btn.dataset.a===bAn
   if(ok){sc[team]++;good();$("bmsg").textContent=`ถูกต้อง! ทีม ${team?"B":"A"} +1`}else{bad();$("bmsg").textContent=(btn?"ยังไม่ถูก":"หมดเวลา")+" คำตอบคือ "+bAns}
   $("sA").textContent=sc[0];$("sB").textContent=sc[1]};
 const bNew=run=>{bLock=false;$("bmsg").textContent="";$("tA").classList.toggle("on",team===0);$("tB").classList.toggle("on",team===1);
-  const w=pick(words()),k=1+Math.floor(Math.random()*2),ask=Math.random()<.25?0:k;let q,ans,opts;
+  const w=draw("battle",words()),k=1+Math.floor(Math.random()*2),ask=Math.random()<.25?0:k;let q,ans,opts;
   if(ask===0){q=`V1 ของคำที่แปลว่า <span class="w" style="font-family:Kanit">${esc(w[3])}</span>`;ans=w[0];opts=shuffle(D.filter(x=>x[0]!==w[0])).slice(0,3).map(x=>x[0])}
   else{ans=w[k].split("/")[0];q=`${k===1?"V2 (Simple past)":"V3 (Past participle)"} ของ <span class="w">${esc(w[0])}</span>`;
     const wrong=new Set([fake(w[0])]),other=w[k===1?2:1].split("/")[0];if(other!==ans)wrong.add(other);
@@ -752,12 +756,12 @@ const bNew=run=>{bLock=false;$("bmsg").textContent="";$("tA").classList.toggle("
   tLeft=TIME;$("bar").style.width="100%";clearInterval(tId);if(run)tId=setInterval(tick,1000)};
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!bLock)bEnd(b)});
 $("bnext").addEventListener("click",()=>{team=1-team;bNew(true)});
-$("breset").addEventListener("click",()=>{sc=[0,0];team=0;$("sA").textContent=0;$("sB").textContent=0;bNew(true)});
+$("breset").addEventListener("click",()=>{newDeck("battle");sc=[0,0];team=0;$("sA").textContent=0;$("sB").textContent=0;bNew(true)});
 
 /* tabs and parts */
 let view="list";
 const GAMES=["games","rain","tf","sort","memo","battle"],EDS=["ed","edmix","edspell","edsound","edsort"];
-const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();view=v;
+const show=v=>{if(v==="rank")v="mission";if(v==="fill")v="list";if(v==="stats"&&!TEACHER)v="list";if(view==="rain"&&v!=="rain"&&RN&&RN.run)rIntro();if(view==="tf"&&v!=="tf"&&TF&&TF.left>0)tfIntro();if(v==="flash"&&view!=="flash")fReset();view=v;
   const tab=GAMES.includes(v)?"games":EDS.includes(v)?"ed":v;document.getElementById("set").style.display=EDS.includes(v)&&v!=="edmix"?"none":"";if(view!=="edspell"&&ES)esIntro();document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   if(v!=="battle")clearInterval(tId);else if(!bLock&&tLeft>0){clearInterval(tId);tId=setInterval(tick,1000)}
